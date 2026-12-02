@@ -6,6 +6,10 @@ Reduces gigabytes of logs to a small, representative sample, as a CLI or a Pytho
 [![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/hyperi-io/logreducer/main/pyproject.toml)](pyproject.toml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
+![LogReducer reducing a 20,001-line log to 183 lines from Python, keeping the fatal error, then from the shell](https://hyperi.io/wp-content/uploads/capture/logreducer.2169fb84.gif)
+
+More at <https://hyperi.io/open-source/logreducer/>.
+
 ## What it does
 
 - By default you get a couple of examples of each recurring pattern, and the repeats are dropped. In a DFE deployment dfe-engine's sampler uses it for the smart and anomaly samples of a source's data.
