@@ -30,7 +30,7 @@ Install: ``pip install 'logreducer[kafka]'``.
 import importlib.util
 import time
 import warnings
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from typing import Any, Self
 
 # Production-lean librdkafka defaults: durable produces, bounded timeouts,
@@ -71,16 +71,14 @@ _INSTALL_HINT = (
 )
 
 
-def merge_config(user_config: dict[str, Any], defaults: dict[str, Any], verify_ssl: bool = True) -> dict[str, Any]:
-    """Overlay ``user_config`` on ``defaults``; optionally disable TLS verify.
+def merge_config(user_config: dict[str, Any], defaults: dict[str, Any]) -> dict[str, Any]:
+    """Overlay ``user_config`` on ``defaults``.
 
-    User values win over defaults. Verification turned off, by ``verify_ssl`` or by the
-    config, warns once per process.
+    User values win over defaults. A config that turns TLS verification off warns once
+    per process.
     """
     global _warned_unverified
     merged = {**defaults, **user_config}
-    if not verify_ssl:
-        merged["enable.ssl.certificate.verification"] = "false"
     verification = str(merged.get("enable.ssl.certificate.verification", "true")).strip().lower()
     if verification in ("false", "0") and not _warned_unverified:
         _warned_unverified = True
@@ -144,7 +142,7 @@ class KafkaSource:
         group_id: str,
         topics: str | list[str],
         *,
-        verify_ssl: bool = True,
+        client_factory: Callable[[dict[str, Any]], Any] | None = None,
         max_messages: int | None = None,
         poll_timeout: float = 1.0,
         idle_timeout: float = 30.0,
@@ -157,7 +155,9 @@ class KafkaSource:
             config: ``bootstrap.servers`` string, or a full librdkafka config.
             group_id: Consumer group id.
             topics: A topic name or list of names to subscribe to.
-            verify_ssl: If False, disable TLS certificate verification.
+            client_factory: Builds the consumer from the merged config, for a caller
+                that must construct librdkafka clients its own way. Defaults to
+                ``confluent_kafka.Consumer``.
             max_messages: Optional hard cap on lines read per pass.
             poll_timeout: Seconds to block per ``poll`` call.
             idle_timeout: Backstop for a stalled broker. Once partitions are
@@ -173,7 +173,8 @@ class KafkaSource:
 
         config = _normalise_config(config)
         config["group.id"] = group_id
-        self._config = merge_config(config, CONSUMER_DEFAULTS, verify_ssl=verify_ssl)
+        self._config = merge_config(config, CONSUMER_DEFAULTS)
+        self._client_factory = client_factory
         self.topics = [topics] if isinstance(topics, str) else list(topics)
         self.max_messages = max_messages
         self.poll_timeout = poll_timeout
@@ -190,7 +191,7 @@ class KafkaSource:
                 tp.offset = OFFSET_BEGINNING
             consumer.assign(partitions)
 
-        consumer = Consumer(self._config)
+        consumer = (self._client_factory or Consumer)(self._config)
         consumer.subscribe(self.topics, on_assign=from_the_start)
         # End offset of each partition when first assigned: the read stops there, so a write
         # made during it is left for the next pass.
@@ -301,7 +302,7 @@ class KafkaSink:
         topic: str,
         *,
         key: str | None = None,
-        verify_ssl: bool = True,
+        client_factory: Callable[[dict[str, Any]], Any] | None = None,
         flush_timeout: float | None = None,
         queue_full_timeout: float = 30.0,
         encoding: str = "utf-8",
@@ -312,7 +313,9 @@ class KafkaSink:
             config: ``bootstrap.servers`` string, or a full librdkafka config.
             topic: Target topic for produced lines.
             key: Optional fixed message key applied to every line.
-            verify_ssl: If False, disable TLS certificate verification.
+            client_factory: Builds the producer from the merged config, for a caller
+                that must construct librdkafka clients its own way. Defaults to
+                ``confluent_kafka.Producer``.
             flush_timeout: Seconds to wait on the final flush (None = infinite).
             queue_full_timeout: Seconds one line waits for space in a full local
                 producer queue before ``write`` gives up.
@@ -323,13 +326,13 @@ class KafkaSink:
         except ImportError as exc:  # pragma: no cover - exercised only without the extra
             raise ImportError(_INSTALL_HINT) from exc
 
-        self._config = merge_config(_normalise_config(config), PRODUCER_DEFAULTS, verify_ssl=verify_ssl)
+        self._config = merge_config(_normalise_config(config), PRODUCER_DEFAULTS)
         self.topic = topic
         self.key = key
         self.flush_timeout = flush_timeout
         self.queue_full_timeout = queue_full_timeout
         self.encoding = encoding
-        self._producer = Producer(self._config)
+        self._producer = (client_factory or Producer)(self._config)
 
     def write(self, lines: Iterable[str]) -> int:
         """Produce each line to the topic and flush; return the number delivered.

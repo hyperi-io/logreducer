@@ -30,12 +30,6 @@ def test_merge_config_user_overrides_defaults():
     assert merged["bootstrap.servers"] == "b:9092"
 
 
-def test_merge_config_disables_ssl_verify(monkeypatch):
-    monkeypatch.setattr(kafka, "_warned_unverified", True)
-    merged = merge_config({}, CONSUMER_DEFAULTS, verify_ssl=False)
-    assert merged["enable.ssl.certificate.verification"] == "false"
-
-
 def test_consumer_defaults_never_commit_and_report_eof():
     # A logreducer source must be a bounded, repeatable read.
     assert CONSUMER_DEFAULTS["enable.auto.commit"] is False
@@ -68,20 +62,19 @@ def test_mask_credentials_keeps_an_empty_value():
 
 
 @pytest.mark.parametrize(
-    ("user_config", "verify_ssl"),
+    "user_config",
     [
-        pytest.param({}, False, id="argument"),
-        pytest.param({"enable.ssl.certificate.verification": "false"}, True, id="config-string"),
-        pytest.param({"enable.ssl.certificate.verification": False}, True, id="config-bool"),
+        pytest.param({"enable.ssl.certificate.verification": "false"}, id="config-string"),
+        pytest.param({"enable.ssl.certificate.verification": False}, id="config-bool"),
     ],
 )
-def test_unverified_tls_warns_once_per_process(monkeypatch, user_config, verify_ssl):
+def test_unverified_tls_warns_once_per_process(monkeypatch, user_config):
     monkeypatch.setattr(kafka, "_warned_unverified", False)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         merge_config({}, CONSUMER_DEFAULTS)
-        merge_config(user_config, CONSUMER_DEFAULTS, verify_ssl=verify_ssl)
-        merge_config(user_config, CONSUMER_DEFAULTS, verify_ssl=verify_ssl)
+        merge_config(user_config, CONSUMER_DEFAULTS)
+        merge_config(user_config, CONSUMER_DEFAULTS)
 
     assert [str(w.message) for w in caught] == [
         "Kafka TLS certificate verification is off, so the broker's identity is not checked"
@@ -136,3 +129,38 @@ def test_kafka_sink_raises_when_nothing_is_delivered():
         sink.write(["one", "two"])
 
     assert raised.value.failed + raised.value.undelivered == 2
+
+
+class _Built(Exception):
+    """Raised by a test factory to show which config the client was built from."""
+
+
+def _recording_factory(seen: list[dict]):
+    def factory(config: dict):
+        seen.append(dict(config))
+        raise _Built
+
+    return factory
+
+
+def test_the_sink_builds_its_producer_through_the_factory():
+    pytest.importorskip("confluent_kafka")
+    seen: list[dict] = []
+    with pytest.raises(_Built):
+        KafkaSink({"bootstrap.servers": "b:9092"}, "t", client_factory=_recording_factory(seen))
+
+    assert seen[0]["bootstrap.servers"] == "b:9092"
+    assert seen[0]["acks"] == PRODUCER_DEFAULTS["acks"]
+
+
+def test_the_source_builds_its_consumer_through_the_factory():
+    pytest.importorskip("confluent_kafka")
+    seen: list[dict] = []
+    source = KafkaSource("b:9092", "g", "t", client_factory=_recording_factory(seen))
+
+    with pytest.raises(_Built):
+        next(iter(source))
+
+    assert seen[0]["bootstrap.servers"] == "b:9092"
+    assert seen[0]["group.id"] == "g"
+    assert seen[0]["enable.auto.commit"] is False
