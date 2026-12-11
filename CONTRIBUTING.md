@@ -65,7 +65,7 @@ hyperi-ci check        # lint, types, security, tests
 
 To run its tools one at a time, see the command list under Context below.
 
-## Tests
+## Test layout
 
 - `tests/unit/` - fast, server-free (SQLite and the corpora, no mocks of
   internal code). `tests/integration/` - marked `integration`, run against
