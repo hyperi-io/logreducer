@@ -12,14 +12,12 @@ More at <https://hyperi.io/open-source/logreducer/>.
 
 ## What it does
 
-- By default you get a couple of examples of each recurring pattern, and the repeats are dropped. In a DFE deployment dfe-engine's sampler uses it for the smart and anomaly samples of a source's data.
-- A `logreducer` command that reduces a file, a SQL or ClickHouse query, or a Kafka topic, straight from the shell.
-- Four modes: pattern (Drain3 template mining), anomaly (Isolation Forest), temporal (one candidate per template per time window, ranked, up to `max_patterns`) and hybrid.
-- Pattern mode streams through a bounded dedup cache, fuzzy index and template store, so memory does not grow with the line count. Line length and the spread of token counts per line still add to it.
-- Lines naming ERROR, FATAL or CRITICAL as a whole word, in any case, come through ahead of the reduced output, one per distinct message once standalone numbers, IPs, MACs, UUIDs, hex IDs and ISO timestamps are masked, in every mode and however a file is read. They stop at `max_severe_shapes` distinct messages (`max_patterns` by default), and `severe_dropped` in the stats counts the severe lines of a message that arrived once the cap was full. A SQL or ClickHouse source samples in the database first, so a line the sample drops is never seen.
-- A core with no IO dependencies: anything re-iterable that yields `str` lines is a source, and anything with `write(lines)` is a sink. SQL, ClickHouse and Kafka adapters are extras, so you install just the one you use.
-- Seeded SQL sampling, PostgreSQL `TABLESAMPLE` and ClickHouse `SAMPLE` for large tables, and `reduce_to_target` to collect about N lines from them.
-- Hooks for a host application's config cascade and logging.
+- Keeps a couple of examples of each recurring pattern and drops the repeats.
+- Puts [error lines](docs/library-guide.md#bounding-memory) first, one for each distinct ERROR, FATAL or CRITICAL message.
+- Finds [rare lines](#how-it-works), or ranks examples from each time window.
+- [Streams in pattern mode](docs/architecture.md#memory), so memory doesn't grow with the line count.
+- Reduces a file, a SQL or ClickHouse query, or a Kafka topic from the shell.
+- Takes [lines from your own objects](docs/library-guide.md#sources-and-sinks), with each adapter an optional extra.
 
 ## Quick start
 
@@ -86,7 +84,7 @@ The query selects the log line as its first column. Sources are re-iterable (the
 
 ## How it works
 
-Pattern mode streams: lines flow through dedup and template mining as one generator pipeline, so the unique-line set is never materialised. Memory is set by `max_clusters`, `max_patterns` and `dedup_cache_size`, not by the input.
+Pattern mode streams: lines flow through dedup and template mining as one generator pipeline, so the unique-line set is never materialised. `max_clusters`, `max_patterns` and `dedup_cache_size` set its memory. Long lines, and lines of many different lengths, add to it.
 
 Every line goes through exact dedup first, then down the pattern path or the anomaly path.
 
@@ -118,7 +116,7 @@ flowchart LR
 
 Pattern mode takes the solid path, anomaly mode the dotted one, and hybrid both. Fuzzy dedup runs at the `enhanced` and `maximum` levels. The reservoir cap is `anomaly_max_rows`, 10,000 rows by default. Severe lines are kept out of both paths and lead the output, one per distinct message up to `max_severe_shapes`.
 
-The anomaly path and temporal mode do not stream. Isolation Forest is batch ML, so `anomaly_max_rows` caps its input at 10,000 rows by default (`None` takes every row). Temporal mode holds every line in memory to group them by time window.
+The anomaly path and temporal mode don't stream. Isolation Forest needs its rows at once, and `anomaly_max_rows` caps them (`None` takes every row). Temporal mode holds every line in memory to group them by time window.
 
 Pattern suits recurring structure, anomaly rare events, temporal bursts in time, and hybrid fits when you're unsure.
 
@@ -145,26 +143,31 @@ flowchart LR
 
 *Figure 2. L4 Detail -- Choosing a mode.* Up: [L3 Components -- logreducer](docs/architecture.md).
 
+Each mode, and the logs it suits:
+
 | Mode | Description | Best for |
 | --- | --- | --- |
-| `pattern` | Drain3 template mining | Structured and application logs (fastest) |
-| `anomaly` | Isolation Forest outlier detection. Below 10 unique lines (after the `anomaly_max_rows` cap) nothing is scored and they all come through, up to `max_patterns` | Security and error logs |
-| `temporal` | One candidate per time window and template, most important first, up to `max_patterns` (`temporal_window_minutes`) | Time-series and monitoring logs |
-| `hybrid` | Pattern plus anomaly | Maximum coverage |
+| `pattern` | Drain3 template mining, the fastest | Structured and application logs |
+| `anomaly` | Isolation Forest outlier detection | Security and error logs |
+| `temporal` | One example per time window and template | Time-series and monitoring logs |
+| `hybrid` | Pattern and anomaly together | Maximum coverage |
 
-| Level | Speed | Memory cap | Features |
-| --- | --- | --- | --- |
-| `standard` | Fast | 0.5 GB | Deduplication plus pattern extraction |
-| `enhanced` | Moderate | 1 GB | plus fuzzy dedup |
-| `maximum` | Thorough | 2 GB | plus a wider pattern budget |
+Besides the severe lines, pattern mode returns up to `max_patterns` patterns with `examples_per_pattern` lines each. The other modes return up to `max_patterns` lines. With fewer than 10 unique lines, anomaly mode skips the scoring.
+
+Each level's memory budget, and what it runs:
+
+| Level | Speed | Memory budget [GB] | Features |
+| --- | --- | ---: | --- |
+| `standard` | Fast | 0.5 | Deduplication and pattern extraction |
+| `enhanced` | Moderate | 1.0 | Adds fuzzy dedup |
+| `maximum` | Thorough | 2.0 | Adds a wider pattern budget |
 
 Fuzzy dedup needs the `enhanced` extra. Without it the `enhanced` and `maximum` levels skip fuzzy dedup and log a warning.
 
 ## Documentation
 
-- [docs/library-guide.md](docs/library-guide.md): sampling large tables, collecting a target number of lines, bounding memory, custom sources and sinks, embedding in a host app, configuration, logging.
-- [docs/architecture.md](docs/architecture.md): how the pieces fit.
-- [docs/pypi.md](docs/pypi.md): the PyPI page.
+- [Library guide](docs/library-guide.md): sampling, memory, custom sources and sinks, and configuration
+- [Architecture](docs/architecture.md): how the pieces fit
 
 How to work in this repo, the toolchain, the test layout (including the log corpora under `tests/testdata/`) and how the integration tests find their services are in [CONTRIBUTING.md](CONTRIBUTING.md). A question that is not a bug goes in an issue.
 
