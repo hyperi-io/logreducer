@@ -18,6 +18,7 @@ sample log.
 ### Docker container
 
 ```dockerfile
+# pin: the lowest Python logreducer runs on
 FROM python:3.14-slim
 
 RUN pip install logreducer
@@ -38,7 +39,7 @@ spec:
     spec:
       containers:
       - name: logreducer
-        image: python:3.14-slim
+        image: python:3.14-slim  # pin: the lowest Python logreducer runs on
         command: ["sh", "-c"]
         args:
         - |

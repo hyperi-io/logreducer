@@ -114,7 +114,7 @@ flowchart LR
     classDef default fill:#F8FAFC,stroke:#64748B,stroke-width:1px,color:#0F172A
 ```
 
-*Figure 1. L4 Detail -- Reduction pipeline. The path through the reservoir cap and Isolation Forest is the anomaly path, which anomaly and hybrid mode take.* Up: [L3 Components -- logreducer](docs/architecture.md#a-reduction-engine-behind-two-protocols).
+*Figure 1. L4 Detail -- Reduction pipeline. The path through the reservoir cap and Isolation Forest is the anomaly path, which anomaly and hybrid mode take.* Up: [L3 Components -- logreducer](docs/architecture.md).
 
 Pattern mode takes the solid path, anomaly mode the dotted one, and hybrid both. Fuzzy dedup runs at the `enhanced` and `maximum` levels. The reservoir cap is `anomaly_max_rows`, 10,000 rows by default. Severe lines are kept out of both paths and lead the output, one per distinct message up to `max_severe_shapes`.
 
@@ -143,17 +143,17 @@ flowchart LR
     class want decision
 ```
 
-*Figure 2. L4 Detail -- Choosing a mode.* Up: [L3 Components -- logreducer](docs/architecture.md#a-reduction-engine-behind-two-protocols).
+*Figure 2. L4 Detail -- Choosing a mode.* Up: [L3 Components -- logreducer](docs/architecture.md).
 
 | Mode | Description | Best for |
-|------|-------------|----------|
+| --- | --- | --- |
 | `pattern` | Drain3 template mining | Structured and application logs (fastest) |
 | `anomaly` | Isolation Forest outlier detection. Below 10 unique lines (after the `anomaly_max_rows` cap) nothing is scored and they all come through, up to `max_patterns` | Security and error logs |
 | `temporal` | One candidate per time window and template, most important first, up to `max_patterns` (`temporal_window_minutes`) | Time-series and monitoring logs |
 | `hybrid` | Pattern plus anomaly | Maximum coverage |
 
 | Level | Speed | Memory cap | Features |
-|-------|-------|-----------|----------|
+| --- | --- | --- | --- |
 | `standard` | Fast | 0.5 GB | Deduplication plus pattern extraction |
 | `enhanced` | Moderate | 1 GB | plus fuzzy dedup |
 | `maximum` | Thorough | 2 GB | plus a wider pattern budget |

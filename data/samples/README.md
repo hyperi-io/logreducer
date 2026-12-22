@@ -19,8 +19,10 @@ Laboratories). Attribution is also recorded in the top-level [NOTICE](../../NOTI
 
 ## Files
 
+Each file beside the name LogHub gives its dataset:
+
 | File | LogHub dataset | Type |
-|------|----------------|------|
+| --- | --- | --- |
 | `apache_access.log` | Apache | Web server access/error logs |
 | `bgl_supercomputer.log` | BGL | Blue Gene/L supercomputer logs (Sandia, via CFDR) |
 | `hdfs_system.log` | HDFS | Hadoop Distributed File System logs |
