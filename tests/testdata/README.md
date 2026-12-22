@@ -10,14 +10,14 @@ and write-once. Attribution and licences are in the top-level [NOTICE](../../NOT
 
 ## Why real, messy data
 
-The set spans deliberately different shapes so reduction, dedup, pattern mining
-(Drain3), anomaly detection and the timestamp parsing all meet genuine edge
-cases: syslog, pipe-delimited, bracketed, `nova` request-context, Java stack
+The set spans different log formats on purpose, so reduction, dedup, pattern
+mining (Drain3), anomaly detection and timestamp parsing all meet edge cases
+from live systems: syslog, pipe-delimited, bracketed, `nova` request-context, Java stack
 traces, 1990s web-access logs, structured JSON, and SSH brute-force noise -
 template counts from a handful to well over a thousand.
 
 | File | Domain | Notable messiness |
-|------|--------|-------------------|
+| --- | --- | --- |
 | `loghub_mac` | macOS syslog | highest template diversity, hex/IPv6 |
 | `loghub_linux` | Linux syslog | varied daemon/auth messages |
 | `loghub_openssh` | SSH auth | repetitive failed-login (brute force) |
@@ -32,15 +32,16 @@ template counts from a handful to well over a thousand.
 
 ## Template-mining golden
 
-`template_mining_golden.json.gz` is the template-mining output drain3 0.9.11 produced on the first 3000 lines of each corpus, under five miner configurations. `tests/integration/test_template_equivalence.py` holds `logreducer.template_mining` to it. Rebuilding a corpus invalidates that corpus's entries.
+`template_mining_golden.json.gz` is the output Drain3 produced, at the release the command below pins, on the first 3000 lines of each corpus, under five miner configurations. `tests/integration/test_template_equivalence.py` holds `logreducer.template_mining` to it. Rebuilding a corpus invalidates that corpus's entries.
 
-`template_mining_quiet_golden.json.gz` is what the same drain3 produced over each corpus's quiet lines alone (lines naming no CRITICAL, FATAL or ERROR level), which is all the reducer mines. Rebuild it from the repository root, in an isolated environment, because drain3 is a frozen reference and not a dependency:
+`template_mining_quiet_golden.json.gz` is what the same drain3 produced over each corpus's quiet lines alone (lines naming no CRITICAL, FATAL or ERROR level), which is all the reducer mines. Rebuild it from the repository root, in an isolated environment, because Drain3 is a frozen reference and not a dependency:
 
 ```bash
+# pin: the release that wrote template_mining_golden.json.gz
 uvx --python 3.14 --with drain3==0.9.11 python -I tests/testdata/build_quiet_golden.py
 ```
 
-The script first replays every corpus over all lines and exits if drain3 does not reproduce `template_mining_golden.json.gz`.
+The script first replays every corpus over all lines and exits if Drain3 doesn't reproduce `template_mining_golden.json.gz`.
 
 ## PII cleansing
 

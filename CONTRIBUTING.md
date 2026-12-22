@@ -109,19 +109,23 @@ it is given and drops the rest.
 
 ### Where things live
 
+The modules under `src/logreducer/`, then the tests:
+
 | Path | Holds |
 |---|---|
-| `src/logreducer/core.py` | `LogReducer` -- the four modes, the multi-pass orchestration, stats, output |
-| `src/logreducer/sources.py`, `sinks.py` | the two structural protocols that ARE the integration surface, plus `FileSource` and `FileSink` |
-| `src/logreducer/sql.py`, `clickhouse.py`, `kafka.py` | the optional adapters, one extra each |
-| `src/logreducer/patterns.py`, `anomaly.py`, `temporal.py` | Drain3 mining and fuzzy dedup, Isolation Forest, time-window grouping |
-| `src/logreducer/template_mining.py` | the Drain template miner, derived from Drain3 (credited under License) |
-| `src/logreducer/memory.py` | `MemoryMonitor`, `BoundedDeduplicator`, the file read strategies |
-| `src/logreducer/sampling.py`, `target.py` | dialect-aware SQL sampling, and the `reduce_to_target` batch loop |
-| `src/logreducer/config.py` | `BigDialConfig`, the level presets, the `from_env` cascade |
-| `src/logreducer/cli.py` | the `logreducer` entry point, dispatching on the `--dsn` scheme |
-| `tests/unit/`, `tests/integration/` | server-free, and `integration`-marked against running services |
-| `tests/testdata/` | gzipped, PII-cleansed slices of public log datasets, with a manifest and a rebuild tool |
+| `core.py` | `LogReducer`: the modes, the passes, stats and output |
+| `sources.py`, `sinks.py` | The two protocols, `FileSource` and `FileSink` |
+| `sql.py`, `clickhouse.py`, `kafka.py` | The adapters, one extra each |
+| `patterns.py` | Template mining and fuzzy dedup |
+| `anomaly.py`, `temporal.py` | Isolation Forest, and time-window grouping |
+| `template_mining.py` | The template miner derived from Drain3 |
+| `memory.py` | Memory limits, exact dedup, file read strategies |
+| `sampling.py`, `target.py` | SQL sampling, and the `reduce_to_target` loop |
+| `config.py` | `BigDialConfig`, the level presets, `from_env` |
+| `cli.py` | The `logreducer` command |
+| `tests/unit/` | Tests that need no server |
+| `tests/integration/` | Corpus and adapter tests, some against running services |
+| `tests/testdata/` | Cleansed slices of public log datasets |
 
 ### Commands that prove a change
 
@@ -132,32 +136,33 @@ hyperi-ci check        # the canonical local gate -- there is no Makefile
 
 Individually: `uv run ruff format`, `uv run ruff check --fix`,
 `uv run mypy src/logreducer`, `uv run ty check src/logreducer`,
-`uv run pytest -q`, `uv build`. Three ways a passing run misleads:
+`uv run pytest -q`, `uv build`. Three results mislead:
 
-| It looks like | It is actually |
-|---|---|
-| `pytest -q` covered the adapters | Nothing is deselected by default -- `addopts` is `-ra -q --strict-markers --strict-config`, so `tests/integration/` is collected and then SKIPS when there is neither a configured endpoint nor Docker. CI sets no env vars, so CI always takes the docker path and a local run may not have |
-| the tree tells you the version | It does not. The version in `pyproject.toml` and `VERSION` lags the newest tag and PyPI. semantic-release resolves the version at release time |
-| coverage is at the stated floor | `min_coverage` is the gate, not the coverage a run reports. `vulture` is set to `warn`, not fail, because a library's public API reads as unused to dead-code analysis |
+- `pytest -q` can finish with the adapters untested. An adapter test skips when it has no configured endpoint and no Docker, and the corpus tests beside it still run. CI sets no endpoint, so it uses Docker.
+- The version in `pyproject.toml` and `VERSION` lags the newest tag. semantic-release resolves it at release time.
+- `min_coverage` is the gate, and not the coverage a run reports. `vulture` warns and never fails, because a library's public API reads as unused.
 
 ### What tends to bite
 
+`core.py` holds the first four of these rules, `patterns.py` the fifth:
+
 | Don't | Do | Why |
 |---|---|---|
-| Hand `reduce()` a bare generator | Hand it an object with an `__iter__` that returns a FRESH iterator each call | `reduce()` counts lines in one pass then re-reads to process, and hybrid reads again. A one-shot iterator is drained by the count and leaves nothing behind, so it raises `TypeError` rather than returning an empty result (`core.py`) |
-| Assume a reused `LogReducer` starts clean | Nothing -- `_reset_components()` rebuilds them per run | The dedup seen-set, both Drain3 miners and the fuzzy LSH accumulate per line. Carried into the next run they drop every line as seen and return empty (`core.py`) |
-| Share one deduplicator across hybrid's two passes | Rebuild it before the anomaly pass | The pattern pass consumes the seen-set, so the anomaly pass sees everything as seen and no anomalies survive. Hybrid silently degrades to pattern mode (`core.py`) |
-| Assume an unknown config keyword is ignored | Read the `ValueError` and fix the name | A silently dropped override means a user's tuning quietly does nothing (`core.py`) |
-| Assume every template is the final Drain3 one | Allow for a cluster the `max_clusters` cap evicted | `extract_patterns` re-reads each template from the live cluster once the feed ends, so a varying cluster keeps its `<*>` slots and the priority boost counts them. A cluster LRU-evicted mid-feed is gone by then and keeps the template it had when first seen (`patterns.py`) |
-| Hand-edit the version | Land a conventional commit and let semantic-release do it | semantic-release writes `VERSION`, the changelog and the tag from the commit type, so a hand edit is overwritten at the next release |
+| Hand `reduce()` a bare generator | Hand it an object that returns a fresh iterator each time | Counting would drain it, so `reduce()` raises `TypeError` first |
+| Keep analysis state between runs | Leave `_reset_components()` to rebuild it for each run | Every line in the next run reads as seen, and the result is empty |
+| Share one deduplicator across hybrid's passes | Rebuild it before the anomaly pass | The anomaly pass finds nothing, and hybrid becomes pattern mode |
+| Ignore an unknown config keyword | Raise `ValueError` with its name | The user's tuning does nothing and nobody is told |
+| Assume every template is the final one | Allow for a cluster `max_clusters` evicted | It keeps the template it had when first seen |
+| Edit the version by hand | Land a conventional commit | semantic-release overwrites it at the next release |
 
 ### Where this sits
 
-One declared edge in `dfe-infra/suite.yaml`.
+dfe-engine is the one repo in the suite that uses logreducer. It declares `logreducer[enhanced]` with a version floor in its `pyproject.toml`, and imports it inside its `smart` and `anomaly` sampler modes:
 
-| Repo | Direction | Kind | Mechanism |
-|---|---|---|---|
-| dfe-engine | outbound | `python-dep` | dfe-engine declares `logreducer[enhanced]` with a version floor in its `pyproject.toml` and imports it lazily, inside the `smart` and `anomaly` sampler modes: `LogReducer` and `logreducer.clickhouse` in `src/dfe_engine/sampling/service.py`, `logreducer.kafka` in `src/dfe_engine/sampling/kafka_reader.py`. Each release is checked against that floor, then taken with `uv lock --upgrade-package logreducer` and the engine's tests |
+- `src/dfe_engine/sampling/service.py` uses `LogReducer` and `logreducer.clickhouse`.
+- `src/dfe_engine/sampling/kafka_reader.py` uses `logreducer.kafka`.
+
+Check each release against that floor, then take it with `uv lock --upgrade-package logreducer` and run the engine's tests.
 
 `dfe-stack suite --consumer logreducer` returns an empty edge list: no repo in
 that graph is something this library depends on. The runtime dependencies

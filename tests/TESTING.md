@@ -2,10 +2,14 @@
 
 The general rules are hyperi-ai's testing standard (`standards/universal/testing.md` in hyperi-ai). This page covers what logreducer does on top of them.
 
-| Level | Runs | Command |
+Core gives the quick answer, and full is what a release waits on:
+
+| Tier | Runs | Command |
 |---|---|---|
-| core | locally, every push and PR | `hyperi-ci run test`, or `uv run pytest` |
-| full | nightly (`schedule` in `.github/workflows/ci.yml`) and before every release (`test.full.required_for_release: true`) | `hyperi-ci run test --tier full` |
+| core | Locally, and on every push and PR | `hyperi-ci run test` |
+| full | Nightly, and before every release | `hyperi-ci run test --tier full` |
+
+`uv run pytest` runs the core tier too. The nightly run is the `schedule` in `.github/workflows/ci.yml`, and `test.full.required_for_release: true` holds a release for it.
 
 `addopts` deselects nothing, so core and full run the same tests. The full tier is what a release waits on. A test that grows slow enough to move out of core gets a marker and an `addopts -m` deselect, and full still runs it.
 

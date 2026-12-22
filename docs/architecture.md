@@ -1,163 +1,115 @@
 # logreducer architecture
 
-Why the engine is built the way it is. The README covers what it does and how to
-drive it -- this page is the reasoning and the invariants a caller cannot infer
-from the API.
-
-You have gigabytes of logs and a question. Reading all of it is not an option,
-and a random sample is worse than it sounds: random throws away the rare lines,
-which are usually the interesting ones, and keeps thousands of copies of the line
-that repeats. What a reader actually wants is one of each kind of line, plus the
-outliers.
-
-Two constraints make that harder than picking a sample.
-
-- The input does not fit in memory, and neither does the set of UNIQUE lines. A
-  10 GB log with 40 million distinct lines will not fit either way, so the engine
-  must hold neither.
-- Some reduction modes need more than one look at the data, and the data might be
-  a database query or a Kafka topic rather than a file.
-
-## A reduction engine behind two protocols
-
-The core does no IO at all. Input is a `Source` -- anything with an `__iter__` that
-yields `str` and can be iterated more than once. Output is a `Sink` --
-`write(lines) -> int`. Those two structural protocols are the whole IO
-surface.
-
-They are protocols rather than base classes on purpose. A `list[str]` is a `Source`
-as it stands, and an application's object becomes one without importing
-anything from here.
-
-The point of that boundary is ownership. The engine never manages a connection,
-so there is nothing for it to leak, nothing for it to time out, and no
-credential inside it. The adapters that DO own connections -- SQLAlchemy,
-clickhouse-connect, confluent-kafka -- sit behind optional extras, and the core
-never imports them.
-
-Sources hand lines to the core on every pass, and the core returns the reduced lines and can write them to a sink.
+logreducer reads a log more than once and returns a few examples of each kind of line, or the outliers, or both. The engine does no IO, so your application or the CLI hands it lines and takes the result.
 
 ```mermaid
 flowchart LR
     accTitle: L3 Components -- logreducer
-    accDescr: Sources hand lines to the LogReducer core on every pass. The core returns the reduced lines to its caller and can also write them to a sink.
+    accDescr: Your logs reach Sources, which hand lines to LogReducer on every pass. LogReducer returns the reduced lines to the caller and can also write them to Sinks.
 
-    sources[["Sources"]]
-    core[["LogReducer"]]
+    logs["Your logs"]
+
+    subgraph lib["logreducer"]
+        direction LR
+        sources["Sources"]
+        core["LogReducer"]
+        sinks["Sinks"]
+    end
+
     caller["Caller"]
-    sinks[["Sinks"]]
 
-    sources -->|lines| core
-    core -->|reduced lines| caller
-    core -->|reduced lines| sinks
+    logs --> sources
+    sources --> core
+    core --> sinks
+    core --> caller
 
     classDef default fill:#F8FAFC,stroke:#64748B,stroke-width:1px,color:#0F172A
     classDef ext fill:#EEF0F2,stroke:#6B7280,stroke-width:1px,stroke-dasharray:4 3,color:#1F2937
-    class caller ext
+    classDef group fill:none,stroke:#64748B,stroke-width:1px,stroke-dasharray:2 4
+    class logs,caller ext
+    class lib group
 ```
 
 *Figure 1. L3 Components -- logreducer. Caller is the application or CLI that called `reduce()`.* Up: top of logreducer. Down: [L4 Detail -- Reduction pipeline](../README.md#how-it-works), [L4 Detail -- Choosing a mode](../README.md#how-it-works), [L4 Detail -- Sources and sinks](library-guide.md#sources-and-sinks), [L4 Detail -- Collecting a target](library-guide.md#collecting-a-target-number-of-lines).
 
-## Every source is re-iterable
+## How data flows
 
-`reduce()` counts lines in one pass to compute the reduction ratio, then re-reads
-the source to process it. Hybrid mode reads it a third time. So `__iter__` has to
-return a FRESH iterator every call.
+1. The caller passes a source to `reduce()`. Any object that yields `str` lines and can be read again is one, a `list[str]` included.
+2. A first pass counts the lines for the reduction ratio and sets the severe ones aside.
+3. A second pass runs the mode's steps on the rest. Pattern and anomaly mode drop exact duplicates first.
+4. Hybrid mode reads the source a third time for its anomaly pass.
+5. The reduced lines go back to the caller, and to a sink when one is given.
 
-A bare generator satisfies the type and breaks the contract, and the failure is
-silent in the worst way -- the counting pass drains it and the processing pass
-finds nothing, so the result is an empty list rather than an error. That is why
-`reduce()` tests `iter(source) is source` and raises `TypeError` up front.
+## Components
 
-Every adapter follows from the same requirement. `SQLSource` re-runs its query per
-pass. `KafkaSource` re-reads from the earliest offset and never commits.
-`FileSource` re-opens the file and streams it again. A SQL sample needs a seed
-for the same reason: an unseeded one hands pass two a different set of rows
-than pass one, and the reducer then compares two populations.
+The parts inside Figure 1's boundary, each open to your objects except the core:
 
-## What streams, and what cannot
-
-Pattern mode streams. Exact dedup, optional fuzzy dedup and Drain3
-mining run as one generator pipeline, so the unique-line set is never collected
-into a list. Peak memory is the bounded dedup cache, the fuzzy index (the same `dedup_cache_size` window), the Drain3 template store and the results of evicted templates, and none of them grows with the number of unique lines the source has. The one exception is the severe-line store, which keeps one line per distinct ERROR, FATAL or CRITICAL message in every mode, up to `max_severe_shapes` (`max_patterns` by default).
-
-An evicted template's result is kept as long as it can still make the `max_patterns` cut. Its count stops changing once the dedup cache has dropped the lines that fed it, so from then on it competes for one of `max_patterns` places, and a result that loses one can never win it back. That keeps the output identical to ranking every template ever seen.
-
-In a 2026-11-01 test run the fuzzy index used about 1.8 KB per entry, so the preset windows hold about 180 MB at enhanced (100K lines) and 360 MB at maximum (200K), inside their 1 GB and 2 GB budgets.
-
-Drain3 compares each line with every template stored at the leaf it reaches, so
-time grows with the square of the template count when lines share no tokens.
-`max_leaf_clusters` (128 by default) compares a line with the templates at its leaf
-that last took a line, and `max_clusters` (10,000) bounds the store. A 2026-11-27
-test run on the 40,000-line HealthApp corpus took 1.8 s with the cap and 23 s without,
-and the cap found 2% more templates. One-token lines, compact JSON among them, are looked up by token.
-
-Temporal mode returns one example per time window and template, ranked by severity and count, and does not stream. It reads every line and a parsed entry per line
-into memory before grouping, so it ignores `max_memory_gb`. A 2026-10-31 test run on an 80 MB
-file peaked at 832 MB, against 156 MB for pattern mode.
-
-Anomaly mode cannot stream. Isolation Forest over a TF-IDF matrix is batch ML and
-needs its rows at once, so `anomaly_max_rows` reservoir-samples them with a fixed
-seed, 10,000 by default, trading anomaly recall for a bounded matrix. Terms are
-hashed into columns rather than held in a vocabulary, so memory follows the rows
-and their length, not the distinct terms.
-
-## Collecting a target instead of reducing everything
-
-`reduce_to_target` is a different loop for a different question: about N
-representative lines, rather than all of the input reduced. It pulls fresh random
-batches, reduces each, and accumulates distinct representatives until one of five
-stop conditions fires -- target, exhausted, max_fetches, plateau, or memory.
-Batch size is resized from the observed average row bytes, so peak memory stays
-around one batch plus the accumulator.
-
-The stop reason is reported rather than hidden, because "plateau" and "target"
-mean very different things about the answer you are holding.
-
-## Determinism
-
-Every sample the engine draws itself is seeded. The anomaly reservoir, the
-normal-context sample and a sampled `FileSource` use a fixed seed. A SQL sample
-is reproducible when you pass `sample_seed`: an unseeded one is accepted and may
-differ between passes. ClickHouse `SAMPLE` is deterministic with no seed.
-`reduce_to_target` is the exception:
-each round wants fresh rows, so a database draws its batch unseeded, and the
-client-side reservoir for any other source is seeded when you pass `seed`, and unseeded otherwise.
-
-That is not a security property, and there is no security requirement in picking
-log lines. It is a correctness property the multi-pass design depends on: pass
-two has to see what pass one saw.
-
-The same property is why SQLite raises `SamplingNotSupported` for a seeded sample instead
-of quietly giving an unseeded one. SQLite has no seedable RNG, so it cannot keep
-the promise, and pretending otherwise would produce a result that looks
-reproducible and is not.
-
-## Embedding in a host application
-
-Three hooks, none of which needs the library to know anything about the host.
-
-| Hook | How |
+| Part | Role |
 |---|---|
-| Config | Build a `BigDialConfig` from the host's cascade and inject it, or call `BigDialConfig.from_env(prefix, fallback)` where the prefixed name beats the bare one. Keyword arguments still win on top |
-| Logging | Off by default. With `enable_logging=True` and no `log_file` the reducer registers no handler, so records flow through the host's handlers formatted by the host's standard. Building a reducer applies its config's logging, so `setup_logging(enable=True, own_sinks=False)` after it hands the level to the host too |
-| IO | The `Source` and `Sink` protocols above |
+| Sources | Yield lines from a file, SQL, ClickHouse, Kafka or a list |
+| LogReducer | Deduplicate, mine templates, find outliers and rank |
+| Sinks | Write the reduced lines to a file, Kafka or your object |
 
-## Invariants
+A source has an `__iter__`, and a sink has `write(lines) -> int`. Both are structural protocols, so your object is one without importing logreducer.
 
-1. `__iter__` returns a fresh iterator, checked at the entry point rather than documented and hoped for.
-2. The core imports no IO library. An adapter's dependency is an extra, and the core never imports the adapter modules.
-3. Analysis state is per run. `_reset_components()` rebuilds the dedup seen-set, both Drain3 miners and the fuzzy LSH, so one `LogReducer` is reusable across calls and hybrid's two passes cannot poison each other. Without it every line reads as seen and the result is empty.
-4. An unknown config keyword raises. A silently dropped override is tuning that quietly does nothing, which is worse than a failure.
-5. The row-to-line convention is shared. The database adapters take the FIRST column, skip NULLs and skip blank lines, matching `FileSource`, so the same data reduces identically whichever source carried it.
-6. Samples the engine draws are seeded, and a SQL sample is reproducible when you pass `sample_seed`. See above.
-7. Config enums serialise as their `.value`, so metadata survives `json.dumps` and no `OutputFormat.LINE`-style repr leaks into output.
-8. A memory ceiling above 70% of available RAM is clamped with a warning rather than accepted, whether it comes from the config or a `LogReducer` argument.
+## External dependencies
 
-Three figures are approximate. `input_lines` and the reduction ratio come from the counting pass over the
-source. A size-sampled `FileSource` yields its SAMPLED line count, so on a very
-large file both figures describe the sample rather than the file. Say which when
-quoting them.
+- The core needs no server and no connection. psutil, numpy, scikit-learn and typer are its Python packages.
+- The `sql`, `clickhouse` and `kafka` extras add the client for each adapter. The core never imports an adapter module.
+- The `enhanced` extra adds fuzzy dedup and faster hashing.
 
-`estimate_processing` is a size-based estimate and nothing more -- it reads the
-file size and the chosen read strategy, and does not look at the content.
+## Deployment variants
+
+- As a CLI, `logreducer` picks a source from the `--dsn` scheme or the file name.
+- As a library, your application builds the source. A SQL or ClickHouse source borrows your client, or opens one from a DSN and closes it with the source.
+- Inside a larger application, inject a `BigDialConfig` from your config, or call `BigDialConfig.from_env(prefix, fallback)`. Keyword arguments win over both.
+- Logging is off by default. With `enable_logging=True` and no `log_file`, records go through your application's handlers. To take your application's level as well, call `setup_logging(enable=True, own_sinks=False)` after you build the reducer.
+
+## Design considerations
+
+### Memory
+
+Pattern mode streams. Its peak is the dedup cache, the fuzzy index, the template store and the results of evicted templates, and none of them grows with the number of unique lines. The fuzzy index is the largest, and `dedup_cache_size` limits it.
+
+- Severe lines are the exception. One line is kept for each distinct ERROR, FATAL or CRITICAL message once its numbers, addresses and IDs are masked, up to `max_severe_shapes` (`max_patterns` when unset).
+- Temporal mode doesn't stream. It holds every line and a parsed entry for each, and ignores `max_memory_gb`.
+- Anomaly mode can't stream, because Isolation Forest needs its rows at once. `anomaly_max_rows` samples them, 10,000 by default, which trades recall for a bounded matrix.
+- A memory ceiling above 70% of available RAM is lowered with a warning.
+
+### Speed
+
+Drain3 compares a line with every template at the leaf it reaches, so time grows with the square of the template count when lines share no tokens. `max_leaf_clusters` limits that to the templates that last took a line, 128 by default.
+
+### The same answer twice
+
+A source is read more than once, so each pass has to see the same lines. The anomaly sample, the normal-context sample and a sampled `FileSource` use a fixed seed. A SQL sample is reproducible when you pass `sample_seed`, and ClickHouse `SAMPLE` is without one.
+
+SQLite has no seedable random function, so a seeded sample raises `SamplingNotSupported`. `reduce_to_target` wants fresh rows each round, so a database draws its batch unseeded. Any other source is seeded when you pass `seed`.
+
+### Counts that are approximate
+
+`input_lines` and the reduction ratio come from the counting pass. For a file sampled because of its size, both describe the sample. `estimate_processing` reads the file's size and never its content.
+
+## Why it's built this way
+
+- A random sample drops the rare lines, which are often the ones you want, and keeps thousands of copies of the common one. One example of each kind keeps both.
+- A generator passes the type check and is empty on the second pass. `reduce()` tests `iter(source) is source` and raises `TypeError`, because the result would otherwise be an empty list.
+- `SQLSource` runs its query again for each pass, `KafkaSource` reads again from the earliest offset and never commits, and `FileSource` reopens the file.
+- `_reset_components()` rebuilds the dedup set, the template miners and the fuzzy index for each run. Without it every line in a second run reads as seen, and hybrid's anomaly pass finds nothing.
+- An evicted template keeps its result while it can still make the `max_patterns` cut. The output is the same as ranking every template ever seen.
+- An unknown config keyword raises, because a dropped one is tuning that does nothing.
+- The database adapters take the first column and skip NULLs and blank lines, as `FileSource` skips blank lines. The same lines in the same order reduce the same way from any of them.
+- `reduce_to_target` reports why it stopped: target, exhausted, max_fetches, plateau or memory. A plateau and a met target say different things about the answer.
+
+## Diagram map
+
+- Figure 1, L3 Components -- logreducer
+  - [L4 Detail -- Reduction pipeline](../README.md#how-it-works)
+  - [L4 Detail -- Choosing a mode](../README.md#how-it-works)
+  - [L4 Detail -- Sources and sinks](library-guide.md#sources-and-sinks)
+  - [L4 Detail -- Collecting a target](library-guide.md#collecting-a-target-number-of-lines)
+
+## What's next
+
+- [Library guide](library-guide.md): sampling, memory, custom sources and sinks, and configuration
+- [Contributing](../CONTRIBUTING.md#context): how to work in the repository
