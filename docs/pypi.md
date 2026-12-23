@@ -15,6 +15,8 @@ It ships as a CLI and as a Python library with an IO-agnostic core.
 - Seeded SQL sampling, PostgreSQL `TABLESAMPLE` and ClickHouse `SAMPLE` for large tables, and `reduce_to_target` to collect about N representative lines from a large source, holding roughly one batch in memory.
 - Injection points for a host application's config cascade and logging.
 
+LogReducer needs Python 3.14 or later. On an older Python, uv and pip install an old release without a warning.
+
 Install it and reduce a list of lines:
 
 ```console

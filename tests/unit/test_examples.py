@@ -1,18 +1,25 @@
-"""The deployment recipes in examples/ install on the Python the package requires."""
+"""The install instructions name a Python the package runs on."""
 
 import re
 import tomllib
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_example_images_meet_requires_python():
+@pytest.mark.parametrize("page", ["docs/pypi.md", "examples/README.md"])
+def test_install_instructions_meet_requires_python(page: str):
     requires = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["requires-python"]
     floor_match = re.fullmatch(r">=(\d+)\.(\d+)", requires)
     assert floor_match, requires
     floor = tuple(int(part) for part in floor_match.groups())
-    images = re.findall(r"python:(\d+)\.(\d+)", (ROOT / "examples" / "README.md").read_text(encoding="utf-8"))
+    text = (ROOT / page).read_text(encoding="utf-8")
+    # Matches python:3.14-slim, --python 3.14, python-version: "3.14" and "Python 3.14".
+    named = re.findall(r'(?i)python(?:-version)?:?\s*"?(\d+)\.(\d+)', text)
 
-    assert images
-    assert all((int(major), int(minor)) >= floor for major, minor in images), images
+    assert named
+    assert all((int(major), int(minor)) >= floor for major, minor in named), named
+    # uv falls back to an old release when the default Python is below the floor.
+    assert not re.findall(r"(?:uv tool|pipx) install (?!--python )", text)
