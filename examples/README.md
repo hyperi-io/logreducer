@@ -90,6 +90,6 @@ logreducer /var/log/app/$(date +%Y%m%d_%H).log \
 
 ## More material
 
-- Real-world sample logs to try: [data/samples/](../data/samples/) (public LogHub datasets)
+- Ten sample logs to try, each following an incident: [data/samples/](../data/samples/)
 - The test suite doubles as usage documentation: [tests/](../tests/)
 - All CLI options: `logreducer --help`

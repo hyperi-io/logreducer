@@ -1,0 +1,1186 @@
+10-14 08:00:11.335  2110  2231 D StepSensor: onSensorChanged steps=3127 accuracy=3
+10-14 08:00:11.485 14210 14271 D TileFetch: tile 16/60363/39490 54919 bytes in 3147 ms 🗺
+10-14 08:00:14.452  2110  2231 D StepSensor: onSensorChanged steps=3131 accuracy=1
+10-14 08:00:15.485  1893  2044 D BatteryService: level:41 scale:100 status:3 health:2 present:true voltage:3669 temperature:384 technology:Li-ion
+10-14 08:00:15.706 14210 14271 D TileFetch: tile 12/60271/39385 32516 bytes in 1317 ms 🗺
+10-14 08:00:29.016 14210 14271 D TileFetch: tile 17/60589/39821 37899 bytes in 1231 ms 🗺
+10-14 08:00:29.410 14210 14210 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+10-14 08:00:46.928 14210 14210 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+10-14 08:00:53.591  2110  2231 D StepSensor: onSensorChanged steps=3139 accuracy=0
+10-14 08:00:59.790 14210 14218 I xample.trailmap: Background concurrent copying GC freed 166888(6MB) AllocSpace objects, 2(799KB) LOS objects, 34% free, 20MB/123MB, paused 77us,248us total 215.768ms
+10-14 08:01:02.602  2110  2231 D StepSensor: onSensorChanged steps=3148 accuracy=3
+10-14 08:01:05.030  1893  2044 D BatteryService: level:40 scale:100 status:3 health:2 present:true voltage:3660 temperature:371 technology:Li-ion
+10-14 08:01:06.710 14210 14210 I Choreographer: Skipped 173 frames!  The application may be doing too much work on its main thread.
+10-14 08:01:12.956  1204  1371 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:e9:86:21 reason=3 locally_generated=1
+10-14 08:01:13.774  1204  1385 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-90 noise=9999 txrate=13000
+10-14 08:01:14.173 14210 14210 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+10-14 08:01:21.009  2110  2231 D StepSensor: onSensorChanged steps=3151 accuracy=3
+10-14 08:01:29.073 14210 14271 W TileFetch: tile 13/60441/39647 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:01:29.613 14210 14271 D TileFetch: tile 16/60710/39708 33392 bytes in 72 ms 🗺
+10-14 08:01:31.631 14210 14210 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+10-14 08:01:33.348  2110  2231 D StepSensor: onSensorChanged steps=3158 accuracy=1
+10-14 08:01:37.284  1204  1305 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-82 noise=9999 txrate=13000
+10-14 08:01:39.499  1204  1314 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-64 noise=9999 txrate=13000
+10-14 08:01:41.573  2110  2231 D StepSensor: onSensorChanged steps=3165 accuracy=2
+10-14 08:01:45.146  1204  1318 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:7b:5f:64 reason=3 locally_generated=1
+10-14 08:01:46.446  1204  1374 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-65 noise=9999 txrate=13000
+10-14 08:01:49.994 14210 14271 W TileFetch: tile 17/60923/39378 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:01:55.866 14210 14210 I Choreographer: Skipped 158 frames!  The application may be doing too much work on its main thread.
+10-14 08:02:01.983  2110  2231 D StepSensor: onSensorChanged steps=3167 accuracy=3
+10-14 08:02:04.133 14210 14218 I xample.trailmap: Background concurrent copying GC freed 171347(8MB) AllocSpace objects, 10(200KB) LOS objects, 48% free, 59MB/184MB, paused 777us,156us total 153.427ms
+10-14 08:02:04.697 14210 14218 I xample.trailmap: Background concurrent copying GC freed 45946(7MB) AllocSpace objects, 40(679KB) LOS objects, 24% free, 68MB/146MB, paused 291us,97us total 229.842ms
+10-14 08:02:04.794  2110  2231 D StepSensor: onSensorChanged steps=3171 accuracy=3
+10-14 08:02:07.201  2110  2231 D StepSensor: onSensorChanged steps=3180 accuracy=1
+10-14 08:02:08.323  2110  2231 D StepSensor: onSensorChanged steps=3186 accuracy=2
+10-14 08:02:08.698  1204  1347 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=6500
+10-14 08:02:09.095  2110  2231 D StepSensor: onSensorChanged steps=3187 accuracy=3
+10-14 08:02:11.279 14210 14218 I xample.trailmap: Background concurrent copying GC freed 87573(4MB) AllocSpace objects, 2(586KB) LOS objects, 23% free, 57MB/152MB, paused 210us,88us total 240.105ms
+10-14 08:02:11.582 14210 14271 W TileFetch: tile 16/60354/39010 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:02:15.032  2110  2231 D StepSensor: onSensorChanged steps=3195 accuracy=0
+10-14 08:02:16.848  2110  2231 D StepSensor: onSensorChanged steps=3203 accuracy=3
+10-14 08:02:20.330 14210 14271 D TileFetch: tile 14/60786/39804 35961 bytes in 2859 ms 🗺
+10-14 08:02:23.795  1204  1316 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-68 noise=9999 txrate=26000
+10-14 08:02:27.093  1204  1386 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:77:f3:30 reason=3 locally_generated=1
+10-14 08:02:30.635 14210 14210 I Choreographer: Skipped 188 frames!  The application may be doing too much work on its main thread.
+10-14 08:02:34.330 14210 14210 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+10-14 08:02:49.096  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:ca:e1:5e reason=3 locally_generated=1
+10-14 08:02:56.976 14210 14218 I xample.trailmap: Background concurrent copying GC freed 86367(7MB) AllocSpace objects, 10(232KB) LOS objects, 59% free, 86MB/101MB, paused 341us,168us total 126.688ms
+10-14 08:02:57.214 14210 14210 I Choreographer: Skipped 134 frames!  The application may be doing too much work on its main thread.
+10-14 08:02:58.528  1204  1356 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=6500
+10-14 08:03:00.336  1204  1382 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-87 noise=9999 txrate=13000
+10-14 08:03:01.493 14210 14218 I xample.trailmap: Background concurrent copying GC freed 82896(9MB) AllocSpace objects, 30(595KB) LOS objects, 41% free, 80MB/95MB, paused 557us,181us total 229.853ms
+10-14 08:03:02.271 14210 14271 D TileFetch: tile 16/60548/39449 43877 bytes in 457 ms 🗺
+10-14 08:03:04.526 14210 14218 I xample.trailmap: Background concurrent copying GC freed 79079(5MB) AllocSpace objects, 23(528KB) LOS objects, 32% free, 25MB/94MB, paused 269us,58us total 247.470ms
+10-14 08:03:07.384 14210 14218 I xample.trailmap: Background concurrent copying GC freed 91399(6MB) AllocSpace objects, 4(414KB) LOS objects, 60% free, 50MB/147MB, paused 690us,80us total 386.733ms
+10-14 08:03:08.407 14210 14271 D TileFetch: tile 13/60841/39576 36817 bytes in 3749 ms 🗺
+10-14 08:03:10.130 14210 14271 W TileFetch: tile 14/60086/39556 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:03:10.482 14210 14218 I xample.trailmap: Background concurrent copying GC freed 85404(8MB) AllocSpace objects, 5(881KB) LOS objects, 45% free, 27MB/156MB, paused 403us,29us total 146.073ms
+10-14 08:03:12.726 14210 14218 I xample.trailmap: Background concurrent copying GC freed 35927(3MB) AllocSpace objects, 2(191KB) LOS objects, 24% free, 65MB/133MB, paused 591us,115us total 233.870ms
+10-14 08:03:13.280  1204  1341 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-62 noise=9999 txrate=6500
+10-14 08:03:14.218  2110  2231 D StepSensor: onSensorChanged steps=3207 accuracy=0
+10-14 08:03:16.303  1204  1358 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:70:bc:ec reason=3 locally_generated=1
+10-14 08:03:16.535  2110  2231 D StepSensor: onSensorChanged steps=3215 accuracy=0
+10-14 08:03:17.480  2110  2231 D StepSensor: onSensorChanged steps=3223 accuracy=0
+10-14 08:03:19.025  1204  1303 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-90 noise=9999 txrate=13000
+10-14 08:03:21.043 14210 14271 D TileFetch: tile 14/60498/39716 38619 bytes in 1869 ms 🗺
+10-14 08:03:29.473 14210 14218 I xample.trailmap: Background concurrent copying GC freed 39136(8MB) AllocSpace objects, 15(864KB) LOS objects, 45% free, 84MB/160MB, paused 893us,89us total 68.659ms
+10-14 08:03:38.170 14210 14271 D TileFetch: tile 13/60292/39641 50326 bytes in 3411 ms 🗺
+10-14 08:03:38.292 14210 14210 I Choreographer: Skipped 153 frames!  The application may be doing too much work on its main thread.
+10-14 08:03:39.109  1893  2044 D BatteryService: level:40 scale:100 status:3 health:2 present:true voltage:3660 temperature:366 technology:Li-ion
+10-14 08:03:45.392 14210 14271 W TileFetch: tile 14/60021/39386 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:03:49.006 14210 14218 I xample.trailmap: Background concurrent copying GC freed 169510(9MB) AllocSpace objects, 40(270KB) LOS objects, 38% free, 88MB/101MB, paused 259us,47us total 230.141ms
+10-14 08:03:50.365 14210 14210 I Choreographer: Skipped 97 frames!  The application may be doing too much work on its main thread.
+10-14 08:03:52.680  2110  2231 D StepSensor: onSensorChanged steps=3232 accuracy=2
+10-14 08:03:53.174  2110  2231 D StepSensor: onSensorChanged steps=3236 accuracy=1
+10-14 08:03:56.740 14210 14271 D TileFetch: tile 17/60539/39306 9711 bytes in 560 ms 🗺
+10-14 08:04:00.477  2110  2231 D StepSensor: onSensorChanged steps=3241 accuracy=2
+10-14 08:04:03.089  1204  1316 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:e0:66:65 reason=3 locally_generated=1
+10-14 08:04:08.785 14210 14210 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+10-14 08:04:13.026  2110  2231 D StepSensor: onSensorChanged steps=3245 accuracy=0
+10-14 08:04:13.187  2110  2231 D StepSensor: onSensorChanged steps=3252 accuracy=1
+10-14 08:04:13.266  2110  2231 D StepSensor: onSensorChanged steps=3257 accuracy=2
+10-14 08:04:14.532  2110  2231 D StepSensor: onSensorChanged steps=3259 accuracy=2
+10-14 08:04:14.951  2110  2231 D StepSensor: onSensorChanged steps=3260 accuracy=3
+10-14 08:04:15.103 14210 14218 I xample.trailmap: Background concurrent copying GC freed 75288(7MB) AllocSpace objects, 6(94KB) LOS objects, 46% free, 23MB/91MB, paused 85us,40us total 174.596ms
+10-14 08:04:17.694  1204  1377 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=26000
+10-14 08:04:26.923  1204  1357 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-90 noise=9999 txrate=26000
+10-14 08:04:31.401 14210 14218 I xample.trailmap: Background concurrent copying GC freed 52311(6MB) AllocSpace objects, 11(147KB) LOS objects, 30% free, 72MB/186MB, paused 197us,290us total 62.125ms
+10-14 08:04:31.712  1204  1316 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-63 noise=9999 txrate=26000
+10-14 08:04:33.893  1893  2044 D BatteryService: level:40 scale:100 status:3 health:2 present:true voltage:3660 temperature:313 technology:Li-ion
+10-14 08:04:37.431 14210 14271 W TileFetch: tile 16/60464/39253 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:04:37.794 14210 14271 W TileFetch: tile 12/60192/39684 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:04:39.120  1204  1307 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-68 noise=9999 txrate=26000
+10-14 08:04:39.190 14210 14271 D TileFetch: tile 17/60218/39253 21592 bytes in 604 ms 🗺
+10-14 08:04:41.928  2110  2231 D StepSensor: onSensorChanged steps=3266 accuracy=1
+10-14 08:04:43.113  2110  2231 D StepSensor: onSensorChanged steps=3266 accuracy=1
+10-14 08:04:47.332 14210 14271 W TileFetch: tile 15/60125/39476 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:04:47.472 14210 14271 D TileFetch: tile 14/60788/39239 52980 bytes in 2036 ms 🗺
+10-14 08:04:49.590 14210 14210 I Choreographer: Skipped 116 frames!  The application may be doing too much work on its main thread.
+10-14 08:04:52.275  2110  2231 D StepSensor: onSensorChanged steps=3268 accuracy=2
+10-14 08:04:53.407 14210 14218 I xample.trailmap: Background concurrent copying GC freed 160732(9MB) AllocSpace objects, 1(338KB) LOS objects, 45% free, 51MB/156MB, paused 695us,217us total 123.552ms
+10-14 08:04:54.464  2110  2231 D StepSensor: onSensorChanged steps=3269 accuracy=2
+10-14 08:04:56.217 14210 14218 I xample.trailmap: Background concurrent copying GC freed 32227(9MB) AllocSpace objects, 20(561KB) LOS objects, 28% free, 44MB/103MB, paused 686us,175us total 360.961ms
+10-14 08:04:56.631 14210 14218 I xample.trailmap: Background concurrent copying GC freed 186411(4MB) AllocSpace objects, 35(481KB) LOS objects, 40% free, 24MB/171MB, paused 552us,291us total 81.853ms
+10-14 08:04:58.700 14210 14210 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+10-14 08:05:02.325 14210 14218 I xample.trailmap: Background concurrent copying GC freed 181402(6MB) AllocSpace objects, 38(19KB) LOS objects, 23% free, 72MB/122MB, paused 60us,75us total 107.732ms
+10-14 08:05:06.861 14210 14271 D TileFetch: tile 13/60983/39180 39811 bytes in 3311 ms 🗺
+10-14 08:05:06.873  1204  1370 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:4d:99:f9 reason=3 locally_generated=1
+10-14 08:05:07.219  1204  1358 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-71 noise=9999 txrate=6500
+10-14 08:05:09.691  2110  2231 D StepSensor: onSensorChanged steps=3272 accuracy=2
+10-14 08:05:12.420  1204  1340 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=13000
+10-14 08:05:15.048 14210 14210 I Choreographer: Skipped 86 frames!  The application may be doing too much work on its main thread.
+10-14 08:05:15.408  2110  2231 D StepSensor: onSensorChanged steps=3281 accuracy=2
+10-14 08:05:16.571 14210 14218 I xample.trailmap: Background concurrent copying GC freed 94012(6MB) AllocSpace objects, 15(568KB) LOS objects, 38% free, 31MB/122MB, paused 564us,105us total 88.060ms
+10-14 08:05:17.265  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:4f:55:2f reason=3 locally_generated=1
+10-14 08:05:21.194  1204  1324 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:f6:05:92 reason=3 locally_generated=1
+10-14 08:05:21.700 14210 14210 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+10-14 08:05:24.774  1204  1323 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:a7:0f:be reason=3 locally_generated=1
+10-14 08:05:25.888 14210 14271 D TileFetch: tile 13/60554/39842 5186 bytes in 81 ms 🗺
+10-14 08:05:25.931 14210 14218 I xample.trailmap: Background concurrent copying GC freed 169415(8MB) AllocSpace objects, 17(43KB) LOS objects, 20% free, 85MB/146MB, paused 380us,68us total 361.556ms
+10-14 08:05:26.511 14210 14218 I xample.trailmap: Background concurrent copying GC freed 50355(8MB) AllocSpace objects, 6(525KB) LOS objects, 41% free, 23MB/137MB, paused 888us,242us total 177.632ms
+10-14 08:05:28.107  1893  2044 D BatteryService: level:39 scale:100 status:3 health:2 present:true voltage:3651 temperature:354 technology:Li-ion
+10-14 08:05:28.303  1204  1322 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:79:15:fe reason=3 locally_generated=1
+10-14 08:05:32.527  1204  1321 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:ca:ee:00 reason=3 locally_generated=1
+10-14 08:05:36.120 14210 14271 W TileFetch: tile 12/60879/39820 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:05:38.523 14210 14210 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+10-14 08:05:39.469 14210 14210 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+10-14 08:05:39.496 14210 14271 D TileFetch: tile 14/60110/39526 49445 bytes in 3655 ms 🗺
+10-14 08:05:40.412  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:8c:9c:a3 reason=3 locally_generated=1
+10-14 08:05:41.210 14210 14271 W TileFetch: tile 16/60763/39674 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:05:41.638  2110  2231 D StepSensor: onSensorChanged steps=3281 accuracy=0
+10-14 08:05:42.364 14210 14218 I xample.trailmap: Background concurrent copying GC freed 44471(8MB) AllocSpace objects, 14(623KB) LOS objects, 54% free, 34MB/136MB, paused 248us,159us total 47.797ms
+10-14 08:05:45.634  1204  1315 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b7:a2:99 reason=3 locally_generated=1
+10-14 08:05:46.107  2110  2231 D StepSensor: onSensorChanged steps=3287 accuracy=0
+10-14 08:05:50.145  1893  2044 D BatteryService: level:39 scale:100 status:3 health:2 present:true voltage:3651 temperature:314 technology:Li-ion
+10-14 08:05:52.237  2110  2231 D StepSensor: onSensorChanged steps=3295 accuracy=0
+10-14 08:05:53.086  1204  1359 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=6500
+10-14 08:05:54.761  1204  1305 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:22:54:55 reason=3 locally_generated=1
+10-14 08:05:57.208 14210 14210 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+10-14 08:05:59.093 14210 14218 I xample.trailmap: Background concurrent copying GC freed 18340(8MB) AllocSpace objects, 28(91KB) LOS objects, 45% free, 80MB/148MB, paused 822us,241us total 341.972ms
+10-14 08:06:03.653  1204  1358 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:99:d6:42 reason=3 locally_generated=1
+10-14 08:06:07.168  1204  1300 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:60:bb:e5 reason=3 locally_generated=1
+10-14 08:06:08.187  1893  2044 D BatteryService: level:39 scale:100 status:3 health:2 present:true voltage:3651 temperature:290 technology:Li-ion
+10-14 08:06:08.897  2110  2231 D StepSensor: onSensorChanged steps=3304 accuracy=2
+10-14 08:06:12.096  2110  2231 D StepSensor: onSensorChanged steps=3307 accuracy=2
+10-14 08:06:12.400  1204  1343 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-81 noise=9999 txrate=26000
+10-14 08:06:13.211 14210 14271 D TileFetch: tile 12/60608/39888 44047 bytes in 1121 ms 🗺
+10-14 08:06:14.222 14210 14218 I xample.trailmap: Background concurrent copying GC freed 87831(5MB) AllocSpace objects, 6(892KB) LOS objects, 26% free, 54MB/149MB, paused 445us,40us total 155.498ms
+10-14 08:06:15.877  1893  2044 D BatteryService: level:39 scale:100 status:3 health:2 present:true voltage:3651 temperature:307 technology:Li-ion
+10-14 08:06:16.082  2110  2231 D StepSensor: onSensorChanged steps=3307 accuracy=3
+10-14 08:06:16.958  2110  2231 D StepSensor: onSensorChanged steps=3313 accuracy=1
+10-14 08:06:19.104 14210 14271 W TileFetch: tile 14/60019/39041 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:06:19.513 14210 14271 D TileFetch: tile 12/60466/39425 19684 bytes in 2117 ms 🗺
+10-14 08:06:22.606 14210 14218 I xample.trailmap: Background concurrent copying GC freed 137090(6MB) AllocSpace objects, 39(558KB) LOS objects, 25% free, 35MB/168MB, paused 830us,171us total 244.149ms
+10-14 08:06:25.339  1204  1390 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:d6:7c:0a reason=3 locally_generated=1
+10-14 08:06:25.827 14210 14271 W TileFetch: tile 17/60271/39022 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:06:25.987  1204  1364 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-72 noise=9999 txrate=13000
+10-14 08:06:28.910 14210 14210 I Choreographer: Skipped 184 frames!  The application may be doing too much work on its main thread.
+10-14 08:06:29.472  1204  1314 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-85 noise=9999 txrate=6500
+10-14 08:06:30.248  2110  2231 D StepSensor: onSensorChanged steps=3315 accuracy=3
+10-14 08:06:32.059 14210 14218 I xample.trailmap: Background concurrent copying GC freed 139552(3MB) AllocSpace objects, 21(277KB) LOS objects, 41% free, 29MB/112MB, paused 104us,282us total 333.190ms
+10-14 08:06:32.204  1204  1374 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:85:7b:71 reason=3 locally_generated=1
+10-14 08:06:32.782  2110  2231 D StepSensor: onSensorChanged steps=3316 accuracy=0
+10-14 08:06:37.244  1893  2044 D BatteryService: level:39 scale:100 status:3 health:2 present:true voltage:3651 temperature:344 technology:Li-ion
+10-14 08:06:37.545 14210 14271 W TileFetch: tile 13/60995/39675 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:06:38.095  2110  2231 D StepSensor: onSensorChanged steps=3319 accuracy=0
+10-14 08:06:38.710 14210 14210 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+10-14 08:06:39.166  1204  1378 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-86 noise=9999 txrate=26000
+10-14 08:06:41.582 14210 14271 D TileFetch: tile 14/60691/39979 20438 bytes in 2661 ms 🗺
+10-14 08:06:43.033 14210 14218 I xample.trailmap: Background concurrent copying GC freed 110546(8MB) AllocSpace objects, 15(430KB) LOS objects, 54% free, 75MB/145MB, paused 412us,67us total 152.151ms
+10-14 08:06:43.294  1204  1322 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=26000
+10-14 08:06:43.465 14210 14210 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+10-14 08:06:45.067  1893  2044 D BatteryService: level:38 scale:100 status:3 health:2 present:true voltage:3642 temperature:373 technology:Li-ion
+10-14 08:06:45.165  1893  2044 D BatteryService: level:38 scale:100 status:3 health:2 present:true voltage:3642 temperature:368 technology:Li-ion
+10-14 08:06:46.020 14210 14271 D TileFetch: tile 17/60580/39283 19538 bytes in 1339 ms 🗺
+10-14 08:06:47.368  1893  2044 D BatteryService: level:37 scale:100 status:3 health:2 present:true voltage:3633 temperature:332 technology:Li-ion
+10-14 08:06:48.606 14210 14210 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+10-14 08:06:48.991  1893  2044 D BatteryService: level:36 scale:100 status:3 health:2 present:true voltage:3624 temperature:301 technology:Li-ion
+10-14 08:06:49.363 14210 14271 W TileFetch: tile 12/60812/39187 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:06:49.865 14210 14218 I xample.trailmap: Background concurrent copying GC freed 33354(6MB) AllocSpace objects, 39(511KB) LOS objects, 24% free, 39MB/143MB, paused 184us,70us total 87.133ms
+10-14 08:06:50.789 14210 14271 D TileFetch: tile 16/60328/39132 25462 bytes in 2295 ms 🗺
+10-14 08:06:51.612  1204  1344 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:3b:bf:62 reason=3 locally_generated=1
+10-14 08:06:51.936  2110  2231 D StepSensor: onSensorChanged steps=3326 accuracy=3
+10-14 08:06:53.082  1204  1374 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-72 noise=9999 txrate=26000
+10-14 08:06:53.121 14210 14271 D TileFetch: tile 15/60136/39469 30473 bytes in 344 ms 🗺
+10-14 08:06:55.157 14210 14271 W TileFetch: tile 14/60852/39301 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:06:55.574 14210 14271 W TileFetch: tile 12/60247/39277 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:07:01.623  2110  2231 D StepSensor: onSensorChanged steps=3327 accuracy=1
+10-14 08:07:03.426  2110  2231 D StepSensor: onSensorChanged steps=3328 accuracy=3
+10-14 08:07:03.698  2110  2231 D StepSensor: onSensorChanged steps=3329 accuracy=1
+10-14 08:07:03.894 14210 14210 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+10-14 08:07:04.170  2110  2231 D StepSensor: onSensorChanged steps=3329 accuracy=0
+10-14 08:07:05.114  1893  2044 D BatteryService: level:36 scale:100 status:3 health:2 present:true voltage:3624 temperature:310 technology:Li-ion
+10-14 08:07:05.772  1204  1333 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-83 noise=9999 txrate=26000
+10-14 08:07:06.037  2110  2231 D StepSensor: onSensorChanged steps=3332 accuracy=2
+10-14 08:07:08.298  2110  2231 D StepSensor: onSensorChanged steps=3332 accuracy=3
+10-14 08:07:10.755 14210 14271 D TileFetch: tile 15/60336/39918 57005 bytes in 279 ms 🗺
+10-14 08:07:10.797 14210 14271 D TileFetch: tile 13/60943/39791 21462 bytes in 1588 ms 🗺
+10-14 08:07:11.744 14210 14210 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: FATAL EXCEPTION: main
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: Process: com.example.trailmap, PID: 14210
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: java.lang.RuntimeException: Unable to resume activity {com.example.trailmap/com.example.trailmap.MapActivity}: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:5236)
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:109)
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: Caused by: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: 	at com.example.trailmap.LayerDialog.show(LayerDialog.kt:71)
+10-14 08:07:12.000 14210 14210 E AndroidRuntime: 	... 11 more
+10-14 08:07:12.050  1893  2101 W ActivityTaskManager:   Force finishing activity com.example.trailmap/.MapActivity
+10-14 08:07:12.200  1204  1204 I Zygote  : Process 14210 exited due to signal 9 (Killed)
+10-14 08:07:12.535  2110  2231 D StepSensor: onSensorChanged steps=3337 accuracy=3
+10-14 08:07:12.537  2110  2231 D StepSensor: onSensorChanged steps=3338 accuracy=2
+10-14 08:07:12.900  1893  1950 I ActivityManager: Start proc 14247:com.example.trailmap/u0a214 for {com.example.trailmap/.MapActivity}
+10-14 08:07:13.082 14247 14255 I xample.trailmap: Background concurrent copying GC freed 128686(9MB) AllocSpace objects, 26(836KB) LOS objects, 49% free, 90MB/112MB, paused 613us,145us total 135.742ms
+10-14 08:07:13.864 14247 14308 D TileFetch: tile 14/60308/39646 18397 bytes in 2237 ms 🗺
+10-14 08:07:15.697 14247 14308 D TileFetch: tile 12/60223/39796 22708 bytes in 1516 ms 🗺
+10-14 08:07:17.358  2110  2231 D StepSensor: onSensorChanged steps=3344 accuracy=2
+10-14 08:07:18.061  1204  1322 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:f2:c3:bc reason=3 locally_generated=1
+10-14 08:07:18.269  1204  1316 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-68 noise=9999 txrate=6500
+10-14 08:07:18.596  1204  1349 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-89 noise=9999 txrate=26000
+10-14 08:07:19.217  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:aa:83:89 reason=3 locally_generated=1
+10-14 08:07:20.269 14247 14308 W TileFetch: tile 14/60032/39509 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:07:21.723  1204  1301 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-89 noise=9999 txrate=13000
+10-14 08:07:23.021  2110  2231 D StepSensor: onSensorChanged steps=3351 accuracy=1
+10-14 08:07:23.327  2110  2231 D StepSensor: onSensorChanged steps=3359 accuracy=2
+10-14 08:07:26.083  1204  1345 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:49:b7:56 reason=3 locally_generated=1
+10-14 08:07:27.557  2110  2231 D StepSensor: onSensorChanged steps=3363 accuracy=3
+10-14 08:07:28.204  1204  1312 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-70 noise=9999 txrate=26000
+10-14 08:07:28.344  1204  1352 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:6b:b4:c8 reason=3 locally_generated=1
+10-14 08:07:29.009  2110  2231 D StepSensor: onSensorChanged steps=3364 accuracy=2
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: FATAL EXCEPTION: main
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: Process: com.example.trailmap, PID: 14247
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: java.lang.RuntimeException: Unable to resume activity {com.example.trailmap/com.example.trailmap.MapActivity}: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:5236)
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:109)
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: Caused by: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: 	at com.example.trailmap.LayerDialog.show(LayerDialog.kt:72)
+10-14 08:07:30.000 14247 14247 E AndroidRuntime: 	... 11 more
+10-14 08:07:30.050  1893  2101 W ActivityTaskManager:   Force finishing activity com.example.trailmap/.MapActivity
+10-14 08:07:30.200  1204  1204 I Zygote  : Process 14247 exited due to signal 9 (Killed)
+10-14 08:07:30.900  1893  1950 I ActivityManager: Start proc 14284:com.example.trailmap/u0a214 for {com.example.trailmap/.MapActivity}
+10-14 08:07:32.406  1893  2044 D BatteryService: level:35 scale:100 status:3 health:2 present:true voltage:3615 temperature:284 technology:Li-ion
+10-14 08:07:32.710  1204  1388 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=6500
+10-14 08:07:34.611  2110  2231 D StepSensor: onSensorChanged steps=3366 accuracy=0
+10-14 08:07:35.361  1204  1347 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-80 noise=9999 txrate=6500
+10-14 08:07:38.721  1204  1347 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=13000
+10-14 08:07:39.064 14284 14292 I xample.trailmap: Background concurrent copying GC freed 173952(2MB) AllocSpace objects, 9(418KB) LOS objects, 56% free, 42MB/95MB, paused 407us,88us total 267.185ms
+10-14 08:07:39.371  2110  2231 D StepSensor: onSensorChanged steps=3370 accuracy=1
+10-14 08:07:39.973  2110  2231 D StepSensor: onSensorChanged steps=3378 accuracy=3
+10-14 08:07:41.235  2110  2231 D StepSensor: onSensorChanged steps=3379 accuracy=3
+10-14 08:07:43.314  2110  2231 D StepSensor: onSensorChanged steps=3388 accuracy=1
+10-14 08:07:45.453 14284 14345 D TileFetch: tile 14/60564/39855 34627 bytes in 3273 ms 🗺
+10-14 08:07:45.783 14284 14345 D TileFetch: tile 13/60493/39789 35572 bytes in 3417 ms 🗺
+10-14 08:07:46.781  2110  2231 D StepSensor: onSensorChanged steps=3395 accuracy=2
+10-14 08:07:48.665 14284 14292 I xample.trailmap: Background concurrent copying GC freed 14023(7MB) AllocSpace objects, 16(369KB) LOS objects, 48% free, 81MB/111MB, paused 429us,109us total 225.694ms
+10-14 08:07:48.686 14284 14345 D TileFetch: tile 16/60873/39537 56642 bytes in 1585 ms 🗺
+10-14 08:07:50.000  2110  2231 D StepSensor: onSensorChanged steps=3399 accuracy=2
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: FATAL EXCEPTION: main
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: Process: com.example.trailmap, PID: 14284
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: java.lang.RuntimeException: Unable to resume activity {com.example.trailmap/com.example.trailmap.MapActivity}: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:5236)
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:109)
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: Caused by: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: 	at com.example.trailmap.LayerDialog.show(LayerDialog.kt:71)
+10-14 08:07:51.600 14284 14284 E AndroidRuntime: 	... 11 more
+10-14 08:07:51.650  1893  2101 W ActivityTaskManager:   Force finishing activity com.example.trailmap/.MapActivity
+10-14 08:07:51.800  1204  1204 I Zygote  : Process 14284 exited due to signal 9 (Killed)
+10-14 08:07:52.500  1893  1950 I ActivityManager: Start proc 14321:com.example.trailmap/u0a214 for {com.example.trailmap/.MapActivity}
+10-14 08:07:53.806  1204  1357 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-71 noise=9999 txrate=26000
+10-14 08:07:55.259 14321 14382 D TileFetch: tile 16/60433/39986 4993 bytes in 3500 ms 🗺
+10-14 08:07:56.569  1204  1372 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:e4:5f:85 reason=3 locally_generated=1
+10-14 08:07:58.247 14321 14329 I xample.trailmap: Background concurrent copying GC freed 43655(7MB) AllocSpace objects, 27(65KB) LOS objects, 24% free, 78MB/108MB, paused 730us,241us total 204.529ms
+10-14 08:07:59.829 14321 14321 I Choreographer: Skipped 183 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:00.450  1204  1367 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-76 noise=9999 txrate=26000
+10-14 08:08:01.632 14321 14382 D TileFetch: tile 14/60580/39214 39663 bytes in 1943 ms 🗺
+10-14 08:08:02.378 14321 14321 I Choreographer: Skipped 90 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:03.269 14321 14321 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:04.135 14321 14329 I xample.trailmap: Background concurrent copying GC freed 118036(6MB) AllocSpace objects, 18(253KB) LOS objects, 33% free, 29MB/176MB, paused 243us,98us total 133.942ms
+10-14 08:08:05.573 14321 14321 I Choreographer: Skipped 80 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:06.781  2110  2231 D StepSensor: onSensorChanged steps=3402 accuracy=2
+10-14 08:08:08.655 14321 14321 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:08.810 14321 14382 D TileFetch: tile 17/60712/39369 58449 bytes in 2411 ms 🗺
+10-14 08:08:08.843 14321 14329 I xample.trailmap: Background concurrent copying GC freed 91874(4MB) AllocSpace objects, 1(747KB) LOS objects, 31% free, 53MB/146MB, paused 711us,283us total 399.797ms
+10-14 08:08:09.231  2110  2231 D StepSensor: onSensorChanged steps=3406 accuracy=0
+10-14 08:08:09.612 14321 14321 I Choreographer: Skipped 138 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:09.718  2110  2231 D StepSensor: onSensorChanged steps=3406 accuracy=3
+10-14 08:08:10.055 14321 14329 I xample.trailmap: Background concurrent copying GC freed 135555(1MB) AllocSpace objects, 25(661KB) LOS objects, 21% free, 71MB/167MB, paused 418us,290us total 260.838ms
+10-14 08:08:10.589  1204  1319 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-77 noise=9999 txrate=6500
+10-14 08:08:11.186  1204  1307 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-82 noise=9999 txrate=13000
+10-14 08:08:11.203  1204  1322 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:1a:99:3d reason=3 locally_generated=1
+10-14 08:08:12.730 14321 14382 D TileFetch: tile 16/60136/39050 49316 bytes in 1458 ms 🗺
+10-14 08:08:12.798  2110  2231 D StepSensor: onSensorChanged steps=3408 accuracy=3
+10-14 08:08:12.818  1204  1384 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=6500
+10-14 08:08:12.991 14321 14382 D TileFetch: tile 16/60133/39335 4417 bytes in 1320 ms 🗺
+10-14 08:08:14.427  1204  1342 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:0e:7d:2e reason=3 locally_generated=1
+10-14 08:08:14.606  1893  2044 D BatteryService: level:35 scale:100 status:3 health:2 present:true voltage:3615 temperature:347 technology:Li-ion
+10-14 08:08:15.398  1204  1315 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-64 noise=9999 txrate=26000
+10-14 08:08:18.677 14321 14382 D TileFetch: tile 15/60229/39303 48957 bytes in 3313 ms 🗺
+10-14 08:08:18.753 14321 14382 D TileFetch: tile 13/60794/39116 39263 bytes in 2221 ms 🗺
+10-14 08:08:19.939  1204  1368 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:65:87:6e reason=3 locally_generated=1
+10-14 08:08:20.006  1893  2044 D BatteryService: level:34 scale:100 status:3 health:2 present:true voltage:3606 temperature:353 technology:Li-ion
+10-14 08:08:20.106 14321 14329 I xample.trailmap: Background concurrent copying GC freed 76578(9MB) AllocSpace objects, 14(348KB) LOS objects, 39% free, 78MB/173MB, paused 670us,177us total 86.365ms
+10-14 08:08:20.475  2110  2231 D StepSensor: onSensorChanged steps=3409 accuracy=3
+10-14 08:08:20.708  2110  2231 D StepSensor: onSensorChanged steps=3415 accuracy=1
+10-14 08:08:21.164  1893  2044 D BatteryService: level:33 scale:100 status:3 health:2 present:true voltage:3597 temperature:307 technology:Li-ion
+10-14 08:08:21.318  2110  2231 D StepSensor: onSensorChanged steps=3417 accuracy=2
+10-14 08:08:22.902 14321 14329 I xample.trailmap: Background concurrent copying GC freed 100898(9MB) AllocSpace objects, 19(527KB) LOS objects, 57% free, 77MB/168MB, paused 734us,212us total 349.768ms
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: FATAL EXCEPTION: main
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: Process: com.example.trailmap, PID: 14321
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: java.lang.RuntimeException: Unable to resume activity {com.example.trailmap/com.example.trailmap.MapActivity}: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:5236)
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:109)
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: Caused by: java.lang.IllegalStateException: Can not perform this action after onSaveInstanceState
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: 	at com.example.trailmap.LayerDialog.show(LayerDialog.kt:72)
+10-14 08:08:24.000 14321 14321 E AndroidRuntime: 	... 11 more
+10-14 08:08:24.050  1893  2101 W ActivityTaskManager:   Force finishing activity com.example.trailmap/.MapActivity
+10-14 08:08:24.200  1204  1204 I Zygote  : Process 14321 exited due to signal 9 (Killed)
+10-14 08:08:24.241 14358 14419 D TileFetch: tile 16/60718/39840 53050 bytes in 2386 ms 🗺
+10-14 08:08:24.293  1204  1390 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-87 noise=9999 txrate=26000
+10-14 08:08:24.900  1893  1950 I ActivityManager: Start proc 14358:com.example.trailmap/u0a214 for {com.example.trailmap/.MapActivity}
+10-14 08:08:25.144 14358 14419 D TileFetch: tile 16/60210/39761 60089 bytes in 189 ms 🗺
+10-14 08:08:25.500  1893  1950 W ActivityManager: Process com.example.trailmap has crashed too many times, killing! Reason: crashed quickly
+10-14 08:08:26.003  2110  2231 D StepSensor: onSensorChanged steps=3426 accuracy=2
+10-14 08:08:29.135 14358 14358 I Choreographer: Skipped 172 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:29.522 14358 14366 I xample.trailmap: Background concurrent copying GC freed 138586(4MB) AllocSpace objects, 7(256KB) LOS objects, 21% free, 32MB/131MB, paused 727us,185us total 102.267ms
+10-14 08:08:29.532  1204  1321 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:df:02:1b reason=3 locally_generated=1
+10-14 08:08:29.891 14358 14366 I xample.trailmap: Background concurrent copying GC freed 133712(6MB) AllocSpace objects, 9(349KB) LOS objects, 41% free, 90MB/184MB, paused 256us,150us total 77.905ms
+10-14 08:08:32.413 14358 14358 I Choreographer: Skipped 94 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:33.626 14358 14358 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:33.996  1204  1353 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-74 noise=9999 txrate=13000
+10-14 08:08:34.782 14358 14358 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:35.919 14358 14419 W TileFetch: tile 12/60769/39243 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:08:36.370  2110  2231 D StepSensor: onSensorChanged steps=3435 accuracy=1
+10-14 08:08:36.637 14358 14419 W TileFetch: tile 12/60160/39087 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:08:37.545 14358 14366 I xample.trailmap: Background concurrent copying GC freed 178852(2MB) AllocSpace objects, 18(506KB) LOS objects, 36% free, 33MB/161MB, paused 377us,26us total 100.344ms
+10-14 08:08:38.072  2110  2231 D StepSensor: onSensorChanged steps=3442 accuracy=1
+10-14 08:08:38.836  2110  2231 D StepSensor: onSensorChanged steps=3446 accuracy=0
+10-14 08:08:40.980  1893  2044 D BatteryService: level:32 scale:100 status:3 health:2 present:true voltage:3588 temperature:308 technology:Li-ion
+10-14 08:08:41.049 14358 14366 I xample.trailmap: Background concurrent copying GC freed 128493(7MB) AllocSpace objects, 27(826KB) LOS objects, 31% free, 36MB/143MB, paused 500us,58us total 214.459ms
+10-14 08:08:42.440 14358 14419 D TileFetch: tile 12/60391/39180 28127 bytes in 570 ms 🗺
+10-14 08:08:42.972  1893  2044 D BatteryService: level:31 scale:100 status:3 health:2 present:true voltage:3579 temperature:291 technology:Li-ion
+10-14 08:08:43.275 14358 14358 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:44.464  2110  2231 D StepSensor: onSensorChanged steps=3453 accuracy=1
+10-14 08:08:48.773  1204  1338 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-66 noise=9999 txrate=26000
+10-14 08:08:49.846 14358 14419 D TileFetch: tile 15/60848/39299 56372 bytes in 632 ms 🗺
+10-14 08:08:53.404  2110  2231 D StepSensor: onSensorChanged steps=3456 accuracy=2
+10-14 08:08:53.442  1204  1349 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=6500
+10-14 08:08:54.412  1204  1367 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:5c:cc:47 reason=3 locally_generated=1
+10-14 08:08:54.423 14358 14366 I xample.trailmap: Background concurrent copying GC freed 19539(9MB) AllocSpace objects, 8(814KB) LOS objects, 52% free, 68MB/117MB, paused 387us,271us total 56.938ms
+10-14 08:08:55.596  1893  2044 D BatteryService: level:31 scale:100 status:3 health:2 present:true voltage:3579 temperature:312 technology:Li-ion
+10-14 08:08:56.168  2110  2231 D StepSensor: onSensorChanged steps=3458 accuracy=3
+10-14 08:08:57.397 14358 14419 D TileFetch: tile 12/60521/39216 3502 bytes in 1429 ms 🗺
+10-14 08:08:58.766 14358 14366 I xample.trailmap: Background concurrent copying GC freed 114225(3MB) AllocSpace objects, 2(698KB) LOS objects, 25% free, 74MB/186MB, paused 64us,201us total 383.065ms
+10-14 08:08:59.230 14358 14358 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+10-14 08:08:59.321  2110  2231 D StepSensor: onSensorChanged steps=3459 accuracy=3
+10-14 08:09:00.546 14358 14419 D TileFetch: tile 16/60991/39866 15669 bytes in 2695 ms 🗺
+10-14 08:09:01.187 14358 14419 D TileFetch: tile 17/60073/39677 3010 bytes in 1125 ms 🗺
+10-14 08:09:01.235  1893  2044 D BatteryService: level:30 scale:100 status:3 health:2 present:true voltage:3570 temperature:329 technology:Li-ion
+10-14 08:09:02.890 14358 14419 W TileFetch: tile 16/60652/39680 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:03.644 14358 14366 I xample.trailmap: Background concurrent copying GC freed 103455(6MB) AllocSpace objects, 18(338KB) LOS objects, 20% free, 71MB/178MB, paused 204us,101us total 238.178ms
+10-14 08:09:04.099 14358 14358 I Choreographer: Skipped 188 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:04.178 14358 14419 D TileFetch: tile 15/60307/39460 11720 bytes in 3654 ms 🗺
+10-14 08:09:04.273  2110  2231 D StepSensor: onSensorChanged steps=3460 accuracy=1
+10-14 08:09:04.488 14358 14366 I xample.trailmap: Background concurrent copying GC freed 168068(9MB) AllocSpace objects, 15(301KB) LOS objects, 49% free, 87MB/142MB, paused 516us,131us total 44.158ms
+10-14 08:09:04.702  2110  2231 D StepSensor: onSensorChanged steps=3462 accuracy=1
+10-14 08:09:05.390  1204  1380 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:20:a6:1f reason=3 locally_generated=1
+10-14 08:09:05.941  1204  1333 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:61:7d:ed reason=3 locally_generated=1
+10-14 08:09:07.641  2110  2231 D StepSensor: onSensorChanged steps=3466 accuracy=3
+10-14 08:09:08.391  2110  2231 D StepSensor: onSensorChanged steps=3471 accuracy=1
+10-14 08:09:11.038 14358 14366 I xample.trailmap: Background concurrent copying GC freed 135541(1MB) AllocSpace objects, 4(214KB) LOS objects, 38% free, 45MB/92MB, paused 859us,206us total 340.008ms
+10-14 08:09:12.434 14358 14366 I xample.trailmap: Background concurrent copying GC freed 127824(9MB) AllocSpace objects, 15(162KB) LOS objects, 20% free, 20MB/126MB, paused 132us,190us total 119.836ms
+10-14 08:09:13.656  2110  2231 D StepSensor: onSensorChanged steps=3472 accuracy=0
+10-14 08:09:15.711 14358 14366 I xample.trailmap: Background concurrent copying GC freed 186556(6MB) AllocSpace objects, 8(840KB) LOS objects, 44% free, 63MB/156MB, paused 420us,202us total 88.266ms
+10-14 08:09:15.751  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:6c:2c:36 reason=3 locally_generated=1
+10-14 08:09:15.760 14358 14419 D TileFetch: tile 17/60993/39947 56004 bytes in 2166 ms 🗺
+10-14 08:09:16.191 14358 14419 W TileFetch: tile 13/60399/39181 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:17.933  1204  1316 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:77:63:56 reason=3 locally_generated=1
+10-14 08:09:19.731  2110  2231 D StepSensor: onSensorChanged steps=3480 accuracy=2
+10-14 08:09:19.815 14358 14419 W TileFetch: tile 13/60937/39292 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:20.131 14358 14419 D TileFetch: tile 12/60031/39147 9741 bytes in 1204 ms 🗺
+10-14 08:09:21.281 14358 14358 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:22.584 14358 14419 D TileFetch: tile 16/60723/39603 54380 bytes in 2727 ms 🗺
+10-14 08:09:23.608  2110  2231 D StepSensor: onSensorChanged steps=3489 accuracy=3
+10-14 08:09:24.131 14358 14366 I xample.trailmap: Background concurrent copying GC freed 133778(9MB) AllocSpace objects, 40(286KB) LOS objects, 33% free, 54MB/188MB, paused 734us,82us total 340.771ms
+10-14 08:09:24.555  2110  2231 D StepSensor: onSensorChanged steps=3497 accuracy=0
+10-14 08:09:25.706  2110  2231 D StepSensor: onSensorChanged steps=3499 accuracy=0
+10-14 08:09:26.570 14358 14366 I xample.trailmap: Background concurrent copying GC freed 184381(5MB) AllocSpace objects, 8(149KB) LOS objects, 46% free, 48MB/113MB, paused 399us,151us total 260.137ms
+10-14 08:09:27.438  2110  2231 D StepSensor: onSensorChanged steps=3505 accuracy=3
+10-14 08:09:27.614  2110  2231 D StepSensor: onSensorChanged steps=3506 accuracy=1
+10-14 08:09:27.765 14358 14358 I Choreographer: Skipped 114 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:28.244  2110  2231 D StepSensor: onSensorChanged steps=3512 accuracy=2
+10-14 08:09:28.323 14358 14419 W TileFetch: tile 17/60064/39375 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:28.351  1204  1339 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:d4:a5:f3 reason=3 locally_generated=1
+10-14 08:09:29.229  1204  1323 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-77 noise=9999 txrate=6500
+10-14 08:09:30.138 14358 14358 I Choreographer: Skipped 108 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:30.906 14358 14419 W TileFetch: tile 12/60160/39049 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:34.054  2110  2231 D StepSensor: onSensorChanged steps=3517 accuracy=0
+10-14 08:09:34.839  2110  2231 D StepSensor: onSensorChanged steps=3525 accuracy=1
+10-14 08:09:34.922 14358 14366 I xample.trailmap: Background concurrent copying GC freed 139336(7MB) AllocSpace objects, 29(525KB) LOS objects, 53% free, 61MB/102MB, paused 598us,212us total 299.980ms
+10-14 08:09:35.216 14358 14358 I Choreographer: Skipped 175 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:35.800 14358 14419 W TileFetch: tile 15/60162/39305 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:36.381 14358 14366 I xample.trailmap: Background concurrent copying GC freed 56098(8MB) AllocSpace objects, 12(665KB) LOS objects, 33% free, 34MB/149MB, paused 651us,55us total 85.586ms
+10-14 08:09:36.798  2110  2231 D StepSensor: onSensorChanged steps=3527 accuracy=0
+10-14 08:09:37.107 14358 14358 I Choreographer: Skipped 129 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:37.178 14358 14419 D TileFetch: tile 13/60328/39291 4133 bytes in 859 ms 🗺
+10-14 08:09:38.272  2110  2231 D StepSensor: onSensorChanged steps=3527 accuracy=3
+10-14 08:09:38.919  2110  2231 D StepSensor: onSensorChanged steps=3527 accuracy=2
+10-14 08:09:39.278  1204  1332 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-90 noise=9999 txrate=26000
+10-14 08:09:40.139 14358 14366 I xample.trailmap: Background concurrent copying GC freed 68085(8MB) AllocSpace objects, 13(333KB) LOS objects, 51% free, 53MB/168MB, paused 720us,239us total 65.267ms
+10-14 08:09:40.450  2110  2231 D StepSensor: onSensorChanged steps=3534 accuracy=3
+10-14 08:09:41.529  1893  2044 D BatteryService: level:30 scale:100 status:3 health:2 present:true voltage:3570 temperature:284 technology:Li-ion
+10-14 08:09:42.041 14358 14358 I Choreographer: Skipped 151 frames!  The application may be doing too much work on its main thread.
+10-14 08:09:43.701  1204  1353 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:37:80:92 reason=3 locally_generated=1
+10-14 08:09:43.736  1893  2044 D BatteryService: level:30 scale:100 status:3 health:2 present:true voltage:3570 temperature:332 technology:Li-ion
+10-14 08:09:43.757  2110  2231 D StepSensor: onSensorChanged steps=3540 accuracy=2
+10-14 08:09:43.790  2110  2231 D StepSensor: onSensorChanged steps=3549 accuracy=0
+10-14 08:09:44.596 14358 14366 I xample.trailmap: Background concurrent copying GC freed 106254(5MB) AllocSpace objects, 19(587KB) LOS objects, 28% free, 74MB/142MB, paused 418us,22us total 337.773ms
+10-14 08:09:45.725  1204  1353 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-84 noise=9999 txrate=26000
+10-14 08:09:46.402  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-75 noise=9999 txrate=6500
+10-14 08:09:46.904  1893  2044 D BatteryService: level:30 scale:100 status:3 health:2 present:true voltage:3570 temperature:377 technology:Li-ion
+10-14 08:09:47.184  1893  2044 D BatteryService: level:30 scale:100 status:3 health:2 present:true voltage:3570 temperature:353 technology:Li-ion
+10-14 08:09:47.855  1204  1317 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-82 noise=9999 txrate=26000
+10-14 08:09:47.998  2110  2231 D StepSensor: onSensorChanged steps=3555 accuracy=0
+10-14 08:09:48.986  2110  2231 D StepSensor: onSensorChanged steps=3558 accuracy=2
+10-14 08:09:50.459 14358 14419 W TileFetch: tile 16/60530/39844 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:09:50.484  2110  2231 D StepSensor: onSensorChanged steps=3559 accuracy=1
+10-14 08:09:51.046  2110  2231 D StepSensor: onSensorChanged steps=3562 accuracy=0
+10-14 08:09:52.546  1893  2044 D BatteryService: level:29 scale:100 status:3 health:2 present:true voltage:3561 temperature:308 technology:Li-ion
+10-14 08:09:52.779 14358 14366 I xample.trailmap: Background concurrent copying GC freed 11038(6MB) AllocSpace objects, 29(187KB) LOS objects, 41% free, 73MB/139MB, paused 186us,139us total 247.538ms
+10-14 08:09:52.780  2110  2231 D StepSensor: onSensorChanged steps=3568 accuracy=3
+10-14 08:09:53.306  1204  1320 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b2:02:26 reason=3 locally_generated=1
+10-14 08:09:54.020  1204  1338 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-86 noise=9999 txrate=13000
+10-14 08:09:54.237  1893  2044 D BatteryService: level:29 scale:100 status:3 health:2 present:true voltage:3561 temperature:284 technology:Li-ion
+10-14 08:09:57.164  2110  2231 D StepSensor: onSensorChanged steps=3574 accuracy=3
+10-14 08:09:57.483  1204  1355 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:3d:b9:cd reason=3 locally_generated=1
+10-14 08:09:57.808 14358 14419 D TileFetch: tile 17/60622/39447 4539 bytes in 3837 ms 🗺
+10-14 08:09:58.759 14358 14419 W TileFetch: tile 13/60630/39953 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:00.521  1204  1380 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-63 noise=9999 txrate=13000
+10-14 08:10:03.737 14358 14358 I Choreographer: Skipped 127 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:04.495 14358 14419 W TileFetch: tile 13/60573/39627 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:05.256  1204  1366 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:cc:34:63 reason=3 locally_generated=1
+10-14 08:10:06.253 14358 14419 W TileFetch: tile 14/60117/39510 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:06.606 14358 14358 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:06.664  2110  2231 D StepSensor: onSensorChanged steps=3576 accuracy=2
+10-14 08:10:08.167  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-87 noise=9999 txrate=6500
+10-14 08:10:11.091  2110  2231 D StepSensor: onSensorChanged steps=3583 accuracy=3
+10-14 08:10:12.098  1204  1342 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:70:be:16 reason=3 locally_generated=1
+10-14 08:10:13.087 14358 14419 W TileFetch: tile 14/60140/39266 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:13.868 14358 14358 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:14.571 14358 14419 W TileFetch: tile 15/60707/39805 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:14.989  1204  1374 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-61 noise=9999 txrate=26000
+10-14 08:10:15.617 14358 14366 I xample.trailmap: Background concurrent copying GC freed 171049(2MB) AllocSpace objects, 23(485KB) LOS objects, 59% free, 74MB/108MB, paused 469us,266us total 77.350ms
+10-14 08:10:16.786 14358 14366 I xample.trailmap: Background concurrent copying GC freed 184821(3MB) AllocSpace objects, 35(468KB) LOS objects, 25% free, 80MB/167MB, paused 365us,236us total 141.544ms
+10-14 08:10:17.829  2110  2231 D StepSensor: onSensorChanged steps=3587 accuracy=2
+10-14 08:10:19.002 14358 14419 W TileFetch: tile 12/60409/39374 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:19.128 14358 14358 I Choreographer: Skipped 144 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:19.751 14358 14419 W TileFetch: tile 16/60036/39838 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:19.806 14358 14366 I xample.trailmap: Background concurrent copying GC freed 100667(8MB) AllocSpace objects, 11(56KB) LOS objects, 37% free, 58MB/168MB, paused 478us,149us total 72.118ms
+10-14 08:10:23.826 14358 14366 I xample.trailmap: Background concurrent copying GC freed 31020(1MB) AllocSpace objects, 22(568KB) LOS objects, 40% free, 86MB/119MB, paused 650us,185us total 44.773ms
+10-14 08:10:24.590  2110  2231 D StepSensor: onSensorChanged steps=3589 accuracy=0
+10-14 08:10:25.379 14358 14366 I xample.trailmap: Background concurrent copying GC freed 157135(5MB) AllocSpace objects, 14(224KB) LOS objects, 49% free, 42MB/177MB, paused 863us,139us total 81.497ms
+10-14 08:10:25.628 14358 14358 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:26.624  2110  2231 D StepSensor: onSensorChanged steps=3596 accuracy=1
+10-14 08:10:26.686  2110  2231 D StepSensor: onSensorChanged steps=3599 accuracy=2
+10-14 08:10:26.831  1204  1313 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:5f:16:58 reason=3 locally_generated=1
+10-14 08:10:27.042  1204  1386 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:44:a5:74 reason=3 locally_generated=1
+10-14 08:10:28.324 14358 14419 D TileFetch: tile 15/60179/39199 35507 bytes in 417 ms 🗺
+10-14 08:10:28.592 14358 14366 I xample.trailmap: Background concurrent copying GC freed 187146(3MB) AllocSpace objects, 18(410KB) LOS objects, 28% free, 22MB/111MB, paused 103us,50us total 396.683ms
+10-14 08:10:28.990  2110  2231 D StepSensor: onSensorChanged steps=3605 accuracy=2
+10-14 08:10:29.464  2110  2231 D StepSensor: onSensorChanged steps=3614 accuracy=0
+10-14 08:10:30.378 14358 14366 I xample.trailmap: Background concurrent copying GC freed 16608(4MB) AllocSpace objects, 1(716KB) LOS objects, 25% free, 79MB/132MB, paused 507us,42us total 306.572ms
+10-14 08:10:30.727  2110  2231 D StepSensor: onSensorChanged steps=3615 accuracy=1
+10-14 08:10:33.224 14358 14419 D TileFetch: tile 17/60585/39097 45006 bytes in 3291 ms 🗺
+10-14 08:10:35.515 14358 14366 I xample.trailmap: Background concurrent copying GC freed 32621(2MB) AllocSpace objects, 37(24KB) LOS objects, 26% free, 70MB/176MB, paused 291us,143us total 385.200ms
+10-14 08:10:36.930 14358 14358 I Choreographer: Skipped 140 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:37.921  2110  2231 D StepSensor: onSensorChanged steps=3615 accuracy=0
+10-14 08:10:39.226 14358 14358 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:39.659  2110  2231 D StepSensor: onSensorChanged steps=3618 accuracy=3
+10-14 08:10:39.669  2110  2231 D StepSensor: onSensorChanged steps=3625 accuracy=0
+10-14 08:10:41.337  1893  2044 D BatteryService: level:29 scale:100 status:3 health:2 present:true voltage:3561 temperature:334 technology:Li-ion
+10-14 08:10:41.390 14358 14358 I Choreographer: Skipped 124 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:42.590 14358 14358 I Choreographer: Skipped 156 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:44.373 14358 14419 D TileFetch: tile 17/60316/39501 42973 bytes in 2261 ms 🗺
+10-14 08:10:45.228  1893  2044 D BatteryService: level:29 scale:100 status:3 health:2 present:true voltage:3561 temperature:336 technology:Li-ion
+10-14 08:10:45.436  1204  1351 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-75 noise=9999 txrate=13000
+10-14 08:10:45.643 14358 14358 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:45.767 14358 14419 W TileFetch: tile 14/60041/39157 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:45.956  1204  1344 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-61 noise=9999 txrate=26000
+10-14 08:10:47.082  1204  1323 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=26000
+10-14 08:10:48.808  2110  2231 D StepSensor: onSensorChanged steps=3626 accuracy=0
+10-14 08:10:49.236  1204  1341 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-70 noise=9999 txrate=13000
+10-14 08:10:50.103  1204  1337 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:26:fa:2e reason=3 locally_generated=1
+10-14 08:10:50.619  1893  2044 D BatteryService: level:29 scale:100 status:3 health:2 present:true voltage:3561 temperature:296 technology:Li-ion
+10-14 08:10:50.810  2110  2231 D StepSensor: onSensorChanged steps=3630 accuracy=0
+10-14 08:10:50.912  2110  2231 D StepSensor: onSensorChanged steps=3633 accuracy=2
+10-14 08:10:51.397 14358 14358 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:51.777 14358 14419 D TileFetch: tile 12/60596/39018 49328 bytes in 1888 ms 🗺
+10-14 08:10:52.685  2110  2231 D StepSensor: onSensorChanged steps=3634 accuracy=1
+10-14 08:10:52.704 14358 14358 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:53.114  1893  2044 D BatteryService: level:29 scale:100 status:3 health:2 present:true voltage:3561 temperature:339 technology:Li-ion
+10-14 08:10:53.577 14358 14358 I Choreographer: Skipped 76 frames!  The application may be doing too much work on its main thread.
+10-14 08:10:55.681  1204  1344 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:10:1f:c7 reason=3 locally_generated=1
+10-14 08:10:56.750 14358 14419 D TileFetch: tile 14/60569/39846 21118 bytes in 984 ms 🗺
+10-14 08:10:56.874 14358 14419 W TileFetch: tile 14/60991/39294 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:10:57.124  1204  1345 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:1d:6d:94 reason=3 locally_generated=1
+10-14 08:10:57.333  2110  2231 D StepSensor: onSensorChanged steps=3642 accuracy=1
+10-14 08:11:00.154  2110  2231 D StepSensor: onSensorChanged steps=3642 accuracy=0
+10-14 08:11:00.318 14358 14419 D TileFetch: tile 12/60643/39304 11694 bytes in 2822 ms 🗺
+10-14 08:11:02.280  1204  1346 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-81 noise=9999 txrate=26000
+10-14 08:11:03.170  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-85 noise=9999 txrate=13000
+10-14 08:11:03.430 14358 14366 I xample.trailmap: Background concurrent copying GC freed 17022(4MB) AllocSpace objects, 33(623KB) LOS objects, 28% free, 20MB/105MB, paused 739us,112us total 76.261ms
+10-14 08:11:03.892 14358 14419 D TileFetch: tile 17/60760/39389 46537 bytes in 2710 ms 🗺
+10-14 08:11:05.272 14358 14358 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:05.738 14358 14419 D TileFetch: tile 15/60600/39157 45886 bytes in 1550 ms 🗺
+10-14 08:11:06.490 14358 14419 D TileFetch: tile 15/60039/39736 38012 bytes in 957 ms 🗺
+10-14 08:11:06.543  1204  1384 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-62 noise=9999 txrate=26000
+10-14 08:11:07.257  2110  2231 D StepSensor: onSensorChanged steps=3651 accuracy=1
+10-14 08:11:08.959  1204  1314 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:f5:a3:b5 reason=3 locally_generated=1
+10-14 08:11:09.310  1204  1345 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:6e:fe:9f reason=3 locally_generated=1
+10-14 08:11:10.984 14358 14419 D TileFetch: tile 14/60234/39544 27634 bytes in 1131 ms 🗺
+10-14 08:11:11.096 14358 14419 W TileFetch: tile 17/60615/39072 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:11:12.200 14358 14366 I xample.trailmap: Background concurrent copying GC freed 24589(8MB) AllocSpace objects, 11(726KB) LOS objects, 56% free, 51MB/157MB, paused 593us,155us total 311.717ms
+10-14 08:11:12.338  2110  2231 D StepSensor: onSensorChanged steps=3660 accuracy=3
+10-14 08:11:12.594 14358 14419 W TileFetch: tile 16/60573/39809 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:11:13.442 14358 14419 D TileFetch: tile 15/60025/39158 49253 bytes in 3942 ms 🗺
+10-14 08:11:16.575 14358 14358 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:17.901  2110  2231 D StepSensor: onSensorChanged steps=3660 accuracy=0
+10-14 08:11:18.579  2110  2231 D StepSensor: onSensorChanged steps=3661 accuracy=0
+10-14 08:11:19.791  2110  2231 D StepSensor: onSensorChanged steps=3666 accuracy=0
+10-14 08:11:19.792  2110  2231 D StepSensor: onSensorChanged steps=3674 accuracy=3
+10-14 08:11:20.514 14358 14358 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:20.523  2110  2231 D StepSensor: onSensorChanged steps=3677 accuracy=1
+10-14 08:11:21.342 14358 14358 I Choreographer: Skipped 132 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:21.986 14358 14419 W TileFetch: tile 12/60245/39516 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:11:24.682 14358 14358 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:24.870  2110  2231 D StepSensor: onSensorChanged steps=3680 accuracy=1
+10-14 08:11:26.157 14358 14366 I xample.trailmap: Background concurrent copying GC freed 56528(2MB) AllocSpace objects, 27(738KB) LOS objects, 47% free, 30MB/154MB, paused 643us,260us total 56.908ms
+10-14 08:11:26.765 14358 14419 D TileFetch: tile 12/60500/39854 24081 bytes in 3467 ms 🗺
+10-14 08:11:30.716  2110  2231 D StepSensor: onSensorChanged steps=3681 accuracy=1
+10-14 08:11:31.208  1204  1319 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:83:34:27 reason=3 locally_generated=1
+10-14 08:11:31.657  1893  2044 D BatteryService: level:28 scale:100 status:3 health:2 present:true voltage:3552 temperature:374 technology:Li-ion
+10-14 08:11:32.269  1893  2044 D BatteryService: level:27 scale:100 status:3 health:2 present:true voltage:3543 temperature:321 technology:Li-ion
+10-14 08:11:33.385  1893  2044 D BatteryService: level:26 scale:100 status:3 health:2 present:true voltage:3534 temperature:344 technology:Li-ion
+10-14 08:11:34.704  1893  2044 D BatteryService: level:26 scale:100 status:3 health:2 present:true voltage:3534 temperature:301 technology:Li-ion
+10-14 08:11:35.638 14358 14419 D TileFetch: tile 12/60119/39670 56706 bytes in 2127 ms 🗺
+10-14 08:11:36.190 14358 14419 D TileFetch: tile 14/60350/39609 28366 bytes in 3913 ms 🗺
+10-14 08:11:36.242  2110  2231 D StepSensor: onSensorChanged steps=3690 accuracy=2
+10-14 08:11:36.457 14358 14358 I Choreographer: Skipped 121 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:39.947 14358 14366 I xample.trailmap: Background concurrent copying GC freed 145526(9MB) AllocSpace objects, 37(505KB) LOS objects, 34% free, 75MB/152MB, paused 802us,51us total 361.333ms
+10-14 08:11:41.482  1204  1360 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-66 noise=9999 txrate=6500
+10-14 08:11:41.762  1204  1350 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-84 noise=9999 txrate=13000
+10-14 08:11:42.505 14358 14358 I Choreographer: Skipped 133 frames!  The application may be doing too much work on its main thread.
+10-14 08:11:43.548  2110  2231 D StepSensor: onSensorChanged steps=3694 accuracy=1
+10-14 08:11:44.244 14358 14419 D TileFetch: tile 12/60302/39694 42167 bytes in 3942 ms 🗺
+10-14 08:11:47.984  2110  2231 D StepSensor: onSensorChanged steps=3699 accuracy=0
+10-14 08:11:48.560  2110  2231 D StepSensor: onSensorChanged steps=3701 accuracy=2
+10-14 08:11:50.694  2110  2231 D StepSensor: onSensorChanged steps=3707 accuracy=1
+10-14 08:11:50.891 14358 14419 D TileFetch: tile 17/60648/39971 6927 bytes in 2793 ms 🗺
+10-14 08:11:55.201 14358 14366 I xample.trailmap: Background concurrent copying GC freed 114248(8MB) AllocSpace objects, 25(339KB) LOS objects, 55% free, 75MB/176MB, paused 118us,230us total 174.265ms
+10-14 08:11:55.859  1204  1307 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-70 noise=9999 txrate=13000
+10-14 08:11:59.056 14358 14419 D TileFetch: tile 12/60161/39960 58369 bytes in 90 ms 🗺
+10-14 08:11:59.191 14358 14419 D TileFetch: tile 13/60341/39930 37357 bytes in 1923 ms 🗺
+10-14 08:11:59.258 14358 14419 D TileFetch: tile 12/60708/39270 37090 bytes in 826 ms 🗺
+10-14 08:11:59.905  2110  2231 D StepSensor: onSensorChanged steps=3714 accuracy=2
+10-14 08:12:01.070 14358 14366 I xample.trailmap: Background concurrent copying GC freed 22822(3MB) AllocSpace objects, 40(661KB) LOS objects, 36% free, 84MB/121MB, paused 707us,261us total 328.664ms
+10-14 08:12:01.207  2110  2231 D StepSensor: onSensorChanged steps=3722 accuracy=0
+10-14 08:12:01.770  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:e3:35:91 reason=3 locally_generated=1
+10-14 08:12:03.676 14358 14419 D TileFetch: tile 13/60824/39727 15974 bytes in 2574 ms 🗺
+10-14 08:12:04.111  1204  1384 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:92:9a:79 reason=3 locally_generated=1
+10-14 08:12:04.603  2110  2231 D StepSensor: onSensorChanged steps=3728 accuracy=1
+10-14 08:12:04.692  2110  2231 D StepSensor: onSensorChanged steps=3731 accuracy=0
+10-14 08:12:05.253 14358 14419 W TileFetch: tile 12/60027/39300 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:12:05.590  2110  2231 D StepSensor: onSensorChanged steps=3731 accuracy=0
+10-14 08:12:05.765  2110  2231 D StepSensor: onSensorChanged steps=3739 accuracy=3
+10-14 08:12:06.897 14358 14419 D TileFetch: tile 12/60209/39005 8704 bytes in 3044 ms 🗺
+10-14 08:12:09.195  2110  2231 D StepSensor: onSensorChanged steps=3740 accuracy=0
+10-14 08:12:10.133 14358 14419 D TileFetch: tile 12/60757/39328 4265 bytes in 1931 ms 🗺
+10-14 08:12:11.673 14358 14419 D TileFetch: tile 13/60250/39550 22338 bytes in 3078 ms 🗺
+10-14 08:12:11.729 14358 14419 D TileFetch: tile 17/60073/39269 4117 bytes in 2069 ms 🗺
+10-14 08:12:12.696 14358 14366 I xample.trailmap: Background concurrent copying GC freed 105795(9MB) AllocSpace objects, 17(439KB) LOS objects, 28% free, 33MB/153MB, paused 700us,193us total 293.582ms
+10-14 08:12:13.328 14358 14419 D TileFetch: tile 17/60250/39685 20029 bytes in 1913 ms 🗺
+10-14 08:12:14.169  1893  2044 D BatteryService: level:25 scale:100 status:3 health:2 present:true voltage:3525 temperature:322 technology:Li-ion
+10-14 08:12:14.249 14358 14419 W TileFetch: tile 16/60201/39897 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:12:14.481  1204  1378 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:41:71:18 reason=3 locally_generated=1
+10-14 08:12:18.856  1204  1312 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:3a:0c:ec reason=3 locally_generated=1
+10-14 08:12:19.580 14358 14419 W TileFetch: tile 17/60790/39632 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:12:19.581  2110  2231 D StepSensor: onSensorChanged steps=3741 accuracy=3
+10-14 08:12:20.378  2110  2231 D StepSensor: onSensorChanged steps=3749 accuracy=0
+10-14 08:12:20.962  2110  2231 D StepSensor: onSensorChanged steps=3750 accuracy=3
+10-14 08:12:22.193  1204  1376 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-77 noise=9999 txrate=13000
+10-14 08:12:22.550 14358 14419 D TileFetch: tile 16/60723/39617 7628 bytes in 1675 ms 🗺
+10-14 08:12:23.132  1204  1307 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=13000
+10-14 08:12:23.768  1204  1335 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:0c:be:66 reason=3 locally_generated=1
+10-14 08:12:24.106  1893  2044 D BatteryService: level:24 scale:100 status:3 health:2 present:true voltage:3516 temperature:296 technology:Li-ion
+10-14 08:12:24.148  2110  2231 D StepSensor: onSensorChanged steps=3752 accuracy=0
+10-14 08:12:24.709  1893  2044 D BatteryService: level:24 scale:100 status:3 health:2 present:true voltage:3516 temperature:298 technology:Li-ion
+10-14 08:12:25.744 14358 14366 I xample.trailmap: Background concurrent copying GC freed 154292(5MB) AllocSpace objects, 33(473KB) LOS objects, 27% free, 59MB/189MB, paused 755us,53us total 363.382ms
+10-14 08:12:25.764  2110  2231 D StepSensor: onSensorChanged steps=3754 accuracy=0
+10-14 08:12:26.206  2110  2231 D StepSensor: onSensorChanged steps=3756 accuracy=3
+10-14 08:12:26.466 14358 14358 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+10-14 08:12:26.689  2110  2231 D StepSensor: onSensorChanged steps=3764 accuracy=3
+10-14 08:12:27.297 14358 14358 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+10-14 08:12:27.563 14358 14366 I xample.trailmap: Background concurrent copying GC freed 37312(9MB) AllocSpace objects, 29(436KB) LOS objects, 23% free, 48MB/177MB, paused 98us,180us total 310.332ms
+10-14 08:12:27.717 14358 14419 W TileFetch: tile 15/60655/39145 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:12:29.132 14358 14419 D TileFetch: tile 12/60662/39783 60361 bytes in 648 ms 🗺
+10-14 08:12:29.704 14358 14358 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+10-14 08:12:30.100  1204  1375 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-70 noise=9999 txrate=6500
+10-14 08:12:31.629  1204  1359 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-78 noise=9999 txrate=13000
+10-14 08:12:31.905  1204  1329 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-65 noise=9999 txrate=26000
+10-14 08:12:32.216 14358 14358 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+10-14 08:12:32.815 14358 14419 W TileFetch: tile 15/60665/39981 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:12:35.162  2110  2231 D StepSensor: onSensorChanged steps=3770 accuracy=1
+10-14 08:12:35.789  1893  2044 D BatteryService: level:24 scale:100 status:3 health:2 present:true voltage:3516 temperature:295 technology:Li-ion
+10-14 08:12:36.219 14358 14366 I xample.trailmap: Background concurrent copying GC freed 187704(5MB) AllocSpace objects, 30(394KB) LOS objects, 56% free, 72MB/168MB, paused 313us,70us total 228.226ms
+10-14 08:12:37.774 14358 14419 W TileFetch: tile 13/60226/39637 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:12:37.949  2110  2231 D StepSensor: onSensorChanged steps=3770 accuracy=2
+10-14 08:12:40.113  2110  2231 D StepSensor: onSensorChanged steps=3776 accuracy=3
+10-14 08:12:41.403  1204  1351 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:95:93:98 reason=3 locally_generated=1
+10-14 08:12:42.187  2110  2231 D StepSensor: onSensorChanged steps=3778 accuracy=2
+10-14 08:12:42.263 14358 14358 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+10-14 08:12:42.583  1893  2044 D BatteryService: level:23 scale:100 status:3 health:2 present:true voltage:3507 temperature:297 technology:Li-ion
+10-14 08:12:43.799  1204  1355 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:02:ca:e9 reason=3 locally_generated=1
+10-14 08:12:44.861  2110  2231 D StepSensor: onSensorChanged steps=3787 accuracy=3
+10-14 08:12:45.481 14358 14366 I xample.trailmap: Background concurrent copying GC freed 68331(3MB) AllocSpace objects, 17(811KB) LOS objects, 33% free, 81MB/183MB, paused 645us,190us total 158.073ms
+10-14 08:12:45.662  2110  2231 D StepSensor: onSensorChanged steps=3793 accuracy=1
+10-14 08:12:47.161  1893  2044 D BatteryService: level:22 scale:100 status:3 health:2 present:true voltage:3498 temperature:295 technology:Li-ion
+10-14 08:12:48.335 14358 14358 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+10-14 08:12:49.322  2110  2231 D StepSensor: onSensorChanged steps=3797 accuracy=2
+10-14 08:12:49.592 14358 14366 I xample.trailmap: Background concurrent copying GC freed 127784(5MB) AllocSpace objects, 22(688KB) LOS objects, 41% free, 27MB/157MB, paused 877us,39us total 324.159ms
+10-14 08:12:51.938 14358 14419 D TileFetch: tile 14/60740/39211 15913 bytes in 3338 ms 🗺
+10-14 08:12:53.687 14358 14419 D TileFetch: tile 12/60987/39523 21952 bytes in 3224 ms 🗺
+10-14 08:12:54.261  2110  2231 D StepSensor: onSensorChanged steps=3801 accuracy=3
+10-14 08:12:54.574  1204  1373 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-78 noise=9999 txrate=6500
+10-14 08:12:54.632  2110  2231 D StepSensor: onSensorChanged steps=3810 accuracy=3
+10-14 08:12:54.828  2110  2231 D StepSensor: onSensorChanged steps=3810 accuracy=2
+10-14 08:12:56.170 14358 14366 I xample.trailmap: Background concurrent copying GC freed 131929(9MB) AllocSpace objects, 13(830KB) LOS objects, 26% free, 33MB/109MB, paused 239us,43us total 139.941ms
+10-14 08:12:56.703  2110  2231 D StepSensor: onSensorChanged steps=3813 accuracy=2
+10-14 08:12:57.178 14358 14366 I xample.trailmap: Background concurrent copying GC freed 54124(2MB) AllocSpace objects, 4(897KB) LOS objects, 54% free, 74MB/161MB, paused 84us,52us total 79.992ms
+10-14 08:12:58.043  2110  2231 D StepSensor: onSensorChanged steps=3819 accuracy=3
+10-14 08:13:00.725 14358 14366 I xample.trailmap: Background concurrent copying GC freed 180022(4MB) AllocSpace objects, 14(508KB) LOS objects, 20% free, 50MB/111MB, paused 813us,57us total 300.085ms
+10-14 08:13:01.009 14358 14366 I xample.trailmap: Background concurrent copying GC freed 149999(1MB) AllocSpace objects, 32(898KB) LOS objects, 25% free, 78MB/145MB, paused 515us,65us total 57.188ms
+10-14 08:13:01.690 14358 14358 I Choreographer: Skipped 152 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:02.245 14358 14366 I xample.trailmap: Background concurrent copying GC freed 188008(8MB) AllocSpace objects, 23(43KB) LOS objects, 37% free, 84MB/138MB, paused 647us,239us total 272.345ms
+10-14 08:13:02.384  1204  1337 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-77 noise=9999 txrate=26000
+10-14 08:13:03.002  2110  2231 D StepSensor: onSensorChanged steps=3819 accuracy=1
+10-14 08:13:05.051  2110  2231 D StepSensor: onSensorChanged steps=3823 accuracy=0
+10-14 08:13:06.442 14358 14419 W TileFetch: tile 15/60194/39687 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:13:07.106  1893  2044 D BatteryService: level:22 scale:100 status:3 health:2 present:true voltage:3498 temperature:381 technology:Li-ion
+10-14 08:13:09.009  2110  2231 D StepSensor: onSensorChanged steps=3828 accuracy=0
+10-14 08:13:09.070  2110  2231 D StepSensor: onSensorChanged steps=3833 accuracy=1
+10-14 08:13:09.165 14358 14358 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:09.555  1204  1362 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:2b:9c:73 reason=3 locally_generated=1
+10-14 08:13:10.170 14358 14419 W TileFetch: tile 16/60305/39434 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:13:10.202  1204  1304 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-85 noise=9999 txrate=6500
+10-14 08:13:10.260  1204  1310 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-66 noise=9999 txrate=13000
+10-14 08:13:10.743 14358 14366 I xample.trailmap: Background concurrent copying GC freed 181858(3MB) AllocSpace objects, 33(500KB) LOS objects, 31% free, 53MB/161MB, paused 544us,274us total 253.308ms
+10-14 08:13:11.458 14358 14366 I xample.trailmap: Background concurrent copying GC freed 89669(5MB) AllocSpace objects, 17(553KB) LOS objects, 33% free, 77MB/161MB, paused 247us,221us total 110.748ms
+10-14 08:13:12.319  2110  2231 D StepSensor: onSensorChanged steps=3839 accuracy=1
+10-14 08:13:13.047  2110  2231 D StepSensor: onSensorChanged steps=3840 accuracy=3
+10-14 08:13:15.483  1204  1323 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:a4:5a:a4 reason=3 locally_generated=1
+10-14 08:13:17.117 14358 14419 W TileFetch: tile 14/60316/39841 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:13:17.689 14358 14358 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:18.598  2110  2231 D StepSensor: onSensorChanged steps=3843 accuracy=3
+10-14 08:13:18.704 14358 14419 W TileFetch: tile 14/60206/39130 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:13:18.728  2110  2231 D StepSensor: onSensorChanged steps=3846 accuracy=1
+10-14 08:13:20.035  1204  1317 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-91 noise=9999 txrate=6500
+10-14 08:13:20.453  2110  2231 D StepSensor: onSensorChanged steps=3854 accuracy=1
+10-14 08:13:21.620 14358 14358 I Choreographer: Skipped 173 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:21.948 14358 14358 I Choreographer: Skipped 87 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:24.113 14358 14366 I xample.trailmap: Background concurrent copying GC freed 137684(1MB) AllocSpace objects, 29(531KB) LOS objects, 37% free, 78MB/178MB, paused 503us,31us total 219.220ms
+10-14 08:13:24.738  2110  2231 D StepSensor: onSensorChanged steps=3857 accuracy=2
+10-14 08:13:24.787  2110  2231 D StepSensor: onSensorChanged steps=3859 accuracy=3
+10-14 08:13:29.366  1204  1377 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:02:ff:2d reason=3 locally_generated=1
+10-14 08:13:30.721  2110  2231 D StepSensor: onSensorChanged steps=3862 accuracy=0
+10-14 08:13:31.044 14358 14358 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:31.282  1204  1323 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:dc:4e:ab reason=3 locally_generated=1
+10-14 08:13:31.534 14358 14358 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:31.820 14358 14366 I xample.trailmap: Background concurrent copying GC freed 133012(7MB) AllocSpace objects, 35(128KB) LOS objects, 36% free, 40MB/170MB, paused 255us,103us total 378.049ms
+10-14 08:13:32.978  2110  2231 D StepSensor: onSensorChanged steps=3865 accuracy=0
+10-14 08:13:33.054 14358 14358 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:33.716 14358 14358 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:34.818 14358 14366 I xample.trailmap: Background concurrent copying GC freed 137994(4MB) AllocSpace objects, 6(871KB) LOS objects, 22% free, 63MB/145MB, paused 468us,129us total 78.049ms
+10-14 08:13:35.028  1204  1319 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b6:42:10 reason=3 locally_generated=1
+10-14 08:13:35.125  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-81 noise=9999 txrate=13000
+10-14 08:13:38.532  1204  1323 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:1e:e2:62 reason=3 locally_generated=1
+10-14 08:13:40.405  2110  2231 D StepSensor: onSensorChanged steps=3867 accuracy=3
+10-14 08:13:40.563  1204  1350 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:4f:5a:cf reason=3 locally_generated=1
+10-14 08:13:40.846 14358 14358 I Choreographer: Skipped 162 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:40.994  1204  1326 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:96:1e:84 reason=3 locally_generated=1
+10-14 08:13:42.081  2110  2231 D StepSensor: onSensorChanged steps=3876 accuracy=0
+10-14 08:13:42.338  2110  2231 D StepSensor: onSensorChanged steps=3885 accuracy=0
+10-14 08:13:42.594 14358 14366 I xample.trailmap: Background concurrent copying GC freed 42602(1MB) AllocSpace objects, 22(858KB) LOS objects, 27% free, 21MB/171MB, paused 856us,195us total 78.635ms
+10-14 08:13:42.922 14358 14366 I xample.trailmap: Background concurrent copying GC freed 189401(6MB) AllocSpace objects, 27(894KB) LOS objects, 22% free, 57MB/108MB, paused 132us,190us total 364.600ms
+10-14 08:13:43.513 14358 14419 D TileFetch: tile 12/60995/39674 16142 bytes in 1945 ms 🗺
+10-14 08:13:43.919  1204  1355 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:78:8a:1e reason=3 locally_generated=1
+10-14 08:13:44.201 14358 14358 I Choreographer: Skipped 125 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:45.430 14358 14358 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:46.089 14358 14358 I Choreographer: Skipped 87 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:46.552  2110  2231 D StepSensor: onSensorChanged steps=3885 accuracy=0
+10-14 08:13:47.169 14358 14358 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+10-14 08:13:47.523 14358 14419 D TileFetch: tile 12/60811/39490 41415 bytes in 3726 ms 🗺
+10-14 08:13:49.935  1204  1360 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:a4:07:20 reason=3 locally_generated=1
+10-14 08:13:50.425  1204  1309 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-80 noise=9999 txrate=26000
+10-14 08:13:50.638 14358 14419 D TileFetch: tile 15/60786/39491 55658 bytes in 3129 ms 🗺
+10-14 08:13:52.312 14358 14366 I xample.trailmap: Background concurrent copying GC freed 83686(2MB) AllocSpace objects, 7(68KB) LOS objects, 27% free, 78MB/141MB, paused 118us,186us total 360.900ms
+10-14 08:13:54.067  2110  2231 D StepSensor: onSensorChanged steps=3885 accuracy=2
+10-14 08:13:54.560  2110  2231 D StepSensor: onSensorChanged steps=3886 accuracy=1
+10-14 08:13:56.005  2110  2231 D StepSensor: onSensorChanged steps=3891 accuracy=0
+10-14 08:13:56.667  2110  2231 D StepSensor: onSensorChanged steps=3893 accuracy=2
+10-14 08:13:57.322 14358 14419 D TileFetch: tile 15/60976/39804 3120 bytes in 2404 ms 🗺
+10-14 08:13:57.963  1204  1362 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=6500
+10-14 08:13:58.607  2110  2231 D StepSensor: onSensorChanged steps=3902 accuracy=2
+10-14 08:13:59.622  2110  2231 D StepSensor: onSensorChanged steps=3911 accuracy=1
+10-14 08:13:59.692  2110  2231 D StepSensor: onSensorChanged steps=3912 accuracy=1
+10-14 08:14:00.813 14358 14366 I xample.trailmap: Background concurrent copying GC freed 11906(2MB) AllocSpace objects, 0(572KB) LOS objects, 52% free, 67MB/105MB, paused 434us,67us total 249.049ms
+10-14 08:14:00.870  2110  2231 D StepSensor: onSensorChanged steps=3921 accuracy=1
+10-14 08:14:00.883  1893  2044 D BatteryService: level:21 scale:100 status:3 health:2 present:true voltage:3489 temperature:367 technology:Li-ion
+10-14 08:14:02.576 14358 14419 D TileFetch: tile 17/60053/39941 32166 bytes in 3736 ms 🗺
+10-14 08:14:02.737  2110  2231 D StepSensor: onSensorChanged steps=3927 accuracy=2
+10-14 08:14:03.529  1893  2044 D BatteryService: level:21 scale:100 status:3 health:2 present:true voltage:3489 temperature:339 technology:Li-ion
+10-14 08:14:04.617  1893  2044 D BatteryService: level:20 scale:100 status:3 health:2 present:true voltage:3480 temperature:385 technology:Li-ion
+10-14 08:14:05.892 14358 14419 W TileFetch: tile 12/60319/39986 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:14:10.919  2110  2231 D StepSensor: onSensorChanged steps=3928 accuracy=0
+10-14 08:14:11.119  2110  2231 D StepSensor: onSensorChanged steps=3934 accuracy=3
+10-14 08:14:11.595  1893  2044 D BatteryService: level:19 scale:100 status:3 health:2 present:true voltage:3471 temperature:299 technology:Li-ion
+10-14 08:14:12.309 14358 14358 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+10-14 08:14:12.336  2110  2231 D StepSensor: onSensorChanged steps=3938 accuracy=3
+10-14 08:14:12.598  1204  1367 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-65 noise=9999 txrate=13000
+10-14 08:14:12.898  2110  2231 D StepSensor: onSensorChanged steps=3947 accuracy=3
+10-14 08:14:13.039  2110  2231 D StepSensor: onSensorChanged steps=3954 accuracy=2
+10-14 08:14:13.231 14358 14419 W TileFetch: tile 17/60041/39416 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:14:13.562  2110  2231 D StepSensor: onSensorChanged steps=3963 accuracy=2
+10-14 08:14:13.792  2110  2231 D StepSensor: onSensorChanged steps=3965 accuracy=0
+10-14 08:14:14.113 14358 14419 D TileFetch: tile 12/60514/39390 31348 bytes in 3702 ms 🗺
+10-14 08:14:16.106  1204  1376 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-78 noise=9999 txrate=26000
+10-14 08:14:18.077 14358 14419 W TileFetch: tile 13/60733/39878 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:14:19.503 14358 14419 W TileFetch: tile 15/60715/39015 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:14:19.520 14358 14366 I xample.trailmap: Background concurrent copying GC freed 160912(1MB) AllocSpace objects, 28(481KB) LOS objects, 40% free, 62MB/126MB, paused 459us,299us total 375.245ms
+10-14 08:14:20.824  2110  2231 D StepSensor: onSensorChanged steps=3974 accuracy=2
+10-14 08:14:21.335  2110  2231 D StepSensor: onSensorChanged steps=3983 accuracy=2
+10-14 08:14:22.951  2110  2231 D StepSensor: onSensorChanged steps=3986 accuracy=1
+10-14 08:14:23.452 14358 14419 D TileFetch: tile 14/60985/39658 43947 bytes in 1162 ms 🗺
+10-14 08:14:23.650  2110  2231 D StepSensor: onSensorChanged steps=3987 accuracy=1
+10-14 08:14:26.318 14358 14366 I xample.trailmap: Background concurrent copying GC freed 79628(2MB) AllocSpace objects, 18(534KB) LOS objects, 40% free, 76MB/165MB, paused 206us,40us total 284.578ms
+10-14 08:14:26.477 14358 14419 W TileFetch: tile 12/60092/39918 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:14:26.704 14358 14419 D TileFetch: tile 12/60049/39592 11829 bytes in 1281 ms 🗺
+10-14 08:14:27.946 14358 14366 I xample.trailmap: Background concurrent copying GC freed 90894(3MB) AllocSpace objects, 18(711KB) LOS objects, 26% free, 89MB/121MB, paused 280us,122us total 391.359ms
+10-14 08:14:29.855  2110  2231 D StepSensor: onSensorChanged steps=3993 accuracy=3
+10-14 08:14:30.127  1893  2044 D BatteryService: level:19 scale:100 status:3 health:2 present:true voltage:3471 temperature:361 technology:Li-ion
+10-14 08:14:31.068  2110  2231 D StepSensor: onSensorChanged steps=4001 accuracy=3
+10-14 08:14:33.184  2110  2231 D StepSensor: onSensorChanged steps=4002 accuracy=3
+10-14 08:14:34.637 14358 14366 I xample.trailmap: Background concurrent copying GC freed 124722(1MB) AllocSpace objects, 23(310KB) LOS objects, 39% free, 39MB/124MB, paused 669us,221us total 349.362ms
+10-14 08:14:34.689 14358 14419 D TileFetch: tile 16/60806/39061 47334 bytes in 970 ms 🗺
+10-14 08:14:36.214 14358 14419 D TileFetch: tile 13/60166/39946 13763 bytes in 2063 ms 🗺
+10-14 08:14:36.319  1204  1319 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-91 noise=9999 txrate=26000
+10-14 08:14:36.552  1204  1375 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-80 noise=9999 txrate=6500
+10-14 08:14:37.106  1204  1314 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-75 noise=9999 txrate=6500
+10-14 08:14:38.182  2110  2231 D StepSensor: onSensorChanged steps=4008 accuracy=3
+10-14 08:14:38.386 14358 14366 I xample.trailmap: Background concurrent copying GC freed 72714(5MB) AllocSpace objects, 33(412KB) LOS objects, 47% free, 51MB/184MB, paused 870us,207us total 219.835ms
+10-14 08:14:39.135 14358 14366 I xample.trailmap: Background concurrent copying GC freed 22430(8MB) AllocSpace objects, 18(735KB) LOS objects, 33% free, 62MB/165MB, paused 340us,195us total 351.024ms
+10-14 08:14:40.096  2110  2231 D StepSensor: onSensorChanged steps=4014 accuracy=3
+10-14 08:14:41.105  1204  1345 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:0f:83:74 reason=3 locally_generated=1
+10-14 08:14:43.016 14358 14419 D TileFetch: tile 14/60613/39963 52377 bytes in 3387 ms 🗺
+10-14 08:14:44.187  1204  1336 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-82 noise=9999 txrate=6500
+10-14 08:14:44.376 14358 14358 I Choreographer: Skipped 140 frames!  The application may be doing too much work on its main thread.
+10-14 08:14:44.396 14358 14366 I xample.trailmap: Background concurrent copying GC freed 74688(1MB) AllocSpace objects, 29(490KB) LOS objects, 38% free, 74MB/100MB, paused 420us,24us total 64.906ms
+10-14 08:14:44.623 14358 14419 D TileFetch: tile 15/60352/39641 36173 bytes in 1659 ms 🗺
+10-14 08:14:44.764  2110  2231 D StepSensor: onSensorChanged steps=4022 accuracy=2
+10-14 08:14:45.059  2110  2231 D StepSensor: onSensorChanged steps=4022 accuracy=0
+10-14 08:14:47.434 14358 14419 D TileFetch: tile 15/60532/39806 19024 bytes in 2192 ms 🗺
+10-14 08:14:49.828  2110  2231 D StepSensor: onSensorChanged steps=4031 accuracy=3
+10-14 08:14:53.011  1204  1340 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=6500
+10-14 08:14:53.044  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:390 technology:Li-ion
+10-14 08:14:54.020  2110  2231 D StepSensor: onSensorChanged steps=4038 accuracy=1
+10-14 08:14:56.706  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:350 technology:Li-ion
+10-14 08:14:56.955  1204  1303 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:14:e7:ba reason=3 locally_generated=1
+10-14 08:14:57.820 14358 14419 D TileFetch: tile 16/60334/39568 56014 bytes in 3542 ms 🗺
+10-14 08:14:57.970 14358 14366 I xample.trailmap: Background concurrent copying GC freed 172801(2MB) AllocSpace objects, 11(51KB) LOS objects, 52% free, 26MB/90MB, paused 871us,33us total 349.089ms
+10-14 08:14:58.357 14358 14419 D TileFetch: tile 16/60620/39326 24308 bytes in 3447 ms 🗺
+10-14 08:14:58.522  2110  2231 D StepSensor: onSensorChanged steps=4046 accuracy=3
+10-14 08:14:58.562  2110  2231 D StepSensor: onSensorChanged steps=4050 accuracy=1
+10-14 08:14:59.033 14358 14358 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+10-14 08:14:59.526 14358 14358 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+10-14 08:14:59.573  2110  2231 D StepSensor: onSensorChanged steps=4052 accuracy=3
+10-14 08:15:00.853  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:354 technology:Li-ion
+10-14 08:15:01.608 14358 14366 I xample.trailmap: Background concurrent copying GC freed 90320(6MB) AllocSpace objects, 18(890KB) LOS objects, 22% free, 39MB/168MB, paused 449us,147us total 71.032ms
+10-14 08:15:03.536 14358 14419 D TileFetch: tile 13/60213/39887 39486 bytes in 1799 ms 🗺
+10-14 08:15:03.748  1204  1380 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-71 noise=9999 txrate=26000
+10-14 08:15:04.347  2110  2231 D StepSensor: onSensorChanged steps=4059 accuracy=3
+10-14 08:15:04.807 14358 14366 I xample.trailmap: Background concurrent copying GC freed 135423(3MB) AllocSpace objects, 27(868KB) LOS objects, 32% free, 20MB/185MB, paused 771us,122us total 69.167ms
+10-14 08:15:04.809 14358 14366 I xample.trailmap: Background concurrent copying GC freed 129263(4MB) AllocSpace objects, 0(352KB) LOS objects, 20% free, 49MB/114MB, paused 814us,206us total 126.107ms
+10-14 08:15:05.414  2110  2231 D StepSensor: onSensorChanged steps=4068 accuracy=0
+10-14 08:15:07.066 14358 14419 D TileFetch: tile 13/60007/39494 58517 bytes in 2988 ms 🗺
+10-14 08:15:07.548  1204  1381 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-81 noise=9999 txrate=13000
+10-14 08:15:07.775 14358 14419 D TileFetch: tile 17/60143/39403 49386 bytes in 1357 ms 🗺
+10-14 08:15:10.627  2110  2231 D StepSensor: onSensorChanged steps=4072 accuracy=0
+10-14 08:15:11.580  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-82 noise=9999 txrate=13000
+10-14 08:15:11.775  2110  2231 D StepSensor: onSensorChanged steps=4079 accuracy=2
+10-14 08:15:13.167 14358 14358 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:13.203 14358 14419 D TileFetch: tile 16/60284/39759 37098 bytes in 2605 ms 🗺
+10-14 08:15:14.750  2110  2231 D StepSensor: onSensorChanged steps=4080 accuracy=0
+10-14 08:15:14.938  2110  2231 D StepSensor: onSensorChanged steps=4080 accuracy=2
+10-14 08:15:16.124  1204  1311 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-84 noise=9999 txrate=6500
+10-14 08:15:17.337 14358 14366 I xample.trailmap: Background concurrent copying GC freed 31187(8MB) AllocSpace objects, 10(517KB) LOS objects, 40% free, 45MB/102MB, paused 889us,247us total 338.375ms
+10-14 08:15:17.513  2110  2231 D StepSensor: onSensorChanged steps=4082 accuracy=1
+10-14 08:15:17.736 14358 14419 D TileFetch: tile 12/60893/39849 32185 bytes in 854 ms 🗺
+10-14 08:15:17.747  2110  2231 D StepSensor: onSensorChanged steps=4089 accuracy=0
+10-14 08:15:19.054  2110  2231 D StepSensor: onSensorChanged steps=4089 accuracy=1
+10-14 08:15:19.318  1204  1381 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:7f:c3:41 reason=3 locally_generated=1
+10-14 08:15:19.876 14358 14419 W TileFetch: tile 14/60398/39693 failed, attempt 3: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:15:20.237  2110  2231 D StepSensor: onSensorChanged steps=4094 accuracy=2
+10-14 08:15:21.077  1204  1342 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-61 noise=9999 txrate=6500
+10-14 08:15:23.070 14358 14358 I Choreographer: Skipped 178 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:25.184 14358 14419 W TileFetch: tile 16/60409/39148 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:15:26.726  2110  2231 D StepSensor: onSensorChanged steps=4103 accuracy=3
+10-14 08:15:26.785  1204  1382 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:8e:e7:08 reason=3 locally_generated=1
+10-14 08:15:27.455 14358 14358 I Choreographer: Skipped 154 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:28.368  2110  2231 D StepSensor: onSensorChanged steps=4111 accuracy=3
+10-14 08:15:28.613  2110  2231 D StepSensor: onSensorChanged steps=4115 accuracy=0
+10-14 08:15:30.249 14358 14358 I Choreographer: Skipped 110 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:30.979 14358 14358 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:32.417 14358 14419 W TileFetch: tile 15/60091/39891 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:15:33.161  2110  2231 D StepSensor: onSensorChanged steps=4124 accuracy=3
+10-14 08:15:33.214  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:348 technology:Li-ion
+10-14 08:15:34.120  2110  2231 D StepSensor: onSensorChanged steps=4132 accuracy=3
+10-14 08:15:34.234  2110  2231 D StepSensor: onSensorChanged steps=4135 accuracy=1
+10-14 08:15:34.398 14358 14419 D TileFetch: tile 12/60325/39632 35410 bytes in 1523 ms 🗺
+10-14 08:15:34.400  2110  2231 D StepSensor: onSensorChanged steps=4135 accuracy=3
+10-14 08:15:35.251  2110  2231 D StepSensor: onSensorChanged steps=4137 accuracy=1
+10-14 08:15:35.457  1204  1380 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:c1:33:40 reason=3 locally_generated=1
+10-14 08:15:37.932 14358 14419 W TileFetch: tile 12/60227/39093 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:15:38.093  2110  2231 D StepSensor: onSensorChanged steps=4143 accuracy=0
+10-14 08:15:38.162 14358 14419 D TileFetch: tile 12/60523/39086 45129 bytes in 523 ms 🗺
+10-14 08:15:39.605 14358 14366 I xample.trailmap: Background concurrent copying GC freed 166737(2MB) AllocSpace objects, 14(172KB) LOS objects, 33% free, 74MB/143MB, paused 125us,37us total 258.923ms
+10-14 08:15:39.649  1204  1367 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=26000
+10-14 08:15:39.852 14358 14366 I xample.trailmap: Background concurrent copying GC freed 95950(8MB) AllocSpace objects, 3(588KB) LOS objects, 26% free, 74MB/130MB, paused 287us,247us total 376.026ms
+10-14 08:15:40.067  2110  2231 D StepSensor: onSensorChanged steps=4148 accuracy=3
+10-14 08:15:40.946  2110  2231 D StepSensor: onSensorChanged steps=4157 accuracy=2
+10-14 08:15:40.985 14358 14358 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:43.504 14358 14366 I xample.trailmap: Background concurrent copying GC freed 22894(2MB) AllocSpace objects, 32(573KB) LOS objects, 30% free, 73MB/163MB, paused 407us,297us total 70.463ms
+10-14 08:15:44.024 14358 14419 W TileFetch: tile 12/60769/39386 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:15:45.247  1204  1332 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=26000
+10-14 08:15:46.133 14358 14419 W TileFetch: tile 16/60595/39783 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:15:46.595 14358 14366 I xample.trailmap: Background concurrent copying GC freed 148419(8MB) AllocSpace objects, 31(485KB) LOS objects, 41% free, 54MB/182MB, paused 602us,63us total 386.312ms
+10-14 08:15:49.244  1204  1334 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=6500
+10-14 08:15:49.604 14358 14419 D TileFetch: tile 15/60350/39848 43255 bytes in 702 ms 🗺
+10-14 08:15:50.090  2110  2231 D StepSensor: onSensorChanged steps=4162 accuracy=0
+10-14 08:15:50.367 14358 14358 I Choreographer: Skipped 148 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:50.378  2110  2231 D StepSensor: onSensorChanged steps=4167 accuracy=2
+10-14 08:15:51.560 14358 14358 I Choreographer: Skipped 164 frames!  The application may be doing too much work on its main thread.
+10-14 08:15:51.989  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:308 technology:Li-ion
+10-14 08:15:52.894  2110  2231 D StepSensor: onSensorChanged steps=4174 accuracy=3
+10-14 08:15:53.054  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:387 technology:Li-ion
+10-14 08:15:56.899 14358 14419 D TileFetch: tile 13/60128/39068 39040 bytes in 1220 ms 🗺
+10-14 08:15:57.166 14358 14366 I xample.trailmap: Background concurrent copying GC freed 138544(3MB) AllocSpace objects, 36(883KB) LOS objects, 60% free, 65MB/123MB, paused 338us,93us total 242.211ms
+10-14 08:16:01.163  2110  2231 D StepSensor: onSensorChanged steps=4174 accuracy=3
+10-14 08:16:04.524  2110  2231 D StepSensor: onSensorChanged steps=4175 accuracy=2
+10-14 08:16:05.743 14358 14419 D TileFetch: tile 16/60373/39729 28188 bytes in 2682 ms 🗺
+10-14 08:16:06.252 14358 14366 I xample.trailmap: Background concurrent copying GC freed 55448(9MB) AllocSpace objects, 1(675KB) LOS objects, 56% free, 35MB/144MB, paused 629us,198us total 212.063ms
+10-14 08:16:06.378  2110  2231 D StepSensor: onSensorChanged steps=4184 accuracy=1
+10-14 08:16:06.989  2110  2231 D StepSensor: onSensorChanged steps=4191 accuracy=1
+10-14 08:16:09.662  2110  2231 D StepSensor: onSensorChanged steps=4200 accuracy=2
+10-14 08:16:10.621  2110  2231 D StepSensor: onSensorChanged steps=4205 accuracy=0
+10-14 08:16:12.047  1204  1312 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=6500
+10-14 08:16:12.908 14358 14358 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+10-14 08:16:13.257  1204  1360 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-67 noise=9999 txrate=13000
+10-14 08:16:14.115 14358 14366 I xample.trailmap: Background concurrent copying GC freed 16445(2MB) AllocSpace objects, 1(835KB) LOS objects, 22% free, 72MB/90MB, paused 66us,53us total 310.381ms
+10-14 08:16:14.833  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:73:68:13 reason=3 locally_generated=1
+10-14 08:16:15.257  2110  2231 D StepSensor: onSensorChanged steps=4210 accuracy=1
+10-14 08:16:16.627 14358 14366 I xample.trailmap: Background concurrent copying GC freed 21039(5MB) AllocSpace objects, 36(544KB) LOS objects, 39% free, 20MB/182MB, paused 375us,94us total 163.385ms
+10-14 08:16:19.733  1893  2044 D BatteryService: level:18 scale:100 status:3 health:2 present:true voltage:3462 temperature:388 technology:Li-ion
+10-14 08:16:20.897  2110  2231 D StepSensor: onSensorChanged steps=4216 accuracy=2
+10-14 08:16:24.019 14358 14358 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+10-14 08:16:26.641  1204  1343 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:e8:8f:fc reason=3 locally_generated=1
+10-14 08:16:28.094  1204  1344 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-87 noise=9999 txrate=26000
+10-14 08:16:28.473  2110  2231 D StepSensor: onSensorChanged steps=4223 accuracy=2
+10-14 08:16:31.662  2110  2231 D StepSensor: onSensorChanged steps=4231 accuracy=0
+10-14 08:16:36.316 14358 14419 D TileFetch: tile 12/60479/39516 49491 bytes in 493 ms 🗺
+10-14 08:16:38.654  2110  2231 D StepSensor: onSensorChanged steps=4235 accuracy=0
+10-14 08:16:41.560 14358 14419 W TileFetch: tile 14/60232/39202 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:16:43.564 14358 14366 I xample.trailmap: Background concurrent copying GC freed 20732(3MB) AllocSpace objects, 12(185KB) LOS objects, 51% free, 86MB/185MB, paused 393us,198us total 243.865ms
+10-14 08:16:46.780 14358 14366 I xample.trailmap: Background concurrent copying GC freed 155969(4MB) AllocSpace objects, 23(393KB) LOS objects, 47% free, 32MB/112MB, paused 566us,205us total 200.982ms
+10-14 08:16:48.278 14358 14366 I xample.trailmap: Background concurrent copying GC freed 50627(7MB) AllocSpace objects, 36(167KB) LOS objects, 20% free, 48MB/179MB, paused 234us,159us total 364.180ms
+10-14 08:16:48.934  1893  2044 D BatteryService: level:17 scale:100 status:3 health:2 present:true voltage:3453 temperature:326 technology:Li-ion
+10-14 08:16:50.133  1204  1353 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-78 noise=9999 txrate=26000
+10-14 08:16:50.358 14358 14358 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+10-14 08:16:52.285  2110  2231 D StepSensor: onSensorChanged steps=4240 accuracy=0
+10-14 08:16:52.313  2110  2231 D StepSensor: onSensorChanged steps=4247 accuracy=1
+10-14 08:16:54.422 14358 14419 D TileFetch: tile 15/60050/39331 8809 bytes in 3467 ms 🗺
+10-14 08:16:54.673  2110  2231 D StepSensor: onSensorChanged steps=4251 accuracy=3
+10-14 08:16:54.705  2110  2231 D StepSensor: onSensorChanged steps=4258 accuracy=3
+10-14 08:16:55.085 14358 14419 W TileFetch: tile 14/60382/39403 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:16:55.471 14358 14419 D TileFetch: tile 16/60312/39122 12858 bytes in 215 ms 🗺
+10-14 08:16:57.943  2110  2231 D StepSensor: onSensorChanged steps=4266 accuracy=0
+10-14 08:16:57.977  2110  2231 D StepSensor: onSensorChanged steps=4267 accuracy=2
+10-14 08:16:58.063 14358 14366 I xample.trailmap: Background concurrent copying GC freed 33055(1MB) AllocSpace objects, 9(413KB) LOS objects, 36% free, 63MB/98MB, paused 724us,200us total 146.092ms
+10-14 08:17:01.681 14358 14358 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+10-14 08:17:02.586  1204  1352 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-61 noise=9999 txrate=26000
+10-14 08:17:02.590  1204  1326 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:80:5b:25 reason=3 locally_generated=1
+10-14 08:17:08.632  2110  2231 D StepSensor: onSensorChanged steps=4273 accuracy=2
+10-14 08:17:09.139  2110  2231 D StepSensor: onSensorChanged steps=4278 accuracy=0
+10-14 08:17:10.759 14358 14366 I xample.trailmap: Background concurrent copying GC freed 188527(8MB) AllocSpace objects, 18(81KB) LOS objects, 24% free, 70MB/192MB, paused 336us,206us total 85.899ms
+10-14 08:17:12.685 14358 14419 W TileFetch: tile 13/60221/39440 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:17:14.726  2110  2231 D StepSensor: onSensorChanged steps=4284 accuracy=1
+10-14 08:17:16.708 14358 14419 W TileFetch: tile 13/60614/39420 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:17:17.718  1204  1366 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:36:5c:aa reason=3 locally_generated=1
+10-14 08:17:17.858  2110  2231 D StepSensor: onSensorChanged steps=4290 accuracy=0
+10-14 08:17:19.438  1204  1324 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:2e:59:cc reason=3 locally_generated=1
+10-14 08:17:24.478  1204  1341 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:11:24:93 reason=3 locally_generated=1
+10-14 08:17:24.751  1204  1359 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-71 noise=9999 txrate=13000
+10-14 08:17:26.885 14358 14358 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+10-14 08:17:26.890 14358 14419 D TileFetch: tile 13/60876/39166 28132 bytes in 1115 ms 🗺
+10-14 08:17:26.934  2110  2231 D StepSensor: onSensorChanged steps=4298 accuracy=0
+10-14 08:17:27.174  1893  2044 D BatteryService: level:16 scale:100 status:3 health:2 present:true voltage:3444 temperature:387 technology:Li-ion
+10-14 08:17:29.185  2110  2231 D StepSensor: onSensorChanged steps=4302 accuracy=3
+10-14 08:17:29.770  2110  2231 D StepSensor: onSensorChanged steps=4302 accuracy=1
+10-14 08:17:33.058 14358 14358 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+10-14 08:17:33.761 14358 14419 W TileFetch: tile 16/60426/39507 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:17:34.603  1204  1384 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:71:82:35 reason=3 locally_generated=1
+10-14 08:17:35.561  1893  2044 D BatteryService: level:16 scale:100 status:3 health:2 present:true voltage:3444 temperature:335 technology:Li-ion
+10-14 08:17:40.261  1893  2044 D BatteryService: level:15 scale:100 status:3 health:2 present:true voltage:3435 temperature:354 technology:Li-ion
+10-14 08:17:41.372  2110  2231 D StepSensor: onSensorChanged steps=4302 accuracy=0
+10-14 08:17:44.035  2110  2231 D StepSensor: onSensorChanged steps=4310 accuracy=2
+10-14 08:17:44.964  1204  1315 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:f3:a6:1f reason=3 locally_generated=1
+10-14 08:17:46.204  2110  2231 D StepSensor: onSensorChanged steps=4314 accuracy=3
+10-14 08:17:46.855  1204  1340 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:8d:21:70 reason=3 locally_generated=1
+10-14 08:17:48.034  2110  2231 D StepSensor: onSensorChanged steps=4317 accuracy=3
+10-14 08:17:48.420 14358 14366 I xample.trailmap: Background concurrent copying GC freed 104722(2MB) AllocSpace objects, 10(347KB) LOS objects, 26% free, 56MB/157MB, paused 265us,131us total 159.824ms
+10-14 08:17:50.538  1893  2044 D BatteryService: level:14 scale:100 status:3 health:2 present:true voltage:3426 temperature:336 technology:Li-ion
+10-14 08:17:50.677 14358 14358 I Choreographer: Skipped 125 frames!  The application may be doing too much work on its main thread.
+10-14 08:17:52.790  2110  2231 D StepSensor: onSensorChanged steps=4322 accuracy=1
+10-14 08:17:53.300 14358 14419 D TileFetch: tile 16/60743/39291 25059 bytes in 3001 ms 🗺
+10-14 08:17:53.775  1204  1330 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:3a:c9:ef reason=3 locally_generated=1
+10-14 08:17:54.805 14358 14366 I xample.trailmap: Background concurrent copying GC freed 47693(3MB) AllocSpace objects, 0(229KB) LOS objects, 55% free, 58MB/142MB, paused 272us,101us total 284.719ms
+10-14 08:18:00.000  1893  1931 E ActivityManager: ANR in com.example.trailmap (com.example.trailmap/.MapActivity)
+10-14 08:18:00.000  1893  1931 E ActivityManager: PID: 14358
+10-14 08:18:00.000  1893  1931 E ActivityManager: Reason: Input dispatching timed out (a7c30e5 com.example.trailmap/com.example.trailmap.MapActivity (server) is not responding. Waited 5001ms for MotionEvent)
+10-14 08:18:00.000  1893  1931 E ActivityManager: Load: 21.4 / 18.02 / 11.9
+10-14 08:18:00.000  1893  1931 E ActivityManager: CPU usage from 0ms to 5122ms later:
+10-14 08:18:00.000  1893  1931 E ActivityManager:   104% 14358/com.example.trailmap: 91% user + 13% kernel / faults: 8112 minor 4 major
+10-14 08:18:00.000  1893  1931 E ActivityManager:   22% 1893/system_server: 14% user + 8% kernel
+10-14 08:18:00.935  2110  2231 D StepSensor: onSensorChanged steps=4328 accuracy=2
+10-14 08:18:01.073  2110  2231 D StepSensor: onSensorChanged steps=4332 accuracy=0
+10-14 08:18:03.148 14358 14419 D TileFetch: tile 17/60663/39114 4114 bytes in 1898 ms 🗺
+10-14 08:18:04.584 14358 14358 I Choreographer: Skipped 165 frames!  The application may be doing too much work on its main thread.
+10-14 08:18:06.675 14358 14419 D TileFetch: tile 13/60677/39425 37512 bytes in 1134 ms 🗺
+10-14 08:18:09.405  2110  2231 D StepSensor: onSensorChanged steps=4337 accuracy=2
+10-14 08:18:11.175 14358 14366 I xample.trailmap: Background concurrent copying GC freed 114671(7MB) AllocSpace objects, 37(164KB) LOS objects, 41% free, 56MB/144MB, paused 142us,204us total 377.298ms
+10-14 08:18:12.382  2110  2231 D StepSensor: onSensorChanged steps=4343 accuracy=0
+10-14 08:18:13.175 14358 14419 W TileFetch: tile 15/60442/39900 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:18:13.475  2110  2231 D StepSensor: onSensorChanged steps=4351 accuracy=2
+10-14 08:18:13.756 14358 14358 I Choreographer: Skipped 181 frames!  The application may be doing too much work on its main thread.
+10-14 08:18:14.933  1204  1306 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b1:40:92 reason=3 locally_generated=1
+10-14 08:18:15.946 14358 14419 D TileFetch: tile 17/60809/39002 13289 bytes in 2350 ms 🗺
+10-14 08:18:17.713  1204  1316 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:51:46:0c reason=3 locally_generated=1
+10-14 08:18:18.217 14358 14358 I Choreographer: Skipped 107 frames!  The application may be doing too much work on its main thread.
+10-14 08:18:19.001  2110  2231 D StepSensor: onSensorChanged steps=4359 accuracy=3
+10-14 08:18:21.200  1893  2044 D BatteryService: level:13 scale:100 status:3 health:2 present:true voltage:3417 temperature:368 technology:Li-ion
+10-14 08:18:21.422 14358 14358 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+10-14 08:18:22.348  1204  1370 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-62 noise=9999 txrate=13000
+10-14 08:18:28.144 14358 14419 W TileFetch: tile 13/60700/39084 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:18:28.959 14358 14419 W TileFetch: tile 13/60020/39560 failed, attempt 4: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:18:32.770  1893  2044 D BatteryService: level:12 scale:100 status:3 health:2 present:true voltage:3408 temperature:292 technology:Li-ion
+10-14 08:18:32.842 14358 14419 D TileFetch: tile 13/60846/39080 9439 bytes in 2335 ms 🗺
+10-14 08:18:36.036  1204  1387 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=26000
+10-14 08:18:38.255 14358 14358 I Choreographer: Skipped 83 frames!  The application may be doing too much work on its main thread.
+10-14 08:18:40.750  2110  2231 D StepSensor: onSensorChanged steps=4364 accuracy=3
+10-14 08:18:42.028  1204  1310 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-68 noise=9999 txrate=26000
+10-14 08:18:48.821 14358 14419 D TileFetch: tile 15/60718/39109 51869 bytes in 2344 ms 🗺
+10-14 08:18:49.303 14358 14419 W TileFetch: tile 12/60276/39582 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:18:49.541 14358 14419 D TileFetch: tile 14/60548/39057 32593 bytes in 388 ms 🗺
+10-14 08:18:55.125 14358 14366 I xample.trailmap: Background concurrent copying GC freed 180093(5MB) AllocSpace objects, 17(397KB) LOS objects, 55% free, 72MB/122MB, paused 251us,114us total 380.724ms
+10-14 08:18:57.341  1204  1343 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:fb:ac:83 reason=3 locally_generated=1
+10-14 08:19:00.962 14358 14419 W TileFetch: tile 16/60055/39978 failed, attempt 1: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:19:01.354 14358 14358 I Choreographer: Skipped 153 frames!  The application may be doing too much work on its main thread.
+10-14 08:19:01.608  1204  1304 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=6500
+10-14 08:19:01.770 14358 14358 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+10-14 08:19:02.726  2110  2231 D StepSensor: onSensorChanged steps=4373 accuracy=3
+10-14 08:19:04.202  1893  2044 D BatteryService: level:12 scale:100 status:3 health:2 present:true voltage:3408 temperature:377 technology:Li-ion
+10-14 08:19:08.483  1204  1346 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=13000
+10-14 08:19:10.560  2110  2231 D StepSensor: onSensorChanged steps=4373 accuracy=3
+10-14 08:19:12.714  2110  2231 D StepSensor: onSensorChanged steps=4373 accuracy=2
+10-14 08:19:12.753  1204  1308 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:f0:93:b9 reason=3 locally_generated=1
+10-14 08:19:13.659 14358 14419 D TileFetch: tile 14/60360/39655 13536 bytes in 1601 ms 🗺
+10-14 08:19:16.333  1204  1307 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:11:20:6b reason=3 locally_generated=1
+10-14 08:19:17.187  2110  2231 D StepSensor: onSensorChanged steps=4378 accuracy=0
+10-14 08:19:17.868 14358 14366 I xample.trailmap: Background concurrent copying GC freed 175409(8MB) AllocSpace objects, 2(692KB) LOS objects, 21% free, 44MB/122MB, paused 443us,101us total 251.789ms
+10-14 08:19:20.978  2110  2231 D StepSensor: onSensorChanged steps=4382 accuracy=3
+10-14 08:19:21.152  2110  2231 D StepSensor: onSensorChanged steps=4388 accuracy=0
+10-14 08:19:21.422 14358 14419 D TileFetch: tile 16/60431/39179 49491 bytes in 1406 ms 🗺
+10-14 08:19:22.221  1204  1340 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b3:fc:5d reason=3 locally_generated=1
+10-14 08:19:25.030  2110  2231 D StepSensor: onSensorChanged steps=4394 accuracy=2
+10-14 08:19:26.933  1204  1330 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-83 noise=9999 txrate=6500
+10-14 08:19:27.350  2110  2231 D StepSensor: onSensorChanged steps=4401 accuracy=2
+10-14 08:19:29.710  1204  1313 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-80 noise=9999 txrate=13000
+10-14 08:19:34.030  2110  2231 D StepSensor: onSensorChanged steps=4407 accuracy=3
+10-14 08:19:34.336  2110  2231 D StepSensor: onSensorChanged steps=4410 accuracy=3
+10-14 08:19:35.948 14358 14358 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+10-14 08:19:37.000  2110  2231 D StepSensor: onSensorChanged steps=4416 accuracy=2
+10-14 08:19:37.585  2110  2231 D StepSensor: onSensorChanged steps=4417 accuracy=1
+10-14 08:19:43.791  2110  2231 D StepSensor: onSensorChanged steps=4417 accuracy=0
+10-14 08:19:44.416 14358 14419 D TileFetch: tile 17/60593/39626 59002 bytes in 124 ms 🗺
+10-14 08:19:44.813 14358 14366 I xample.trailmap: Background concurrent copying GC freed 115500(9MB) AllocSpace objects, 24(600KB) LOS objects, 35% free, 60MB/159MB, paused 469us,94us total 301.503ms
+10-14 08:19:46.812  1893  2044 D BatteryService: level:12 scale:100 status:3 health:2 present:true voltage:3408 temperature:341 technology:Li-ion
+10-14 08:19:49.063  1893  2044 D BatteryService: level:12 scale:100 status:3 health:2 present:true voltage:3408 temperature:291 technology:Li-ion
+10-14 08:19:51.584 14358 14358 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+10-14 08:19:51.814  1204  1367 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-63 noise=9999 txrate=13000
+10-14 08:19:52.333  2110  2231 D StepSensor: onSensorChanged steps=4420 accuracy=1
+10-14 08:19:53.061  1204  1351 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-92 noise=9999 txrate=26000
+10-14 08:19:55.475 14358 14366 I xample.trailmap: Background concurrent copying GC freed 12738(3MB) AllocSpace objects, 36(729KB) LOS objects, 58% free, 82MB/155MB, paused 449us,283us total 389.099ms
+10-14 08:19:56.847  2110  2231 D StepSensor: onSensorChanged steps=4421 accuracy=3
+10-14 08:19:58.674  2110  2231 D StepSensor: onSensorChanged steps=4425 accuracy=0
+10-14 08:20:06.374  2110  2231 D StepSensor: onSensorChanged steps=4425 accuracy=2
+10-14 08:20:06.844  1204  1335 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:a6:63:06 reason=3 locally_generated=1
+10-14 08:20:15.744  2110  2231 D StepSensor: onSensorChanged steps=4431 accuracy=3
+10-14 08:20:18.775  1893  2044 D BatteryService: level:12 scale:100 status:3 health:2 present:true voltage:3408 temperature:331 technology:Li-ion
+10-14 08:20:21.978  2110  2231 D StepSensor: onSensorChanged steps=4431 accuracy=3
+10-14 08:20:22.273  2110  2231 D StepSensor: onSensorChanged steps=4433 accuracy=1
+10-14 08:20:22.616  1893  2044 D BatteryService: level:11 scale:100 status:3 health:2 present:true voltage:3399 temperature:381 technology:Li-ion
+10-14 08:20:29.927 14358 14366 I xample.trailmap: Background concurrent copying GC freed 153959(5MB) AllocSpace objects, 28(524KB) LOS objects, 59% free, 89MB/128MB, paused 684us,293us total 153.334ms
+10-14 08:20:32.020  2110  2231 D StepSensor: onSensorChanged steps=4439 accuracy=3
+10-14 08:20:32.647  2110  2231 D StepSensor: onSensorChanged steps=4448 accuracy=1
+10-14 08:20:33.921  1204  1388 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:8b:1f:fa reason=3 locally_generated=1
+10-14 08:20:35.873  1204  1346 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:c6:88:f8 reason=3 locally_generated=1
+10-14 08:20:36.640  1204  1353 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-75 noise=9999 txrate=6500
+10-14 08:20:38.169  2110  2231 D StepSensor: onSensorChanged steps=4453 accuracy=0
+10-14 08:20:40.875  2110  2231 D StepSensor: onSensorChanged steps=4461 accuracy=2
+10-14 08:20:42.486 14358 14419 D TileFetch: tile 12/60097/39642 48717 bytes in 2221 ms 🗺
+10-14 08:20:42.836 14358 14358 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+10-14 08:20:45.887  1204  1307 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:e3:1d:bd reason=3 locally_generated=1
+10-14 08:20:51.552  1204  1309 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:ca:63:8a reason=3 locally_generated=1
+10-14 08:20:52.121  1204  1337 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-69 noise=9999 txrate=6500
+10-14 08:20:55.029  2110  2231 D StepSensor: onSensorChanged steps=4468 accuracy=3
+10-14 08:20:55.660  1893  2044 D BatteryService: level:11 scale:100 status:3 health:2 present:true voltage:3399 temperature:357 technology:Li-ion
+10-14 08:20:55.814  1204  1358 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-74 noise=9999 txrate=13000
+10-14 08:20:59.799 14358 14358 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+10-14 08:21:02.258  1204  1349 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-90 noise=9999 txrate=26000
+10-14 08:21:04.783 14358 14419 D TileFetch: tile 16/60040/39064 55618 bytes in 1771 ms 🗺
+10-14 08:21:05.450 14358 14419 D TileFetch: tile 13/60981/39707 57551 bytes in 1728 ms 🗺
+10-14 08:21:06.906  1204  1333 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-91 noise=9999 txrate=13000
+10-14 08:21:07.333  1893  2044 D BatteryService: level:11 scale:100 status:3 health:2 present:true voltage:3399 temperature:320 technology:Li-ion
+10-14 08:21:07.447  1893  2044 D BatteryService: level:10 scale:100 status:3 health:2 present:true voltage:3390 temperature:305 technology:Li-ion
+10-14 08:21:11.855  2110  2231 D StepSensor: onSensorChanged steps=4468 accuracy=2
+10-14 08:21:13.233 14358 14366 I xample.trailmap: Background concurrent copying GC freed 129704(5MB) AllocSpace objects, 24(830KB) LOS objects, 33% free, 50MB/186MB, paused 618us,294us total 399.464ms
+10-14 08:21:17.753  2110  2231 D StepSensor: onSensorChanged steps=4474 accuracy=2
+10-14 08:21:30.395 14358 14419 D TileFetch: tile 14/60082/39765 39610 bytes in 220 ms 🗺
+10-14 08:21:31.491  1893  2044 D BatteryService: level:9 scale:100 status:3 health:2 present:true voltage:3381 temperature:305 technology:Li-ion
+10-14 08:21:33.726 14358 14358 I Choreographer: Skipped 161 frames!  The application may be doing too much work on its main thread.
+10-14 08:21:34.784  1204  1315 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-76 noise=9999 txrate=13000
+10-14 08:21:37.326  2110  2231 D StepSensor: onSensorChanged steps=4482 accuracy=1
+10-14 08:21:42.325 14358 14358 I Choreographer: Skipped 98 frames!  The application may be doing too much work on its main thread.
+10-14 08:21:42.432  2110  2231 D StepSensor: onSensorChanged steps=4482 accuracy=1
+10-14 08:21:42.741  2110  2231 D StepSensor: onSensorChanged steps=4486 accuracy=1
+10-14 08:21:42.971 14358 14366 I xample.trailmap: Background concurrent copying GC freed 125363(3MB) AllocSpace objects, 34(758KB) LOS objects, 52% free, 60MB/184MB, paused 278us,52us total 261.055ms
+10-14 08:21:47.728 14358 14419 W TileFetch: tile 12/60117/39234 failed, attempt 5: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:21:48.001 14358 14419 D TileFetch: tile 15/60006/39325 21763 bytes in 2704 ms 🗺
+10-14 08:21:49.238 14358 14366 I xample.trailmap: Background concurrent copying GC freed 172354(2MB) AllocSpace objects, 25(632KB) LOS objects, 53% free, 81MB/122MB, paused 521us,183us total 277.202ms
+10-14 08:21:51.852  1204  1332 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-66 noise=9999 txrate=26000
+10-14 08:22:04.456 14358 14419 D TileFetch: tile 13/60579/39539 7756 bytes in 2118 ms 🗺
+10-14 08:22:11.785 14358 14358 I Choreographer: Skipped 117 frames!  The application may be doing too much work on its main thread.
+10-14 08:22:12.185  2110  2231 D StepSensor: onSensorChanged steps=4491 accuracy=1
+10-14 08:22:19.025  1204  1375 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:a9:4f:e7 reason=3 locally_generated=1
+10-14 08:22:20.806  1204  1337 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b3:4e:52 reason=3 locally_generated=1
+10-14 08:22:21.880 14358 14358 I Choreographer: Skipped 99 frames!  The application may be doing too much work on its main thread.
+10-14 08:22:22.263 14358 14366 I xample.trailmap: Background concurrent copying GC freed 69289(5MB) AllocSpace objects, 34(84KB) LOS objects, 27% free, 69MB/118MB, paused 261us,226us total 188.578ms
+10-14 08:22:23.421 14358 14358 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+10-14 08:22:25.019  1204  1342 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:2a:fb:a8 reason=3 locally_generated=1
+10-14 08:22:26.314  1893  2044 D BatteryService: level:9 scale:100 status:3 health:2 present:true voltage:3381 temperature:378 technology:Li-ion
+10-14 08:22:33.819 14358 14358 I Choreographer: Skipped 152 frames!  The application may be doing too much work on its main thread.
+10-14 08:22:34.534 14358 14358 I Choreographer: Skipped 84 frames!  The application may be doing too much work on its main thread.
+10-14 08:22:39.182  2110  2231 D StepSensor: onSensorChanged steps=4493 accuracy=1
+10-14 08:22:41.290 14358 14366 I xample.trailmap: Background concurrent copying GC freed 163734(9MB) AllocSpace objects, 28(750KB) LOS objects, 28% free, 43MB/147MB, paused 676us,37us total 75.352ms
+10-14 08:22:52.551 14358 14358 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+10-14 08:22:56.701 14358 14358 I Choreographer: Skipped 165 frames!  The application may be doing too much work on its main thread.
+10-14 08:23:01.408  2110  2231 D StepSensor: onSensorChanged steps=4493 accuracy=1
+10-14 08:23:10.334  1204  1319 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-71 noise=9999 txrate=6500
+10-14 08:23:11.955  2110  2231 D StepSensor: onSensorChanged steps=4497 accuracy=0
+10-14 08:23:14.954 14358 14366 I xample.trailmap: Background concurrent copying GC freed 46555(9MB) AllocSpace objects, 18(443KB) LOS objects, 60% free, 79MB/144MB, paused 124us,238us total 352.747ms
+10-14 08:23:20.082 14358 14366 I xample.trailmap: Background concurrent copying GC freed 65417(4MB) AllocSpace objects, 38(456KB) LOS objects, 39% free, 87MB/126MB, paused 374us,156us total 59.160ms
+10-14 08:23:20.664  1893  2044 D BatteryService: level:8 scale:100 status:3 health:2 present:true voltage:3372 temperature:313 technology:Li-ion
+10-14 08:23:25.640  2110  2231 D StepSensor: onSensorChanged steps=4503 accuracy=1
+10-14 08:23:29.439 14358 14419 D TileFetch: tile 12/60939/39321 37723 bytes in 366 ms 🗺
+10-14 08:23:29.981  2110  2231 D StepSensor: onSensorChanged steps=4512 accuracy=2
+10-14 08:23:30.125 14358 14358 I Choreographer: Skipped 127 frames!  The application may be doing too much work on its main thread.
+10-14 08:23:30.484  1204  1315 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-64 noise=9999 txrate=13000
+10-14 08:23:42.775 14358 14358 I Choreographer: Skipped 139 frames!  The application may be doing too much work on its main thread.
+10-14 08:23:43.771  1204  1362 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:ea:b6:92 reason=3 locally_generated=1
+10-14 08:23:50.663 14358 14358 I Choreographer: Skipped 124 frames!  The application may be doing too much work on its main thread.
+10-14 08:23:51.635  1204  1389 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:cf:86:1d reason=3 locally_generated=1
+10-14 08:23:53.035 14358 14419 D TileFetch: tile 12/60549/39830 50148 bytes in 3167 ms 🗺
+10-14 08:23:56.542 14358 14358 I Choreographer: Skipped 154 frames!  The application may be doing too much work on its main thread.
+10-14 08:24:06.139  2110  2231 D StepSensor: onSensorChanged steps=4512 accuracy=2
+10-14 08:24:06.339 14358 14366 I xample.trailmap: Background concurrent copying GC freed 90839(5MB) AllocSpace objects, 23(193KB) LOS objects, 39% free, 32MB/102MB, paused 101us,233us total 294.232ms
+10-14 08:24:09.774  2110  2231 D StepSensor: onSensorChanged steps=4516 accuracy=3
+10-14 08:24:13.760 14358 14358 I Choreographer: Skipped 76 frames!  The application may be doing too much work on its main thread.
+10-14 08:24:15.975  2110  2231 D StepSensor: onSensorChanged steps=4525 accuracy=0
+10-14 08:24:17.510  2110  2231 D StepSensor: onSensorChanged steps=4533 accuracy=2
+10-14 08:24:18.317  1204  1379 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-64 noise=9999 txrate=26000
+10-14 08:24:24.517 14358 14366 I xample.trailmap: Background concurrent copying GC freed 68198(8MB) AllocSpace objects, 21(581KB) LOS objects, 48% free, 28MB/117MB, paused 799us,193us total 203.460ms
+10-14 08:24:25.101  2110  2231 D StepSensor: onSensorChanged steps=4536 accuracy=1
+10-14 08:24:25.128  2110  2231 D StepSensor: onSensorChanged steps=4539 accuracy=0
+10-14 08:24:28.672 14358 14419 D TileFetch: tile 16/60658/39306 15924 bytes in 1595 ms 🗺
+10-14 08:24:32.763 14358 14419 D TileFetch: tile 17/60436/39058 44551 bytes in 2491 ms 🗺
+10-14 08:24:35.144 14358 14419 D TileFetch: tile 16/60618/39551 44140 bytes in 2859 ms 🗺
+10-14 08:24:36.690 14358 14366 I xample.trailmap: Background concurrent copying GC freed 39143(2MB) AllocSpace objects, 1(264KB) LOS objects, 40% free, 71MB/93MB, paused 629us,287us total 297.133ms
+10-14 08:24:38.189  1204  1361 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:b2:2d:3a reason=3 locally_generated=1
+10-14 08:24:50.793  2110  2231 D StepSensor: onSensorChanged steps=4547 accuracy=3
+10-14 08:24:51.641  2110  2231 D StepSensor: onSensorChanged steps=4552 accuracy=2
+10-14 08:24:55.102  2110  2231 D StepSensor: onSensorChanged steps=4556 accuracy=1
+10-14 08:24:58.653  2110  2231 D StepSensor: onSensorChanged steps=4563 accuracy=1
+10-14 08:24:59.332  1204  1343 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-74 noise=9999 txrate=26000
+10-14 08:24:59.690  1893  2044 D BatteryService: level:8 scale:100 status:3 health:2 present:true voltage:3372 temperature:360 technology:Li-ion
+10-14 08:25:00.748  1204  1303 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-63 noise=9999 txrate=6500
+10-14 08:25:01.785  2110  2231 D StepSensor: onSensorChanged steps=4568 accuracy=2
+10-14 08:25:01.857  1204  1324 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:c1:51:ae reason=3 locally_generated=1
+10-14 08:25:03.386  1204  1379 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-62 noise=9999 txrate=13000
+10-14 08:25:09.241 14358 14366 I xample.trailmap: Background concurrent copying GC freed 137009(2MB) AllocSpace objects, 21(779KB) LOS objects, 41% free, 47MB/95MB, paused 393us,120us total 251.929ms
+10-14 08:25:10.442 14358 14358 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+10-14 08:25:15.527 14358 14358 I Choreographer: Skipped 182 frames!  The application may be doing too much work on its main thread.
+10-14 08:25:16.039  1204  1320 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-88 noise=9999 txrate=26000
+10-14 08:25:16.399 14358 14366 I xample.trailmap: Background concurrent copying GC freed 105606(9MB) AllocSpace objects, 37(238KB) LOS objects, 50% free, 75MB/179MB, paused 393us,272us total 280.163ms
+10-14 08:25:24.204  1204  1331 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-66 noise=9999 txrate=26000
+10-14 08:25:25.413  2110  2231 D StepSensor: onSensorChanged steps=4575 accuracy=3
+10-14 08:25:28.111  2110  2231 D StepSensor: onSensorChanged steps=4575 accuracy=2
+10-14 08:25:36.028 14358 14366 I xample.trailmap: Background concurrent copying GC freed 102118(7MB) AllocSpace objects, 38(520KB) LOS objects, 40% free, 37MB/174MB, paused 186us,257us total 304.868ms
+10-14 08:25:37.109  1893  2044 D BatteryService: level:8 scale:100 status:3 health:2 present:true voltage:3372 temperature:348 technology:Li-ion
+10-14 08:25:41.327  2110  2231 D StepSensor: onSensorChanged steps=4579 accuracy=3
+10-14 08:25:46.004 14358 14419 D TileFetch: tile 14/60387/39756 22282 bytes in 3932 ms 🗺
+10-14 08:25:47.949  1893  2044 D BatteryService: level:8 scale:100 status:3 health:2 present:true voltage:3372 temperature:294 technology:Li-ion
+10-14 08:25:52.375  1893  2044 D BatteryService: level:7 scale:100 status:3 health:2 present:true voltage:3363 temperature:305 technology:Li-ion
+10-14 08:25:54.533 14358 14358 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+10-14 08:25:54.602  2110  2231 D StepSensor: onSensorChanged steps=4586 accuracy=1
+10-14 08:25:56.658 14358 14366 I xample.trailmap: Background concurrent copying GC freed 84997(1MB) AllocSpace objects, 7(563KB) LOS objects, 29% free, 53MB/143MB, paused 153us,76us total 165.436ms
+10-14 08:25:58.931 14358 14358 I Choreographer: Skipped 176 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:00.422  2110  2231 D StepSensor: onSensorChanged steps=4592 accuracy=2
+10-14 08:26:01.395 14358 14366 I xample.trailmap: Background concurrent copying GC freed 11760(1MB) AllocSpace objects, 13(323KB) LOS objects, 39% free, 39MB/95MB, paused 753us,218us total 52.767ms
+10-14 08:26:02.894  1204  1334 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-90 noise=9999 txrate=26000
+10-14 08:26:04.051  1204  1374 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-76 noise=9999 txrate=6500
+10-14 08:26:04.551 14358 14419 W TileFetch: tile 13/60918/39769 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:26:04.987  2110  2231 D StepSensor: onSensorChanged steps=4594 accuracy=1
+10-14 08:26:06.434 14358 14419 D TileFetch: tile 14/60696/39864 33080 bytes in 1257 ms 🗺
+10-14 08:26:11.336  2110  2231 D StepSensor: onSensorChanged steps=4599 accuracy=0
+10-14 08:26:11.605  2110  2231 D StepSensor: onSensorChanged steps=4606 accuracy=0
+10-14 08:26:11.746 14358 14358 I Choreographer: Skipped 93 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:15.081  2110  2231 D StepSensor: onSensorChanged steps=4606 accuracy=3
+10-14 08:26:15.326 14358 14358 I Choreographer: Skipped 96 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:16.749  1204  1343 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-76 noise=9999 txrate=6500
+10-14 08:26:17.012  1893  2044 D BatteryService: level:6 scale:100 status:3 health:2 present:true voltage:3354 temperature:378 technology:Li-ion
+10-14 08:26:17.798 14358 14366 I xample.trailmap: Background concurrent copying GC freed 40745(4MB) AllocSpace objects, 11(543KB) LOS objects, 58% free, 86MB/145MB, paused 193us,264us total 266.221ms
+10-14 08:26:18.418 14358 14358 I Choreographer: Skipped 170 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:22.007  1204  1376 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:29:02:ec reason=3 locally_generated=1
+10-14 08:26:22.747 14358 14419 D TileFetch: tile 12/60687/39083 6598 bytes in 2071 ms 🗺
+10-14 08:26:23.304  1204  1383 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:d5:c2:f3 reason=3 locally_generated=1
+10-14 08:26:25.817  2110  2231 D StepSensor: onSensorChanged steps=4608 accuracy=0
+10-14 08:26:27.030  2110  2231 D StepSensor: onSensorChanged steps=4614 accuracy=2
+10-14 08:26:29.168  2110  2231 D StepSensor: onSensorChanged steps=4616 accuracy=2
+10-14 08:26:29.597 14358 14419 D TileFetch: tile 14/60938/39706 20094 bytes in 2215 ms 🗺
+10-14 08:26:31.235  2110  2231 D StepSensor: onSensorChanged steps=4618 accuracy=0
+10-14 08:26:31.826  2110  2231 D StepSensor: onSensorChanged steps=4624 accuracy=3
+10-14 08:26:32.528 14358 14419 D TileFetch: tile 13/60222/39296 58452 bytes in 2543 ms 🗺
+10-14 08:26:34.275 14358 14419 W TileFetch: tile 12/60786/39247 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:26:34.689 14358 14419 W TileFetch: tile 15/60737/39687 failed, attempt 2: java.net.UnknownHostException: Unable to resolve host "tiles.example.com": No address associated with hostname
+10-14 08:26:34.892 14358 14366 I xample.trailmap: Background concurrent copying GC freed 47578(7MB) AllocSpace objects, 0(889KB) LOS objects, 37% free, 50MB/108MB, paused 200us,232us total 253.787ms
+10-14 08:26:39.002 14358 14358 I Choreographer: Skipped 178 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:40.365  1204  1351 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-65 noise=9999 txrate=13000
+10-14 08:26:40.401 14358 14358 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:41.537  2110  2231 D StepSensor: onSensorChanged steps=4631 accuracy=1
+10-14 08:26:42.846 14358 14419 D TileFetch: tile 16/60513/39967 18012 bytes in 532 ms 🗺
+10-14 08:26:43.618  1893  2044 D BatteryService: level:5 scale:100 status:3 health:2 present:true voltage:3345 temperature:281 technology:Li-ion
+10-14 08:26:47.386 14358 14419 D TileFetch: tile 13/60874/39166 21561 bytes in 1338 ms 🗺
+10-14 08:26:49.762  2110  2231 D StepSensor: onSensorChanged steps=4640 accuracy=1
+10-14 08:26:51.074 14358 14419 D TileFetch: tile 15/60354/39637 32574 bytes in 2304 ms 🗺
+10-14 08:26:51.348  2110  2231 D StepSensor: onSensorChanged steps=4644 accuracy=2
+10-14 08:26:53.129  1204  1368 I wpa_supplicant: wlan0: CTRL-EVENT-DISCONNECTED bssid=02:00:5e:a9:c4:35 reason=3 locally_generated=1
+10-14 08:26:55.836 14358 14358 I Choreographer: Skipped 89 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:56.715 14358 14366 I xample.trailmap: Background concurrent copying GC freed 164577(9MB) AllocSpace objects, 5(607KB) LOS objects, 27% free, 41MB/160MB, paused 271us,170us total 102.808ms
+10-14 08:26:57.809 14358 14358 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+10-14 08:26:59.143  2110  2231 D StepSensor: onSensorChanged steps=4650 accuracy=3
+10-14 08:26:59.400 14358 14366 I xample.trailmap: Background concurrent copying GC freed 127085(1MB) AllocSpace objects, 35(151KB) LOS objects, 20% free, 89MB/180MB, paused 381us,175us total 206.104ms
+10-14 08:26:59.834  1204  1359 I wpa_supplicant: wlan0: CTRL-EVENT-SIGNAL-CHANGE above=0 signal=-77 noise=9999 txrate=26000
