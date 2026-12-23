@@ -581,9 +581,19 @@ SHAPE_CASES = [
         pytest.param("INFO error_count=0 route=A1", False, id="field-name"),
         pytest.param("INFO no errors in the last hour", False, id="plural"),
         pytest.param("INFO TERRORBIRD sighted", False, id="inside-a-word"),
+        pytest.param("10-14 08:07:12.000  1520  1544 E ActivityManager: ANR in com.example", True, id="logcat"),
+        pytest.param("2026-10-14 08:07:12.000 u0_a87  1520  1544 F libc: Fatal signal 11", True, id="logcat-year-uid"),
+        pytest.param("10-14 08:07:12.000 E/ActivityManager( 1520): ANR in com.example", True, id="logcat-time"),
+        pytest.param("F/libc    ( 1520): signal 11", True, id="logcat-brief"),
+        pytest.param("10-14 08:07:12.000  1520  1544 W Looper: grade E slow dispatch", False, id="logcat-warning"),
+        pytest.param("E1014 08:07:12.000123       1 reflector.go:158] watch failed", True, id="klog"),
+        pytest.param("I1014 08:07:12.000123       1 server.go:20] serving", False, id="klog-info"),
+        pytest.param("vitamin E 1014 mg dispensed", False, id="letter-in-text"),
+        pytest.param("E/W split (12): balanced", False, id="letter-and-slash-in-text"),
+        pytest.param("E1014 part shipped", False, id="part-number"),
     ],
 )
-def test_is_severe_matches_a_level_word_not_a_substring(line, severe):
+def test_is_severe_reads_the_level_not_a_substring(line, severe):
     assert is_severe(line) is severe
 
 
