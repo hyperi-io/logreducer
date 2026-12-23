@@ -53,7 +53,7 @@ class Source(Protocol):
 
 
 class FileSource:
-    """Stream stripped, non-empty lines from a text file, or from a gzip, bzip2, xz or zstd one.
+    """Stream stripped, non-empty lines from a text file, or from a gzip, bzip2, xz, zstd or zip one.
 
     Re-iterable and memory-aware: each iteration re-opens the file and streams
     it through the constant-memory strategy (full / chunked / reservoir-sampled

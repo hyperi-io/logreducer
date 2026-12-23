@@ -3,9 +3,11 @@
 import bz2
 import gc
 import gzip
+import io
 import lzma
 import os
 import random
+import zipfile
 from collections import deque
 from collections.abc import Callable, Iterable, Iterator
 from compression import zstd
@@ -102,17 +104,56 @@ class MemoryMonitor:
             return "sampled"
 
 
+class _ZipMembers(io.RawIOBase):
+    """The files in a zip archive read as one stream, in archive order."""
+
+    def __init__(self, archive: zipfile.ZipFile) -> None:
+        self._archive = archive
+        self._pending = iter([info for info in archive.infolist() if not info.is_dir()])
+        self._member: IO[bytes] | None = None
+
+    def readable(self) -> bool:
+        return True
+
+    def readinto(self, buffer: Any) -> int:
+        if self._member is None:
+            info = next(self._pending, None)
+            if info is None:
+                return 0
+            self._member = self._archive.open(info)
+        data = self._member.read(len(buffer))
+        if not data:
+            self._member.close()
+            self._member = None
+            # A last line with no newline would join the next file's first line.
+            data = b"\n"
+        buffer[: len(data)] = data
+        return len(data)
+
+    def close(self) -> None:
+        self._archive.close()
+        super().close()
+
+
+def _open_zip(file_path: str, _mode: str, *, encoding: str, errors: str) -> IO[str]:
+    """Open a zip archive's files as one text stream, with the signature of ``gzip.open``."""
+    return io.TextIOWrapper(
+        io.BufferedReader(_ZipMembers(zipfile.ZipFile(file_path))), encoding=encoding, errors=errors
+    )
+
+
 # Told apart by the first bytes, because a rotated log is as often app.log.1 as app.log.1.gz.
 _COMPRESSED_OPENERS: dict[bytes, Callable[..., Any]] = {
     b"\x1f\x8b": gzip.open,
     b"BZh": bz2.open,
     b"\xfd7zXZ\x00": lzma.open,
     b"\x28\xb5\x2f\xfd": zstd.open,
+    b"PK\x03\x04": _open_zip,
 }
 
 
 def _compressed_opener(file_path: str) -> Callable[..., Any] | None:
-    """The opener for a gzip, bzip2, xz or zstd file, or None for a plain one."""
+    """The opener for a gzip, bzip2, xz, zstd or zip file, or None for a plain one."""
     with open(file_path, "rb") as f:
         head = f.read(max(map(len, _COMPRESSED_OPENERS)))
     return next((opener for magic, opener in _COMPRESSED_OPENERS.items() if head.startswith(magic)), None)

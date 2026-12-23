@@ -102,7 +102,7 @@ def _spool_stdin(ctx: typer.Context) -> str:
 def _reduce(
     ctx: typer.Context,
     input_file: str | None = typer.Argument(
-        None, help="Log file to reduce, gzip, bzip2, xz or zstd included. - reads standard input. Omit with --dsn"
+        None, help="Log file to reduce, gzip, bzip2, xz, zstd or zip included. - reads standard input. Omit with --dsn"
     ),
     output: str | None = typer.Option(None, "--output", "-o", help="Output file (default: stdout)"),
     output_format: str = typer.Option("line", "--format", help="Output format: line, json, jsonl"),

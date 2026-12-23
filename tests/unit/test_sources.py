@@ -2,8 +2,10 @@
 
 import bz2
 import gzip
+import io
 import lzma
 import os
+import zipfile
 from compression import zstd
 from pathlib import Path
 
@@ -91,7 +93,16 @@ def test_filesource_rejects_a_directory(tmp_path):
         FileSource(tmp_path)
 
 
-@pytest.mark.parametrize("compress", [gzip.compress, bz2.compress, lzma.compress, zstd.compress])
+def _zip(*files: bytes) -> bytes:
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.mkdir("job")
+        for number, body in enumerate(files):
+            archive.writestr(f"job/{number}.txt", body)
+    return out.getvalue()
+
+
+@pytest.mark.parametrize("compress", [gzip.compress, bz2.compress, lzma.compress, zstd.compress, _zip])
 def test_filesource_decompresses_by_content_not_name(tmp_path, compress):
     """A rotated log read as text is binary junk, so its first bytes decide, whatever its name."""
     path = tmp_path / "app.log.1"
@@ -99,6 +110,22 @@ def test_filesource_decompresses_by_content_not_name(tmp_path, compress):
     source = FileSource(path)
 
     assert list(source) == list(source) == ["first line", "caf\ufffd ok"]
+
+
+def test_filesource_reads_every_file_in_a_zip(tmp_path):
+    """A last line with no newline stays apart from the next file's first line."""
+    path = tmp_path / "logs.zip"
+    path.write_bytes(_zip(b"one\ntwo", b"", b"three\n" * 100_000))
+
+    assert list(FileSource(path)) == ["one", "two", *["three"] * 100_000]
+
+
+def test_filesource_reports_a_truncated_zip(tmp_path):
+    path = tmp_path / "logs.zip"
+    path.write_bytes(_zip(b"line\n" * 1000)[:-12])
+
+    with pytest.raises(zipfile.BadZipFile):
+        list(FileSource(path))
 
 
 def test_filesource_reports_a_truncated_compressed_file(tmp_path):
