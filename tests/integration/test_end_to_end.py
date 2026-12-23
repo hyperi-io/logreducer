@@ -12,14 +12,14 @@ from logreducer import LogReducer
 # Real sample files from data/samples/
 SAMPLE_FILES = [
     "apache_access.log",
-    "bgl_supercomputer.log",
+    "postgres_server.log",
     "hdfs_system.log",
-    "healthapp_android.log",
+    "android_logcat.log",
     "linux_system.log",
     "openstack_nova.log",
-    "proxifier_network.log",
+    "proxy_client.log",
     "spark_application.log",
-    "thunderbird_hpc.log",
+    "hpc_cluster.log",
     "zookeeper_cluster.log",
 ]
 
@@ -205,8 +205,8 @@ class TestProcessingModeIntegration:
         """Test anomaly mode on system logs which may contain anomalies"""
         system_files = [
             "linux_system.log",
-            "bgl_supercomputer.log",
-            "thunderbird_hpc.log",
+            "postgres_server.log",
+            "hpc_cluster.log",
         ]
 
         for sample_file in system_files:

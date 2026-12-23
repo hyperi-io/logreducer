@@ -1,0 +1,1745 @@
+2025-10-14 22:00:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:00:19.438 UTC [28270] app@orders reports LOG:  duration: 158.460 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10166'
+2025-10-14 22:00:24.620 UTC [20022] app@orders checkout LOG:  duration: 404.424 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10328'
+2025-10-14 22:00:30.294 UTC [30889] app@orders worker LOG:  duration: 237.965 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10094'
+2025-10-14 22:00:30.394 UTC [30889] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:00:30.394 UTC [30889] app@orders worker DETAIL:  Key (idempotency_key)=(decbba45-78e1-cd0b-d8b9-62b0e88088e6) already exists.
+2025-10-14 22:00:30.394 UTC [30889] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4789316, $1, $2)
+2025-10-14 22:00:34.911 UTC [20237] app@orders checkout LOG:  duration: 136.434 ms  statement: SELECT * FROM orders WHERE id IN (4978376, 4978377, 4978378, 4978379, 4978380, 4978381, 4978382, 4978383, 4978384, 4978385, 4978386, 4978387, 4978388)
+2025-10-14 22:00:36.250 UTC [26117] app@orders checkout LOG:  duration: 101.535 ms  statement: SELECT * FROM orders WHERE id IN (4912146, 4912147, 4912148, 4912149, 4912150, 4912151, 4912152, 4912153, 4912154, 4912155, 4912156, 4912157, 4912158, 4912159, 4912160, 4912161, 4912162, 4912163, 4912164)
+2025-10-14 22:00:43.200 UTC [18447] app@orders checkout LOG:  duration: 148.386 ms  statement: SELECT * FROM orders WHERE id IN (4404840, 4404841, 4404842, 4404843, 4404844, 4404845, 4404846, 4404847, 4404848, 4404849, 4404850, 4404851, 4404852, 4404853, 4404854, 4404855, 4404856, 4404857, 4404858, 4404859, 4404860, 4404861, 4404862, 4404863, 4404864)
+2025-10-14 22:01:24.101 UTC [12565] app@orders reports LOG:  duration: 1996.818 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:01:25.541 UTC [12572] app@orders reports LOG:  duration: 1864.293 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:01:27.485 UTC [24374] app@orders reports LOG:  duration: 868.780 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10614'
+2025-10-14 22:01:43.163 UTC [16942] app@orders reports LOG:  duration: 401.932 ms  statement: SELECT * FROM orders WHERE id IN (4655301, 4655302, 4655303, 4655304, 4655305, 4655306, 4655307, 4655308, 4655309, 4655310, 4655311, 4655312, 4655313, 4655314, 4655315, 4655316, 4655317, 4655318, 4655319, 4655320, 4655321, 4655322, 4655323, 4655324, 4655325, 4655326, 4655327, 4655328, 4655329, 4655330, 4655331)
+2025-10-14 22:01:55.255 UTC [18684] app@orders worker LOG:  duration: 257.237 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:01:58.594 UTC [17042] app@orders reports LOG:  duration: 199.215 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:02:01.117 UTC [9706] app@orders reports LOG:  duration: 480.153 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:02:02.945 UTC [23008] app@orders reports LOG:  duration: 124.009 ms  statement: SELECT * FROM orders WHERE id IN (4706581, 4706582, 4706583, 4706584, 4706585, 4706586, 4706587, 4706588, 4706589, 4706590, 4706591, 4706592, 4706593, 4706594, 4706595)
+2025-10-14 22:02:03.276 UTC [17542] app@orders reports LOG:  duration: 123.126 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:02:03.535 UTC [24337] app@orders checkout LOG:  duration: 106.840 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10757'
+2025-10-14 22:02:04.593 UTC [21222] app@orders worker LOG:  duration: 105.558 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:02:05.652 UTC [13393] app@orders worker LOG:  duration: 648.231 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:02:11.731 UTC [29900] app@orders checkout LOG:  duration: 132.029 ms  statement: SELECT * FROM orders WHERE id IN (4640059, 4640060, 4640061, 4640062, 4640063, 4640064, 4640065, 4640066, 4640067, 4640068, 4640069, 4640070, 4640071, 4640072, 4640073, 4640074)
+2025-10-14 22:02:49.358 UTC [25898] app@orders checkout LOG:  duration: 139.531 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:02:51.604 UTC [26470] app@orders worker LOG:  duration: 3698.631 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10496'
+2025-10-14 22:02:58.101 UTC [14402] app@orders reports LOG:  duration: 1201.031 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:03:09.889 UTC [16711] app@orders reports LOG:  duration: 251.609 ms  statement: SELECT * FROM orders WHERE id IN (4429256, 4429257, 4429258, 4429259, 4429260, 4429261, 4429262, 4429263, 4429264, 4429265, 4429266, 4429267, 4429268, 4429269, 4429270, 4429271, 4429272, 4429273, 4429274, 4429275, 4429276, 4429277, 4429278, 4429279)
+2025-10-14 22:03:10.767 UTC [17903] app@orders worker LOG:  duration: 186.927 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10449'
+2025-10-14 22:03:14.348 UTC [15872] app@orders reports LOG:  duration: 237.466 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10340'
+2025-10-14 22:03:17.251 UTC [11829] app@orders checkout LOG:  duration: 1180.541 ms  statement: SELECT * FROM orders WHERE id IN (4717547, 4717548, 4717549, 4717550, 4717551, 4717552, 4717553, 4717554, 4717555, 4717556, 4717557, 4717558, 4717559, 4717560, 4717561, 4717562, 4717563, 4717564, 4717565, 4717566, 4717567)
+2025-10-14 22:03:17.351 UTC [11829] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:03:17.351 UTC [11829] app@orders checkout DETAIL:  Key (idempotency_key)=(3f9375c5-6030-cea9-84fd-6b998e9c8a5a) already exists.
+2025-10-14 22:03:17.351 UTC [11829] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4717547, $1, $2)
+2025-10-14 22:03:17.909 UTC [31020] app@orders worker LOG:  duration: 218.995 ms  statement: SELECT * FROM orders WHERE id IN (4922048, 4922049, 4922050, 4922051, 4922052, 4922053, 4922054, 4922055, 4922056, 4922057, 4922058, 4922059, 4922060, 4922061, 4922062, 4922063, 4922064, 4922065, 4922066, 4922067, 4922068, 4922069, 4922070, 4922071, 4922072, 4922073, 4922074, 4922075, 4922076, 4922077, 4922078, 4922079)
+2025-10-14 22:03:23.770 UTC [28227] app@orders reports LOG:  duration: 374.899 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10722'
+2025-10-14 22:03:23.870 UTC [28227] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:03:23.870 UTC [28227] app@orders reports DETAIL:  Key (idempotency_key)=(9f3e3d1c-a609-c380-f937-4d1ed5a859d5) already exists.
+2025-10-14 22:03:23.870 UTC [28227] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4474546, $1, $2)
+2025-10-14 22:03:24.903 UTC [19753] app@orders worker LOG:  duration: 119.516 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:03:28.944 UTC [19790] app@orders reports LOG:  duration: 290.373 ms  statement: SELECT * FROM orders WHERE id IN (4537737, 4537738, 4537739, 4537740, 4537741, 4537742, 4537743, 4537744, 4537745, 4537746, 4537747, 4537748, 4537749, 4537750, 4537751, 4537752, 4537753, 4537754, 4537755, 4537756, 4537757, 4537758, 4537759, 4537760, 4537761, 4537762, 4537763, 4537764, 4537765, 4537766, 4537767, 4537768, 4537769, 4537770, 4537771)
+2025-10-14 22:03:34.213 UTC [11012] app@orders checkout LOG:  duration: 199.484 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10083'
+2025-10-14 22:03:42.674 UTC [13501] app@orders worker LOG:  duration: 323.053 ms  statement: SELECT * FROM orders WHERE id IN (4520653, 4520654, 4520655, 4520656, 4520657, 4520658)
+2025-10-14 22:03:48.533 UTC [17006] app@orders reports LOG:  duration: 134.555 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:04:00.387 UTC [28752] app@orders reports LOG:  duration: 172.811 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10828'
+2025-10-14 22:04:02.601 UTC [14266] app@orders reports LOG:  duration: 204.268 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:04:06.637 UTC [20749] app@orders worker LOG:  duration: 102.213 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:04:07.991 UTC [11439] app@orders reports LOG:  duration: 3944.831 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10211'
+2025-10-14 22:04:08.357 UTC [10142] app@orders worker LOG:  duration: 103.327 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10407'
+2025-10-14 22:04:18.663 UTC [24454] app@orders checkout LOG:  duration: 180.001 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:04:25.730 UTC [17062] app@orders reports LOG:  duration: 611.108 ms  statement: SELECT * FROM orders WHERE id IN (4451613, 4451614, 4451615, 4451616, 4451617, 4451618, 4451619, 4451620, 4451621, 4451622, 4451623, 4451624, 4451625, 4451626, 4451627, 4451628, 4451629, 4451630, 4451631, 4451632, 4451633, 4451634, 4451635, 4451636, 4451637, 4451638, 4451639)
+2025-10-14 22:04:25.954 UTC [20667] app@orders reports LOG:  duration: 882.376 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10372'
+2025-10-14 22:04:29.000 UTC [71] LOG:  checkpoint complete: wrote 58423 buffers (44.6%); 0 WAL file(s) added, 3 removed, 32 recycled; write=268.805 s, sync=0.162 s, total=269.527 s; sync files=119, longest=0.086 s, average=0.001 s; distance=408961 kB, estimate=467384 kB
+2025-10-14 22:04:54.208 UTC [23233] app@orders checkout LOG:  duration: 893.735 ms  statement: SELECT * FROM orders WHERE id IN (4414846, 4414847, 4414848, 4414849, 4414850, 4414851)
+2025-10-14 22:05:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:05:00.011 UTC [27882] app@orders checkout LOG:  duration: 423.722 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10208'
+2025-10-14 22:05:05.186 UTC [22523] app@orders worker LOG:  duration: 120.398 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:05:17.421 UTC [15790] app@orders worker LOG:  duration: 165.980 ms  statement: SELECT * FROM orders WHERE id IN (4755449, 4755450, 4755451, 4755452, 4755453, 4755454, 4755455, 4755456, 4755457, 4755458, 4755459, 4755460, 4755461, 4755462, 4755463, 4755464, 4755465, 4755466, 4755467, 4755468, 4755469, 4755470, 4755471, 4755472, 4755473, 4755474, 4755475, 4755476, 4755477, 4755478, 4755479, 4755480)
+2025-10-14 22:05:24.791 UTC [19038] app@orders checkout LOG:  duration: 103.091 ms  statement: SELECT * FROM orders WHERE id IN (4625849, 4625850, 4625851, 4625852, 4625853, 4625854, 4625855, 4625856, 4625857, 4625858, 4625859, 4625860, 4625861, 4625862, 4625863, 4625864, 4625865, 4625866, 4625867, 4625868, 4625869, 4625870, 4625871, 4625872, 4625873)
+2025-10-14 22:05:24.891 UTC [19038] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:05:24.891 UTC [19038] app@orders checkout DETAIL:  Key (idempotency_key)=(7c485a19-9f06-2846-93ba-617912d1a76d) already exists.
+2025-10-14 22:05:24.891 UTC [19038] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4625849, $1, $2)
+2025-10-14 22:05:26.196 UTC [17377] app@orders reports LOG:  duration: 142.881 ms  statement: SELECT * FROM orders WHERE id IN (4814156, 4814157, 4814158, 4814159, 4814160, 4814161, 4814162, 4814163, 4814164, 4814165, 4814166, 4814167, 4814168, 4814169)
+2025-10-14 22:05:28.763 UTC [21601] app@orders worker LOG:  duration: 239.570 ms  statement: SELECT * FROM orders WHERE id IN (4590910, 4590911, 4590912, 4590913, 4590914, 4590915, 4590916, 4590917, 4590918, 4590919, 4590920, 4590921, 4590922, 4590923, 4590924, 4590925, 4590926, 4590927, 4590928, 4590929, 4590930, 4590931, 4590932, 4590933, 4590934, 4590935, 4590936, 4590937, 4590938, 4590939, 4590940, 4590941, 4590942, 4590943, 4590944)
+2025-10-14 22:05:39.077 UTC [25353] app@orders checkout LOG:  duration: 263.130 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10273'
+2025-10-14 22:05:45.550 UTC [74] LOG:  automatic vacuum of table "orders.public.orders": index scans: 1
+	pages: 0 removed, 52958 remain, 445 scanned (4.10% of total)
+	tuples: 62098 removed, 7215056 remain, 533 are dead but not yet removable
+	system usage: CPU: user: 8.43 s, system: 1.80 s, elapsed: 65.30 s
+2025-10-14 22:05:45.869 UTC [12079] app@orders checkout LOG:  duration: 3106.549 ms  statement: SELECT * FROM orders WHERE id IN (4545783, 4545784, 4545785, 4545786)
+2025-10-14 22:05:49.871 UTC [29084] app@orders worker LOG:  duration: 737.947 ms  statement: SELECT * FROM orders WHERE id IN (4684308, 4684309, 4684310, 4684311)
+2025-10-14 22:05:54.585 UTC [25171] app@orders worker LOG:  duration: 201.736 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:01.970 UTC [14480] app@orders reports LOG:  duration: 189.770 ms  statement: SELECT * FROM orders WHERE id IN (4788981, 4788982, 4788983, 4788984, 4788985, 4788986, 4788987, 4788988, 4788989, 4788990, 4788991, 4788992, 4788993, 4788994)
+2025-10-14 22:06:06.439 UTC [24328] app@orders reports LOG:  duration: 132.375 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10157'
+2025-10-14 22:06:13.320 UTC [29210] app@orders worker LOG:  duration: 163.908 ms  statement: SELECT * FROM orders WHERE id IN (4758814, 4758815, 4758816, 4758817, 4758818, 4758819, 4758820, 4758821, 4758822)
+2025-10-14 22:06:17.550 UTC [17370] app@orders worker LOG:  duration: 281.337 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:29.596 UTC [20260] app@orders worker LOG:  duration: 228.806 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:30.617 UTC [13308] app@orders worker LOG:  duration: 134.335 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10804'
+2025-10-14 22:06:32.326 UTC [10997] app@orders checkout LOG:  duration: 163.427 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10040'
+2025-10-14 22:06:32.341 UTC [10000] app@orders checkout LOG:  duration: 116.594 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10861'
+2025-10-14 22:06:37.151 UTC [31968] app@orders reports LOG:  duration: 260.491 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10917'
+2025-10-14 22:06:38.629 UTC [11108] app@orders worker LOG:  duration: 276.140 ms  statement: SELECT * FROM orders WHERE id IN (4849095, 4849096, 4849097, 4849098, 4849099, 4849100, 4849101, 4849102, 4849103, 4849104, 4849105, 4849106, 4849107, 4849108, 4849109, 4849110, 4849111, 4849112, 4849113, 4849114, 4849115, 4849116, 4849117, 4849118, 4849119, 4849120, 4849121, 4849122, 4849123, 4849124, 4849125, 4849126, 4849127, 4849128, 4849129, 4849130)
+2025-10-14 22:06:41.034 UTC [20342] app@orders checkout LOG:  duration: 239.196 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:41.134 UTC [20342] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:06:41.134 UTC [20342] app@orders checkout DETAIL:  Key (idempotency_key)=(e1f3ca9f-7c75-69d5-41eb-40da90192dca) already exists.
+2025-10-14 22:06:41.134 UTC [20342] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4951278, $1, $2)
+2025-10-14 22:06:43.768 UTC [9851] app@orders reports LOG:  duration: 100.727 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:56.142 UTC [31253] app@orders reports LOG:  duration: 270.791 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:58.805 UTC [27273] app@orders reports LOG:  duration: 147.035 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:06:59.332 UTC [17101] app@orders reports LOG:  duration: 178.176 ms  statement: SELECT * FROM orders WHERE id IN (4841627, 4841628, 4841629, 4841630, 4841631, 4841632, 4841633, 4841634, 4841635, 4841636, 4841637, 4841638, 4841639, 4841640, 4841641, 4841642, 4841643, 4841644, 4841645, 4841646, 4841647, 4841648, 4841649, 4841650, 4841651, 4841652, 4841653, 4841654, 4841655, 4841656, 4841657, 4841658, 4841659, 4841660, 4841661, 4841662, 4841663, 4841664, 4841665)
+2025-10-14 22:06:59.432 UTC [17101] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:06:59.432 UTC [17101] app@orders reports DETAIL:  Key (idempotency_key)=(6f9a8603-257c-91cd-dc2a-01505d091666) already exists.
+2025-10-14 22:06:59.432 UTC [17101] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4841627, $1, $2)
+2025-10-14 22:07:11.167 UTC [29761] app@orders worker LOG:  duration: 112.413 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:07:13.060 UTC [16011] app@orders reports LOG:  duration: 152.684 ms  statement: SELECT * FROM orders WHERE id IN (4435904, 4435905, 4435906, 4435907, 4435908, 4435909, 4435910, 4435911, 4435912, 4435913, 4435914, 4435915, 4435916, 4435917, 4435918, 4435919, 4435920, 4435921, 4435922)
+2025-10-14 22:07:16.772 UTC [19966] app@orders checkout LOG:  duration: 162.182 ms  statement: SELECT * FROM orders WHERE id IN (4587829, 4587830, 4587831, 4587832, 4587833, 4587834, 4587835, 4587836, 4587837, 4587838, 4587839, 4587840, 4587841, 4587842, 4587843, 4587844, 4587845, 4587846, 4587847, 4587848, 4587849, 4587850, 4587851, 4587852, 4587853, 4587854, 4587855, 4587856, 4587857, 4587858, 4587859, 4587860, 4587861, 4587862, 4587863, 4587864, 4587865, 4587866, 4587867)
+2025-10-14 22:07:49.780 UTC [18358] app@orders checkout LOG:  duration: 254.298 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10509'
+2025-10-14 22:07:50.682 UTC [17688] app@orders reports LOG:  duration: 295.215 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10648'
+2025-10-14 22:08:02.636 UTC [20415] app@orders reports LOG:  duration: 185.849 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10632'
+2025-10-14 22:08:07.241 UTC [17994] app@orders checkout LOG:  duration: 134.239 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:07.334 UTC [74] LOG:  automatic vacuum of table "orders.public.stock": index scans: 1
+	pages: 0 removed, 39346 remain, 2681 scanned (4.10% of total)
+	tuples: 33068 removed, 5932601 remain, 573 are dead but not yet removable
+	system usage: CPU: user: 7.75 s, system: 1.89 s, elapsed: 86.09 s
+2025-10-14 22:08:14.895 UTC [31837] app@orders reports LOG:  duration: 105.160 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:17.326 UTC [22668] app@orders worker LOG:  duration: 120.210 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:24.854 UTC [30321] app@orders worker LOG:  duration: 133.698 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:37.655 UTC [10541] app@orders reports LOG:  duration: 1086.499 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:37.689 UTC [17529] app@orders reports LOG:  duration: 101.998 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10476'
+2025-10-14 22:08:38.189 UTC [19038] app@orders checkout LOG:  duration: 198.438 ms  statement: SELECT * FROM orders WHERE id IN (4531722, 4531723, 4531724, 4531725, 4531726, 4531727, 4531728, 4531729, 4531730, 4531731, 4531732)
+2025-10-14 22:08:40.003 UTC [30439] app@orders worker LOG:  duration: 195.787 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:48.836 UTC [17966] app@orders worker LOG:  duration: 172.712 ms  statement: SELECT * FROM orders WHERE id IN (4535985, 4535986, 4535987, 4535988, 4535989, 4535990, 4535991, 4535992, 4535993, 4535994, 4535995, 4535996, 4535997, 4535998, 4535999, 4536000, 4536001, 4536002, 4536003, 4536004, 4536005)
+2025-10-14 22:08:51.741 UTC [23497] app@orders worker LOG:  duration: 1212.436 ms  statement: SELECT * FROM orders WHERE id IN (4917640, 4917641, 4917642, 4917643, 4917644, 4917645, 4917646, 4917647, 4917648, 4917649, 4917650, 4917651, 4917652, 4917653, 4917654, 4917655, 4917656)
+2025-10-14 22:08:52.458 UTC [20483] app@orders worker LOG:  duration: 121.865 ms  statement: SELECT * FROM orders WHERE id IN (4667850, 4667851, 4667852, 4667853, 4667854, 4667855, 4667856, 4667857, 4667858, 4667859, 4667860, 4667861)
+2025-10-14 22:08:53.724 UTC [28300] app@orders reports LOG:  duration: 342.162 ms  statement: SELECT * FROM orders WHERE id IN (4528806, 4528807, 4528808, 4528809, 4528810, 4528811, 4528812, 4528813, 4528814)
+2025-10-14 22:08:55.290 UTC [27139] app@orders reports LOG:  duration: 122.272 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:08:55.458 UTC [23878] app@orders checkout LOG:  duration: 143.726 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10854'
+2025-10-14 22:08:56.507 UTC [31446] app@orders worker LOG:  duration: 134.564 ms  statement: SELECT * FROM orders WHERE id IN (4757490, 4757491, 4757492, 4757493, 4757494, 4757495, 4757496, 4757497, 4757498, 4757499, 4757500, 4757501, 4757502, 4757503, 4757504, 4757505, 4757506, 4757507, 4757508, 4757509, 4757510, 4757511, 4757512, 4757513, 4757514, 4757515, 4757516, 4757517, 4757518, 4757519, 4757520, 4757521, 4757522)
+2025-10-14 22:09:14.432 UTC [13631] app@orders reports LOG:  duration: 383.291 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:09:20.070 UTC [10714] app@orders checkout LOG:  duration: 232.170 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10068'
+2025-10-14 22:09:20.365 UTC [19941] app@orders reports LOG:  duration: 223.014 ms  statement: SELECT * FROM orders WHERE id IN (4561582, 4561583, 4561584, 4561585, 4561586, 4561587, 4561588, 4561589, 4561590, 4561591, 4561592, 4561593, 4561594, 4561595, 4561596, 4561597, 4561598, 4561599, 4561600, 4561601, 4561602, 4561603, 4561604, 4561605, 4561606)
+2025-10-14 22:09:25.805 UTC [26978] app@orders worker LOG:  duration: 153.783 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:09:25.905 UTC [26978] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:09:25.905 UTC [26978] app@orders worker DETAIL:  Key (idempotency_key)=(4ac51434-d80d-cbd8-3bde-03e1dc9abe5f) already exists.
+2025-10-14 22:09:25.905 UTC [26978] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4907671, $1, $2)
+2025-10-14 22:09:28.822 UTC [11217] app@orders worker LOG:  duration: 184.102 ms  statement: SELECT * FROM orders WHERE id IN (4471679, 4471680, 4471681, 4471682, 4471683, 4471684, 4471685)
+2025-10-14 22:09:29.000 UTC [71] LOG:  checkpoint complete: wrote 37495 buffers (28.6%); 0 WAL file(s) added, 1 removed, 7 recycled; write=268.610 s, sync=0.201 s, total=269.291 s; sync files=123, longest=0.058 s, average=0.001 s; distance=262465 kB, estimate=299960 kB
+2025-10-14 22:09:31.411 UTC [14193] app@orders worker LOG:  duration: 186.187 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:09:33.892 UTC [15657] app@orders reports LOG:  duration: 100.114 ms  statement: SELECT * FROM orders WHERE id IN (4959522, 4959523, 4959524, 4959525, 4959526, 4959527, 4959528)
+2025-10-14 22:09:35.610 UTC [11849] app@orders worker LOG:  duration: 348.816 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:09:41.181 UTC [74] LOG:  automatic vacuum of table "orders.public.payments": index scans: 1
+	pages: 0 removed, 69000 remain, 8395 scanned (4.10% of total)
+	tuples: 42033 removed, 458865 remain, 543 are dead but not yet removable
+	system usage: CPU: user: 2.67 s, system: 0.66 s, elapsed: 37.37 s
+2025-10-14 22:09:42.978 UTC [28535] app@orders reports LOG:  duration: 130.484 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:09:47.369 UTC [26682] app@orders worker LOG:  duration: 199.167 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10937'
+2025-10-14 22:09:53.742 UTC [10658] app@orders reports LOG:  duration: 112.774 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:09:55.379 UTC [24407] app@orders checkout LOG:  duration: 271.081 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:10:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:10:08.837 UTC [11163] app@orders worker LOG:  duration: 143.059 ms  statement: SELECT * FROM orders WHERE id IN (4408411, 4408412, 4408413, 4408414, 4408415, 4408416, 4408417, 4408418, 4408419, 4408420, 4408421, 4408422, 4408423, 4408424, 4408425, 4408426, 4408427, 4408428, 4408429, 4408430, 4408431, 4408432, 4408433, 4408434, 4408435, 4408436, 4408437, 4408438, 4408439, 4408440, 4408441, 4408442, 4408443, 4408444, 4408445, 4408446, 4408447, 4408448, 4408449, 4408450)
+2025-10-14 22:10:13.940 UTC [21002] app@orders checkout LOG:  duration: 119.677 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:10:17.609 UTC [22222] app@orders checkout LOG:  duration: 2410.391 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10196'
+2025-10-14 22:10:17.666 UTC [11324] app@orders worker LOG:  duration: 206.025 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10633'
+2025-10-14 22:10:17.793 UTC [31481] app@orders reports LOG:  duration: 2537.981 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:10:38.376 UTC [26186] app@orders checkout LOG:  duration: 107.971 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:10:40.624 UTC [24476] app@orders checkout LOG:  duration: 200.167 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:10:41.150 UTC [10913] app@orders checkout LOG:  duration: 218.027 ms  statement: SELECT * FROM orders WHERE id IN (4608667, 4608668, 4608669, 4608670, 4608671, 4608672, 4608673, 4608674, 4608675, 4608676, 4608677, 4608678, 4608679, 4608680, 4608681, 4608682)
+2025-10-14 22:10:47.253 UTC [27096] app@orders checkout LOG:  duration: 305.594 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10934'
+2025-10-14 22:10:48.856 UTC [20331] app@orders checkout LOG:  duration: 200.418 ms  statement: SELECT * FROM orders WHERE id IN (4444811, 4444812, 4444813, 4444814, 4444815, 4444816, 4444817, 4444818, 4444819, 4444820, 4444821, 4444822, 4444823, 4444824)
+2025-10-14 22:10:51.936 UTC [16739] app@orders checkout LOG:  duration: 230.613 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:10:55.229 UTC [26339] app@orders checkout LOG:  duration: 166.017 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:11:00.668 UTC [26432] app@orders checkout LOG:  duration: 154.085 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10273'
+2025-10-14 22:11:10.258 UTC [12875] app@orders checkout LOG:  duration: 102.635 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:11:12.656 UTC [21491] app@orders reports LOG:  duration: 199.730 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10194'
+2025-10-14 22:11:25.426 UTC [13967] app@orders reports LOG:  duration: 131.085 ms  statement: SELECT * FROM orders WHERE id IN (4984834, 4984835, 4984836, 4984837, 4984838, 4984839, 4984840, 4984841, 4984842)
+2025-10-14 22:11:25.747 UTC [27433] app@orders worker LOG:  duration: 277.184 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10518'
+2025-10-14 22:11:25.847 UTC [27433] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:11:25.847 UTC [27433] app@orders worker DETAIL:  Key (idempotency_key)=(6a878a0c-3872-7c17-d069-e29639495452) already exists.
+2025-10-14 22:11:25.847 UTC [27433] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4414614, $1, $2)
+2025-10-14 22:11:35.869 UTC [27453] app@orders reports LOG:  duration: 164.578 ms  statement: SELECT * FROM orders WHERE id IN (4601933, 4601934, 4601935, 4601936, 4601937, 4601938, 4601939)
+2025-10-14 22:11:36.200 UTC [28577] app@orders reports LOG:  duration: 192.029 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:11:50.696 UTC [14431] app@orders reports LOG:  duration: 107.432 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:11:51.920 UTC [17865] app@orders checkout LOG:  duration: 2029.078 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10351'
+2025-10-14 22:11:52.009 UTC [11148] app@orders checkout LOG:  duration: 124.091 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:11:57.586 UTC [10631] app@orders worker LOG:  duration: 379.383 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:11:59.240 UTC [74] LOG:  automatic vacuum of table "orders.public.orders": index scans: 1
+	pages: 0 removed, 20180 remain, 3538 scanned (4.10% of total)
+	tuples: 24875 removed, 5216765 remain, 829 are dead but not yet removable
+	system usage: CPU: user: 7.34 s, system: 1.46 s, elapsed: 15.59 s
+2025-10-14 22:11:59.271 UTC [28375] app@orders checkout LOG:  duration: 6166.018 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:12:10.774 UTC [31040] app@orders checkout LOG:  duration: 183.542 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10943'
+2025-10-14 22:12:13.757 UTC [21367] app@orders reports LOG:  duration: 180.770 ms  statement: SELECT * FROM orders WHERE id IN (4853151, 4853152, 4853153, 4853154, 4853155, 4853156, 4853157, 4853158, 4853159, 4853160, 4853161, 4853162, 4853163, 4853164, 4853165, 4853166, 4853167, 4853168, 4853169, 4853170)
+2025-10-14 22:12:18.511 UTC [21044] app@orders worker LOG:  duration: 134.614 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:12:21.336 UTC [29978] app@orders worker LOG:  duration: 126.031 ms  statement: SELECT * FROM orders WHERE id IN (4850519, 4850520, 4850521, 4850522, 4850523, 4850524, 4850525, 4850526, 4850527, 4850528, 4850529, 4850530, 4850531, 4850532, 4850533, 4850534, 4850535, 4850536, 4850537, 4850538, 4850539, 4850540, 4850541, 4850542, 4850543, 4850544, 4850545)
+2025-10-14 22:12:38.993 UTC [28403] app@orders checkout LOG:  duration: 139.286 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:12:40.242 UTC [20921] app@orders checkout LOG:  duration: 133.160 ms  statement: SELECT * FROM orders WHERE id IN (4622613, 4622614, 4622615, 4622616, 4622617, 4622618, 4622619, 4622620, 4622621, 4622622, 4622623, 4622624, 4622625, 4622626, 4622627, 4622628, 4622629, 4622630, 4622631, 4622632, 4622633, 4622634, 4622635)
+2025-10-14 22:12:46.869 UTC [23180] app@orders checkout LOG:  duration: 137.278 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:12:46.977 UTC [15541] app@orders checkout LOG:  duration: 269.271 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:12:49.431 UTC [9122] app@orders checkout LOG:  duration: 118.286 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10942'
+2025-10-14 22:12:50.704 UTC [26278] app@orders reports LOG:  duration: 170.538 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10766'
+2025-10-14 22:12:59.273 UTC [14439] app@orders checkout LOG:  duration: 109.280 ms  statement: SELECT * FROM orders WHERE id IN (4815098, 4815099, 4815100, 4815101, 4815102, 4815103, 4815104, 4815105, 4815106, 4815107, 4815108, 4815109, 4815110, 4815111, 4815112, 4815113, 4815114, 4815115, 4815116, 4815117, 4815118, 4815119, 4815120, 4815121, 4815122, 4815123, 4815124, 4815125, 4815126, 4815127, 4815128, 4815129, 4815130, 4815131, 4815132, 4815133, 4815134, 4815135, 4815136, 4815137)
+2025-10-14 22:13:00.557 UTC [22863] app@orders worker LOG:  duration: 166.886 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:13:11.422 UTC [14824] app@orders reports LOG:  duration: 137.575 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10077'
+2025-10-14 22:13:20.527 UTC [11224] app@orders worker LOG:  duration: 127.542 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10731'
+2025-10-14 22:13:39.675 UTC [13086] app@orders worker LOG:  duration: 201.059 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:13:40.808 UTC [22326] app@orders checkout LOG:  duration: 214.553 ms  statement: SELECT * FROM orders WHERE id IN (4713465, 4713466, 4713467, 4713468, 4713469, 4713470, 4713471, 4713472, 4713473, 4713474, 4713475, 4713476, 4713477, 4713478, 4713479, 4713480, 4713481, 4713482, 4713483, 4713484, 4713485, 4713486, 4713487, 4713488, 4713489, 4713490, 4713491, 4713492, 4713493, 4713494, 4713495)
+2025-10-14 22:13:41.157 UTC [25649] app@orders checkout LOG:  duration: 103.478 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10938'
+2025-10-14 22:13:41.572 UTC [20841] app@orders reports LOG:  duration: 120.112 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:13:44.544 UTC [16747] app@orders worker LOG:  duration: 132.456 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:13:51.883 UTC [9365] app@orders reports LOG:  duration: 117.168 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10120'
+2025-10-14 22:13:51.983 UTC [9365] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:13:51.983 UTC [9365] app@orders reports DETAIL:  Key (idempotency_key)=(54cdf82d-8085-19af-25ea-9202371c72d5) already exists.
+2025-10-14 22:13:51.983 UTC [9365] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4764446, $1, $2)
+2025-10-14 22:14:06.008 UTC [13698] app@orders reports LOG:  duration: 138.652 ms  statement: SELECT * FROM orders WHERE id IN (4516588, 4516589, 4516590, 4516591, 4516592, 4516593, 4516594, 4516595, 4516596, 4516597, 4516598, 4516599, 4516600, 4516601, 4516602, 4516603, 4516604, 4516605, 4516606)
+2025-10-14 22:14:07.893 UTC [16275] app@orders reports LOG:  duration: 167.653 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:14:08.238 UTC [11760] app@orders checkout LOG:  duration: 151.001 ms  statement: SELECT * FROM orders WHERE id IN (4513548, 4513549, 4513550, 4513551, 4513552, 4513553, 4513554, 4513555, 4513556, 4513557, 4513558, 4513559, 4513560, 4513561)
+2025-10-14 22:14:11.972 UTC [17758] app@orders worker LOG:  duration: 150.744 ms  statement: SELECT * FROM orders WHERE id IN (4694713, 4694714, 4694715, 4694716, 4694717, 4694718, 4694719, 4694720, 4694721, 4694722, 4694723, 4694724, 4694725, 4694726, 4694727, 4694728, 4694729)
+2025-10-14 22:14:12.531 UTC [20536] app@orders worker LOG:  duration: 106.476 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:14:24.766 UTC [74] LOG:  automatic vacuum of table "orders.public.stock": index scans: 1
+	pages: 0 removed, 83045 remain, 336 scanned (4.10% of total)
+	tuples: 15800 removed, 7203308 remain, 100 are dead but not yet removable
+	system usage: CPU: user: 5.28 s, system: 1.21 s, elapsed: 46.94 s
+2025-10-14 22:14:27.382 UTC [17253] app@orders checkout LOG:  duration: 176.414 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10382'
+2025-10-14 22:14:29.000 UTC [71] LOG:  checkpoint complete: wrote 17410 buffers (13.3%); 0 WAL file(s) added, 2 removed, 12 recycled; write=268.102 s, sync=0.423 s, total=269.178 s; sync files=266, longest=0.008 s, average=0.001 s; distance=121870 kB, estimate=139280 kB
+2025-10-14 22:14:33.934 UTC [12556] app@orders worker LOG:  duration: 297.080 ms  statement: SELECT * FROM orders WHERE id IN (4974140, 4974141, 4974142, 4974143, 4974144, 4974145, 4974146, 4974147)
+2025-10-14 22:14:33.959 UTC [29146] app@orders reports LOG:  duration: 107.104 ms  statement: SELECT * FROM orders WHERE id IN (4889920, 4889921, 4889922, 4889923, 4889924, 4889925, 4889926, 4889927, 4889928, 4889929, 4889930, 4889931, 4889932, 4889933, 4889934, 4889935, 4889936, 4889937, 4889938, 4889939, 4889940, 4889941, 4889942, 4889943, 4889944, 4889945, 4889946, 4889947, 4889948, 4889949, 4889950, 4889951, 4889952)
+2025-10-14 22:14:35.063 UTC [15955] app@orders reports LOG:  duration: 107.601 ms  statement: SELECT * FROM orders WHERE id IN (4447342, 4447343, 4447344, 4447345, 4447346, 4447347, 4447348, 4447349, 4447350, 4447351, 4447352, 4447353, 4447354, 4447355, 4447356, 4447357, 4447358, 4447359, 4447360, 4447361, 4447362, 4447363, 4447364, 4447365, 4447366, 4447367)
+2025-10-14 22:14:35.451 UTC [18696] app@orders reports LOG:  duration: 227.896 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10451'
+2025-10-14 22:14:38.325 UTC [21971] app@orders reports LOG:  duration: 124.508 ms  statement: SELECT * FROM orders WHERE id IN (4986849, 4986850, 4986851, 4986852, 4986853, 4986854, 4986855, 4986856, 4986857, 4986858, 4986859, 4986860, 4986861, 4986862, 4986863, 4986864, 4986865, 4986866, 4986867, 4986868, 4986869, 4986870, 4986871, 4986872, 4986873, 4986874, 4986875, 4986876, 4986877)
+2025-10-14 22:14:44.469 UTC [9876] app@orders worker LOG:  duration: 547.851 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10552'
+2025-10-14 22:14:46.445 UTC [11128] app@orders checkout LOG:  duration: 205.411 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10513'
+2025-10-14 22:14:57.663 UTC [18729] app@orders checkout LOG:  duration: 232.899 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:15:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:15:04.453 UTC [14338] app@orders checkout LOG:  duration: 149.681 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:15:04.926 UTC [13366] app@orders checkout LOG:  duration: 154.743 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10464'
+2025-10-14 22:15:14.756 UTC [20453] app@orders reports LOG:  duration: 176.207 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:15:16.899 UTC [25434] app@orders reports LOG:  duration: 268.357 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:15:16.999 UTC [25434] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:15:16.999 UTC [25434] app@orders reports DETAIL:  Key (idempotency_key)=(72f9ebc3-602f-d7e8-3814-96f5cd7859cc) already exists.
+2025-10-14 22:15:16.999 UTC [25434] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4921120, $1, $2)
+2025-10-14 22:15:24.566 UTC [13982] app@orders checkout LOG:  duration: 137.975 ms  statement: SELECT * FROM orders WHERE id IN (4434613, 4434614, 4434615, 4434616, 4434617, 4434618, 4434619, 4434620, 4434621, 4434622, 4434623)
+2025-10-14 22:15:36.209 UTC [74] LOG:  automatic vacuum of table "orders.public.payments": index scans: 1
+	pages: 0 removed, 42237 remain, 679 scanned (4.10% of total)
+	tuples: 5876 removed, 5360494 remain, 10 are dead but not yet removable
+	system usage: CPU: user: 3.19 s, system: 0.64 s, elapsed: 49.36 s
+2025-10-14 22:15:36.548 UTC [22443] app@orders worker LOG:  duration: 230.946 ms  statement: SELECT * FROM orders WHERE id IN (4770364, 4770365, 4770366)
+2025-10-14 22:15:48.431 UTC [29662] app@orders checkout LOG:  duration: 257.326 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:15:51.375 UTC [30944] app@orders reports LOG:  duration: 107.319 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:15:59.852 UTC [31275] app@orders checkout LOG:  duration: 151.199 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:16:03.251 UTC [21430] app@orders checkout LOG:  duration: 177.044 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:16:08.497 UTC [16502] app@orders reports LOG:  duration: 165.490 ms  statement: SELECT * FROM orders WHERE id IN (4651383, 4651384, 4651385, 4651386, 4651387, 4651388, 4651389, 4651390, 4651391, 4651392, 4651393, 4651394, 4651395, 4651396, 4651397, 4651398, 4651399, 4651400, 4651401, 4651402, 4651403, 4651404, 4651405, 4651406, 4651407)
+2025-10-14 22:16:10.854 UTC [11216] app@orders checkout LOG:  duration: 130.692 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:16:54.522 UTC [10464] app@orders worker LOG:  duration: 115.311 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10422'
+2025-10-14 22:16:54.622 UTC [10464] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:16:54.622 UTC [10464] app@orders worker DETAIL:  Key (idempotency_key)=(46fd3b02-2218-2bd8-97e6-19551dcb2d95) already exists.
+2025-10-14 22:16:54.622 UTC [10464] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4691566, $1, $2)
+2025-10-14 22:16:57.694 UTC [10975] app@orders worker LOG:  duration: 145.826 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:17:26.371 UTC [16051] app@orders checkout LOG:  duration: 251.334 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10326'
+2025-10-14 22:17:28.837 UTC [23556] app@orders worker LOG:  duration: 133.714 ms  statement: SELECT * FROM orders WHERE id IN (4815486, 4815487, 4815488, 4815489, 4815490, 4815491, 4815492, 4815493, 4815494, 4815495)
+2025-10-14 22:18:00.651 UTC [14346] app@orders reports LOG:  duration: 196.126 ms  statement: SELECT * FROM orders WHERE id IN (4694709, 4694710, 4694711, 4694712, 4694713, 4694714, 4694715, 4694716, 4694717, 4694718, 4694719, 4694720, 4694721, 4694722, 4694723, 4694724, 4694725, 4694726, 4694727, 4694728, 4694729, 4694730, 4694731, 4694732, 4694733)
+2025-10-14 22:18:30.953 UTC [29847] app@orders checkout LOG:  duration: 226.073 ms  statement: SELECT * FROM orders WHERE id IN (4778366, 4778367, 4778368, 4778369, 4778370, 4778371, 4778372, 4778373, 4778374, 4778375, 4778376, 4778377, 4778378, 4778379, 4778380, 4778381, 4778382, 4778383, 4778384, 4778385, 4778386, 4778387, 4778388, 4778389, 4778390, 4778391, 4778392, 4778393, 4778394, 4778395, 4778396, 4778397, 4778398, 4778399)
+2025-10-14 22:18:44.967 UTC [74] LOG:  automatic vacuum of table "orders.public.orders": index scans: 1
+	pages: 0 removed, 93873 remain, 1973 scanned (4.10% of total)
+	tuples: 20938 removed, 7080405 remain, 45 are dead but not yet removable
+	system usage: CPU: user: 6.09 s, system: 1.63 s, elapsed: 6.65 s
+2025-10-14 22:18:53.789 UTC [27740] app@orders reports LOG:  duration: 523.477 ms  statement: SELECT * FROM orders WHERE id IN (4467280, 4467281, 4467282, 4467283, 4467284, 4467285, 4467286, 4467287, 4467288, 4467289, 4467290, 4467291, 4467292, 4467293, 4467294, 4467295, 4467296, 4467297, 4467298, 4467299)
+2025-10-14 22:19:14.293 UTC [25701] app@orders worker LOG:  duration: 156.016 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:19:23.567 UTC [31361] app@orders reports LOG:  duration: 115.582 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10831'
+2025-10-14 22:19:29.000 UTC [71] LOG:  checkpoint complete: wrote 18957 buffers (14.5%); 0 WAL file(s) added, 3 removed, 25 recycled; write=268.157 s, sync=0.881 s, total=269.885 s; sync files=394, longest=0.089 s, average=0.001 s; distance=132699 kB, estimate=151656 kB
+2025-10-14 22:19:34.841 UTC [20670] app@orders checkout LOG:  duration: 120.798 ms  statement: SELECT * FROM orders WHERE id IN (4644057, 4644058, 4644059, 4644060, 4644061, 4644062, 4644063, 4644064, 4644065, 4644066, 4644067, 4644068, 4644069, 4644070, 4644071, 4644072, 4644073, 4644074, 4644075, 4644076, 4644077, 4644078, 4644079, 4644080, 4644081, 4644082, 4644083, 4644084, 4644085, 4644086, 4644087, 4644088, 4644089, 4644090, 4644091, 4644092)
+2025-10-14 22:19:45.288 UTC [15370] app@orders worker LOG:  duration: 155.424 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10941'
+2025-10-14 22:20:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:20:01.551 UTC [10320] app@orders worker LOG:  duration: 149.001 ms  statement: SELECT * FROM orders WHERE id IN (4420764, 4420765, 4420766, 4420767, 4420768, 4420769, 4420770, 4420771, 4420772, 4420773, 4420774, 4420775, 4420776, 4420777, 4420778, 4420779, 4420780, 4420781, 4420782, 4420783, 4420784, 4420785, 4420786, 4420787, 4420788, 4420789, 4420790, 4420791, 4420792, 4420793, 4420794, 4420795, 4420796)
+2025-10-14 22:20:12.993 UTC [24292] app@orders worker LOG:  duration: 427.844 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10832'
+2025-10-14 22:20:25.976 UTC [17051] app@orders checkout LOG:  duration: 272.712 ms  statement: SELECT * FROM orders WHERE id IN (4857545, 4857546, 4857547)
+2025-10-14 22:20:34.983 UTC [28556] app@orders worker LOG:  duration: 149.971 ms  statement: SELECT * FROM orders WHERE id IN (4897907, 4897908, 4897909, 4897910, 4897911, 4897912, 4897913, 4897914, 4897915, 4897916, 4897917, 4897918, 4897919, 4897920)
+2025-10-14 22:20:36.284 UTC [23579] app@orders worker LOG:  duration: 179.293 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10092'
+2025-10-14 22:20:44.800 UTC [18991] app@orders reports LOG:  duration: 117.617 ms  statement: SELECT * FROM orders WHERE id IN (4600235, 4600236, 4600237)
+2025-10-14 22:21:00.034 UTC [25591] app@orders worker LOG:  duration: 102.602 ms  statement: SELECT * FROM orders WHERE id IN (4905368, 4905369, 4905370, 4905371, 4905372, 4905373, 4905374, 4905375, 4905376, 4905377, 4905378, 4905379)
+2025-10-14 22:21:18.886 UTC [27458] app@orders reports LOG:  duration: 347.515 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10257'
+2025-10-14 22:21:18.986 UTC [21907] app@orders worker LOG:  duration: 233.010 ms  statement: SELECT * FROM orders WHERE id IN (4498761, 4498762, 4498763, 4498764, 4498765, 4498766, 4498767, 4498768, 4498769, 4498770, 4498771, 4498772, 4498773, 4498774, 4498775, 4498776, 4498777, 4498778, 4498779, 4498780, 4498781, 4498782, 4498783, 4498784, 4498785, 4498786, 4498787, 4498788, 4498789, 4498790, 4498791, 4498792, 4498793, 4498794, 4498795, 4498796, 4498797, 4498798, 4498799)
+2025-10-14 22:21:34.752 UTC [12604] app@orders checkout LOG:  duration: 903.400 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:21:41.056 UTC [16162] app@orders worker LOG:  duration: 2697.687 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:21:41.694 UTC [28289] app@orders checkout LOG:  duration: 109.525 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:21:51.529 UTC [19179] app@orders reports LOG:  duration: 457.001 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10948'
+2025-10-14 22:21:59.751 UTC [28021] app@orders worker LOG:  duration: 250.366 ms  statement: SELECT * FROM orders WHERE id IN (4744945, 4744946, 4744947, 4744948, 4744949, 4744950, 4744951, 4744952, 4744953, 4744954, 4744955, 4744956, 4744957, 4744958, 4744959, 4744960, 4744961, 4744962, 4744963, 4744964, 4744965, 4744966, 4744967, 4744968, 4744969, 4744970, 4744971, 4744972, 4744973, 4744974, 4744975, 4744976, 4744977)
+2025-10-14 22:22:08.772 UTC [16599] app@orders worker LOG:  duration: 149.013 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:22:10.923 UTC [25229] app@orders checkout LOG:  duration: 668.831 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10247'
+2025-10-14 22:22:28.749 UTC [13412] app@orders checkout LOG:  duration: 820.406 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:23:38.174 UTC [22793] app@orders reports LOG:  duration: 213.922 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:23:43.157 UTC [10753] app@orders worker LOG:  duration: 4344.266 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:23:54.447 UTC [9782] app@orders checkout LOG:  duration: 126.232 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:23:57.384 UTC [26847] app@orders checkout LOG:  duration: 600.001 ms  statement: SELECT * FROM orders WHERE id IN (4901184, 4901185, 4901186, 4901187, 4901188, 4901189, 4901190, 4901191)
+2025-10-14 22:24:02.166 UTC [26592] app@orders worker LOG:  duration: 175.248 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10193'
+2025-10-14 22:24:10.318 UTC [22016] app@orders checkout LOG:  duration: 165.940 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:24:29.000 UTC [71] LOG:  checkpoint complete: wrote 38467 buffers (29.3%); 0 WAL file(s) added, 1 removed, 21 recycled; write=268.701 s, sync=0.448 s, total=269.594 s; sync files=245, longest=0.037 s, average=0.001 s; distance=269269 kB, estimate=307736 kB
+2025-10-14 22:24:50.214 UTC [12228] app@orders worker LOG:  duration: 297.856 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:24:50.986 UTC [14770] app@orders worker LOG:  duration: 109.682 ms  statement: SELECT * FROM orders WHERE id IN (4442586, 4442587, 4442588, 4442589, 4442590, 4442591, 4442592, 4442593, 4442594, 4442595, 4442596, 4442597, 4442598, 4442599, 4442600, 4442601, 4442602, 4442603, 4442604, 4442605, 4442606, 4442607, 4442608, 4442609, 4442610, 4442611, 4442612, 4442613, 4442614, 4442615, 4442616, 4442617, 4442618, 4442619, 4442620, 4442621, 4442622)
+2025-10-14 22:24:56.047 UTC [15814] app@orders worker LOG:  duration: 204.248 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:25:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:25:01.659 UTC [18792] app@orders checkout LOG:  duration: 151.640 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:25:01.759 UTC [18792] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:25:01.759 UTC [18792] app@orders checkout DETAIL:  Key (idempotency_key)=(8b96c025-c879-a3a9-757f-2afffa0ccde6) already exists.
+2025-10-14 22:25:01.759 UTC [18792] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4936906, $1, $2)
+2025-10-14 22:25:21.708 UTC [11561] app@orders reports LOG:  duration: 128.593 ms  statement: SELECT * FROM orders WHERE id IN (4824575, 4824576, 4824577, 4824578)
+2025-10-14 22:25:46.951 UTC [25342] app@orders worker LOG:  duration: 116.805 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:25:47.051 UTC [25342] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:25:47.051 UTC [25342] app@orders worker DETAIL:  Key (idempotency_key)=(16941d96-cacf-d38f-0724-cdb942371cef) already exists.
+2025-10-14 22:25:47.051 UTC [25342] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4787545, $1, $2)
+2025-10-14 22:25:48.814 UTC [10537] app@orders checkout LOG:  duration: 186.980 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:26:09.654 UTC [19605] app@orders worker LOG:  duration: 418.481 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10235'
+2025-10-14 22:26:11.911 UTC [19065] app@orders reports LOG:  duration: 220.188 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10884'
+2025-10-14 22:26:25.356 UTC [15306] app@orders checkout LOG:  duration: 130.362 ms  statement: SELECT * FROM orders WHERE id IN (4694081, 4694082, 4694083, 4694084, 4694085, 4694086, 4694087, 4694088, 4694089, 4694090, 4694091, 4694092, 4694093, 4694094, 4694095, 4694096, 4694097, 4694098, 4694099, 4694100, 4694101, 4694102, 4694103, 4694104, 4694105, 4694106, 4694107, 4694108, 4694109, 4694110, 4694111)
+2025-10-14 22:26:46.214 UTC [27409] app@orders worker LOG:  duration: 165.716 ms  statement: SELECT * FROM orders WHERE id IN (4429694, 4429695, 4429696, 4429697)
+2025-10-14 22:26:53.918 UTC [17265] app@orders checkout LOG:  duration: 162.330 ms  statement: SELECT * FROM orders WHERE id IN (4538578, 4538579, 4538580, 4538581, 4538582, 4538583)
+2025-10-14 22:27:03.490 UTC [74] LOG:  automatic vacuum of table "orders.public.stock": index scans: 1
+	pages: 0 removed, 21890 remain, 7643 scanned (4.10% of total)
+	tuples: 12563 removed, 634069 remain, 570 are dead but not yet removable
+	system usage: CPU: user: 1.39 s, system: 1.47 s, elapsed: 68.87 s
+2025-10-14 22:27:03.664 UTC [74] LOG:  automatic vacuum of table "orders.public.payments": index scans: 1
+	pages: 0 removed, 53160 remain, 2046 scanned (4.10% of total)
+	tuples: 83092 removed, 731400 remain, 309 are dead but not yet removable
+	system usage: CPU: user: 4.17 s, system: 1.12 s, elapsed: 10.55 s
+2025-10-14 22:27:29.461 UTC [15311] app@orders worker LOG:  duration: 521.005 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10951'
+2025-10-14 22:27:38.128 UTC [28250] app@orders reports LOG:  duration: 124.621 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10632'
+2025-10-14 22:28:07.512 UTC [9439] app@orders worker LOG:  duration: 628.670 ms  statement: SELECT * FROM orders WHERE id IN (4778036, 4778037, 4778038, 4778039, 4778040, 4778041, 4778042, 4778043, 4778044, 4778045, 4778046, 4778047, 4778048, 4778049, 4778050, 4778051, 4778052, 4778053, 4778054, 4778055, 4778056, 4778057, 4778058, 4778059, 4778060, 4778061, 4778062, 4778063, 4778064, 4778065, 4778066, 4778067, 4778068, 4778069, 4778070, 4778071, 4778072, 4778073, 4778074)
+2025-10-14 22:28:36.886 UTC [22108] app@orders checkout LOG:  duration: 101.763 ms  statement: SELECT * FROM orders WHERE id IN (4836024, 4836025, 4836026, 4836027, 4836028, 4836029, 4836030, 4836031, 4836032, 4836033, 4836034, 4836035, 4836036, 4836037, 4836038, 4836039, 4836040, 4836041, 4836042, 4836043, 4836044, 4836045, 4836046, 4836047, 4836048, 4836049, 4836050, 4836051, 4836052, 4836053, 4836054, 4836055, 4836056, 4836057, 4836058, 4836059, 4836060, 4836061)
+2025-10-14 22:28:36.986 UTC [22108] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:28:36.986 UTC [22108] app@orders checkout DETAIL:  Key (idempotency_key)=(5d4c91f8-ce20-3a38-c33d-6ab9ffe4603c) already exists.
+2025-10-14 22:28:36.986 UTC [22108] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4836024, $1, $2)
+2025-10-14 22:28:42.745 UTC [11886] app@orders reports LOG:  duration: 138.688 ms  statement: SELECT * FROM orders WHERE id IN (4405413, 4405414, 4405415, 4405416, 4405417, 4405418, 4405419, 4405420, 4405421, 4405422, 4405423, 4405424, 4405425, 4405426, 4405427)
+2025-10-14 22:28:48.520 UTC [16955] app@orders worker LOG:  duration: 111.435 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10305'
+2025-10-14 22:29:03.033 UTC [10012] app@orders reports LOG:  duration: 122.154 ms  statement: SELECT * FROM orders WHERE id IN (4845565, 4845566, 4845567, 4845568)
+2025-10-14 22:29:06.685 UTC [14075] app@orders checkout LOG:  duration: 126.042 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:29:07.617 UTC [11872] app@orders checkout LOG:  duration: 115.167 ms  statement: SELECT * FROM orders WHERE id IN (4850739, 4850740, 4850741, 4850742, 4850743, 4850744, 4850745, 4850746, 4850747, 4850748, 4850749, 4850750, 4850751, 4850752, 4850753, 4850754, 4850755, 4850756, 4850757, 4850758, 4850759, 4850760, 4850761, 4850762, 4850763, 4850764, 4850765, 4850766, 4850767, 4850768, 4850769, 4850770, 4850771, 4850772, 4850773, 4850774, 4850775, 4850776)
+2025-10-14 22:29:24.203 UTC [15872] app@orders checkout LOG:  duration: 314.266 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10153'
+2025-10-14 22:29:24.530 UTC [12406] app@orders worker LOG:  duration: 368.350 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:29:29.000 UTC [71] LOG:  checkpoint complete: wrote 36914 buffers (28.2%); 0 WAL file(s) added, 2 removed, 16 recycled; write=268.436 s, sync=0.111 s, total=269.567 s; sync files=68, longest=0.022 s, average=0.001 s; distance=258398 kB, estimate=295312 kB
+2025-10-14 22:29:31.472 UTC [15067] app@orders checkout LOG:  duration: 176.383 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10437'
+2025-10-14 22:29:38.140 UTC [19871] app@orders worker LOG:  duration: 101.428 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10126'
+2025-10-14 22:30:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:30:00.000 UTC [14022] mira@orders psql LOG:  statement: ALTER TABLE orders ADD COLUMN gift_note text NOT NULL DEFAULT ''
+2025-10-14 22:30:00.011 UTC [74] LOG:  automatic vacuum of table "orders.public.orders": index scans: 1
+	pages: 0 removed, 88688 remain, 6927 scanned (4.10% of total)
+	tuples: 52517 removed, 8158518 remain, 199 are dead but not yet removable
+	system usage: CPU: user: 4.85 s, system: 0.22 s, elapsed: 9.36 s
+2025-10-14 22:30:06.885 UTC [29198] app@orders checkout LOG:  process 29198 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.046 ms
+2025-10-14 22:30:06.885 UTC [29198] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198.
+2025-10-14 22:30:09.535 UTC [18020] app@orders checkout LOG:  process 18020 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.860 ms
+2025-10-14 22:30:09.535 UTC [18020] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020.
+2025-10-14 22:30:09.890 UTC [24979] app@orders checkout LOG:  process 24979 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.232 ms
+2025-10-14 22:30:09.890 UTC [24979] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979.
+2025-10-14 22:30:15.806 UTC [25043] app@orders checkout LOG:  process 25043 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.207 ms
+2025-10-14 22:30:15.806 UTC [25043] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043.
+2025-10-14 22:30:15.987 UTC [21570] app@orders reports LOG:  duration: 110.423 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10341'
+2025-10-14 22:30:16.055 UTC [27384] app@orders reports LOG:  duration: 748.143 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10762'
+2025-10-14 22:30:23.337 UTC [29394] app@orders checkout LOG:  process 29394 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.397 ms
+2025-10-14 22:30:23.337 UTC [29394] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394.
+2025-10-14 22:30:24.193 UTC [19685] app@orders checkout LOG:  process 19685 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.202 ms
+2025-10-14 22:30:24.193 UTC [19685] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685.
+2025-10-14 22:30:26.534 UTC [19276] app@orders worker LOG:  duration: 441.458 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10818'
+2025-10-14 22:30:37.486 UTC [9074] app@orders checkout LOG:  process 9074 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.903 ms
+2025-10-14 22:30:37.486 UTC [9074] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685, 9074.
+2025-10-14 22:30:43.566 UTC [30165] app@orders worker LOG:  duration: 232.415 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10677'
+2025-10-14 22:30:43.646 UTC [26155] app@orders checkout LOG:  duration: 265.153 ms  statement: SELECT * FROM orders WHERE id IN (4623196, 4623197, 4623198)
+2025-10-14 22:30:45.189 UTC [28946] app@orders checkout LOG:  process 28946 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.488 ms
+2025-10-14 22:30:45.189 UTC [28946] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685, 9074, 28946.
+2025-10-14 22:30:45.357 UTC [10245] app@orders checkout LOG:  process 10245 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.747 ms
+2025-10-14 22:30:45.357 UTC [10245] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685, 9074, 28946, 10245.
+2025-10-14 22:30:54.219 UTC [21601] app@orders checkout LOG:  process 21601 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.326 ms
+2025-10-14 22:30:54.219 UTC [21601] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685, 9074, 28946, 10245, 21601.
+2025-10-14 22:30:54.312 UTC [27885] app@orders checkout LOG:  process 27885 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.772 ms
+2025-10-14 22:30:54.312 UTC [27885] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685, 9074, 28946, 10245, 21601, 27885.
+2025-10-14 22:30:54.748 UTC [15900] app@orders checkout LOG:  process 15900 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.715 ms
+2025-10-14 22:30:54.748 UTC [15900] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29198, 18020, 24979, 25043, 29394, 19685, 9074, 28946, 10245, 21601, 27885, 15900.
+2025-10-14 22:30:56.427 UTC [23690] app@orders worker LOG:  duration: 151.044 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:31:01.972 UTC [26671] app@orders checkout LOG:  process 26671 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.651 ms
+2025-10-14 22:31:01.972 UTC [26671] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 18020, 24979, 25043, 29394, 19685, 9074, 28946, 10245, 21601, 27885, 15900, 26671.
+2025-10-14 22:31:03.384 UTC [11716] app@orders reports LOG:  duration: 116.377 ms  statement: SELECT * FROM orders WHERE id IN (4420445, 4420446, 4420447, 4420448, 4420449, 4420450, 4420451, 4420452, 4420453, 4420454, 4420455, 4420456, 4420457, 4420458, 4420459, 4420460, 4420461, 4420462, 4420463, 4420464, 4420465, 4420466, 4420467, 4420468, 4420469, 4420470, 4420471, 4420472, 4420473, 4420474, 4420475, 4420476)
+2025-10-14 22:31:12.662 UTC [30668] app@orders checkout LOG:  process 30668 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.081 ms
+2025-10-14 22:31:12.662 UTC [30668] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 24979, 25043, 29394, 19685, 9074, 28946, 10245, 21601, 27885, 15900, 26671, 30668.
+2025-10-14 22:31:12.900 UTC [11872] app@orders checkout LOG:  process 11872 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.256 ms
+2025-10-14 22:31:12.900 UTC [11872] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 25043, 29394, 19685, 9074, 28946, 10245, 21601, 27885, 15900, 26671, 30668, 11872.
+2025-10-14 22:31:17.173 UTC [15583] app@orders reports LOG:  duration: 261.003 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:31:18.793 UTC [24283] app@orders worker LOG:  duration: 200.302 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10170'
+2025-10-14 22:31:24.355 UTC [18030] app@orders worker LOG:  duration: 181.505 ms  statement: SELECT * FROM orders WHERE id IN (4816686, 4816687, 4816688, 4816689, 4816690, 4816691, 4816692, 4816693, 4816694, 4816695, 4816696, 4816697, 4816698, 4816699, 4816700, 4816701, 4816702, 4816703, 4816704)
+2025-10-14 22:31:24.986 UTC [24562] app@orders checkout LOG:  process 24562 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.949 ms
+2025-10-14 22:31:24.986 UTC [24562] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 29394, 19685, 9074, 28946, 10245, 21601, 27885, 15900, 26671, 30668, 11872, 24562.
+2025-10-14 22:31:25.968 UTC [13440] app@orders checkout LOG:  duration: 531.275 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10254'
+2025-10-14 22:31:27.100 UTC [12417] app@orders checkout LOG:  process 12417 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.679 ms
+2025-10-14 22:31:27.100 UTC [12417] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 19685, 9074, 28946, 10245, 21601, 27885, 15900, 26671, 30668, 11872, 24562, 12417.
+2025-10-14 22:31:32.035 UTC [11306] app@orders checkout LOG:  process 11306 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.868 ms
+2025-10-14 22:31:32.035 UTC [11306] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 9074, 28946, 10245, 21601, 27885, 15900, 26671, 30668, 11872, 24562, 12417, 11306.
+2025-10-14 22:31:35.788 UTC [26112] app@orders checkout LOG:  process 26112 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.434 ms
+2025-10-14 22:31:35.788 UTC [26112] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 28946, 10245, 21601, 27885, 15900, 26671, 30668, 11872, 24562, 12417, 11306, 26112.
+2025-10-14 22:31:41.680 UTC [27315] app@orders checkout LOG:  process 27315 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.673 ms
+2025-10-14 22:31:41.680 UTC [27315] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 10245, 21601, 27885, 15900, 26671, 30668, 11872, 24562, 12417, 11306, 26112, 27315.
+2025-10-14 22:31:41.891 UTC [13210] app@orders checkout LOG:  process 13210 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.735 ms
+2025-10-14 22:31:41.891 UTC [13210] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 21601, 27885, 15900, 26671, 30668, 11872, 24562, 12417, 11306, 26112, 27315, 13210.
+2025-10-14 22:31:41.948 UTC [27242] app@orders checkout LOG:  process 27242 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.102 ms
+2025-10-14 22:31:41.948 UTC [27242] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27885, 15900, 26671, 30668, 11872, 24562, 12417, 11306, 26112, 27315, 13210, 27242.
+2025-10-14 22:31:43.359 UTC [11841] app@orders checkout LOG:  process 11841 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.272 ms
+2025-10-14 22:31:43.359 UTC [11841] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 15900, 26671, 30668, 11872, 24562, 12417, 11306, 26112, 27315, 13210, 27242, 11841.
+2025-10-14 22:31:45.073 UTC [31712] app@orders checkout LOG:  process 31712 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.081 ms
+2025-10-14 22:31:45.073 UTC [31712] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26671, 30668, 11872, 24562, 12417, 11306, 26112, 27315, 13210, 27242, 11841, 31712.
+2025-10-14 22:31:46.749 UTC [26428] app@orders checkout LOG:  process 26428 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.383 ms
+2025-10-14 22:31:46.749 UTC [26428] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 30668, 11872, 24562, 12417, 11306, 26112, 27315, 13210, 27242, 11841, 31712, 26428.
+2025-10-14 22:31:50.338 UTC [30455] app@orders checkout LOG:  process 30455 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.903 ms
+2025-10-14 22:31:50.338 UTC [30455] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11872, 24562, 12417, 11306, 26112, 27315, 13210, 27242, 11841, 31712, 26428, 30455.
+2025-10-14 22:31:50.762 UTC [21809] app@orders checkout LOG:  process 21809 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.118 ms
+2025-10-14 22:31:50.762 UTC [21809] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 24562, 12417, 11306, 26112, 27315, 13210, 27242, 11841, 31712, 26428, 30455, 21809.
+2025-10-14 22:31:51.675 UTC [17317] app@orders checkout LOG:  process 17317 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.879 ms
+2025-10-14 22:31:51.675 UTC [17317] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 12417, 11306, 26112, 27315, 13210, 27242, 11841, 31712, 26428, 30455, 21809, 17317.
+2025-10-14 22:31:52.255 UTC [24319] app@orders checkout LOG:  process 24319 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.350 ms
+2025-10-14 22:31:52.255 UTC [24319] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11306, 26112, 27315, 13210, 27242, 11841, 31712, 26428, 30455, 21809, 17317, 24319.
+2025-10-14 22:31:53.382 UTC [17429] app@orders checkout LOG:  process 17429 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.426 ms
+2025-10-14 22:31:53.382 UTC [17429] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26112, 27315, 13210, 27242, 11841, 31712, 26428, 30455, 21809, 17317, 24319, 17429.
+2025-10-14 22:31:56.618 UTC [22414] app@orders checkout LOG:  process 22414 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.444 ms
+2025-10-14 22:31:56.618 UTC [22414] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27315, 13210, 27242, 11841, 31712, 26428, 30455, 21809, 17317, 24319, 17429, 22414.
+2025-10-14 22:31:58.617 UTC [30117] app@orders checkout LOG:  duration: 148.153 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10471'
+2025-10-14 22:31:58.982 UTC [21863] app@orders worker LOG:  duration: 300.933 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:32:01.286 UTC [21759] app@orders checkout LOG:  process 21759 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.417 ms
+2025-10-14 22:32:01.286 UTC [21759] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 13210, 27242, 11841, 31712, 26428, 30455, 21809, 17317, 24319, 17429, 22414, 21759.
+2025-10-14 22:32:11.671 UTC [24719] app@orders checkout LOG:  process 24719 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.038 ms
+2025-10-14 22:32:11.671 UTC [24719] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27242, 11841, 31712, 26428, 30455, 21809, 17317, 24319, 17429, 22414, 21759, 24719.
+2025-10-14 22:32:12.517 UTC [27995] app@orders checkout LOG:  process 27995 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.981 ms
+2025-10-14 22:32:12.517 UTC [27995] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11841, 31712, 26428, 30455, 21809, 17317, 24319, 17429, 22414, 21759, 24719, 27995.
+2025-10-14 22:32:18.489 UTC [14559] app@orders checkout LOG:  process 14559 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.870 ms
+2025-10-14 22:32:18.489 UTC [14559] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 31712, 26428, 30455, 21809, 17317, 24319, 17429, 22414, 21759, 24719, 27995, 14559.
+2025-10-14 22:32:26.587 UTC [27215] app@orders checkout LOG:  process 27215 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.262 ms
+2025-10-14 22:32:26.587 UTC [27215] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26428, 30455, 21809, 17317, 24319, 17429, 22414, 21759, 24719, 27995, 14559, 27215.
+2025-10-14 22:32:27.028 UTC [18828] app@orders checkout LOG:  duration: 120.270 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10687'
+2025-10-14 22:32:28.622 UTC [18478] app@orders checkout LOG:  process 18478 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.877 ms
+2025-10-14 22:32:28.622 UTC [18478] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 30455, 21809, 17317, 24319, 17429, 22414, 21759, 24719, 27995, 14559, 27215, 18478.
+2025-10-14 22:32:31.100 UTC [14234] app@orders reports LOG:  duration: 389.254 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:32:33.241 UTC [28456] app@orders checkout LOG:  process 28456 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.945 ms
+2025-10-14 22:32:33.241 UTC [28456] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 21809, 17317, 24319, 17429, 22414, 21759, 24719, 27995, 14559, 27215, 18478, 28456.
+2025-10-14 22:32:37.772 UTC [19593] app@orders checkout LOG:  process 19593 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.702 ms
+2025-10-14 22:32:37.772 UTC [19593] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 17317, 24319, 17429, 22414, 21759, 24719, 27995, 14559, 27215, 18478, 28456, 19593.
+2025-10-14 22:32:38.298 UTC [23667] app@orders checkout LOG:  process 23667 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.979 ms
+2025-10-14 22:32:38.298 UTC [23667] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 24319, 17429, 22414, 21759, 24719, 27995, 14559, 27215, 18478, 28456, 19593, 23667.
+2025-10-14 22:32:38.437 UTC [15706] app@orders checkout LOG:  process 15706 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.788 ms
+2025-10-14 22:32:38.437 UTC [15706] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 17429, 22414, 21759, 24719, 27995, 14559, 27215, 18478, 28456, 19593, 23667, 15706.
+2025-10-14 22:32:40.057 UTC [30835] app@orders checkout LOG:  process 30835 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.119 ms
+2025-10-14 22:32:40.057 UTC [30835] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 22414, 21759, 24719, 27995, 14559, 27215, 18478, 28456, 19593, 23667, 15706, 30835.
+2025-10-14 22:32:44.001 UTC [17864] app@orders checkout LOG:  process 17864 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.448 ms
+2025-10-14 22:32:44.001 UTC [17864] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 21759, 24719, 27995, 14559, 27215, 18478, 28456, 19593, 23667, 15706, 30835, 17864.
+2025-10-14 22:32:45.085 UTC [31900] app@orders checkout LOG:  process 31900 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.972 ms
+2025-10-14 22:32:45.085 UTC [31900] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 24719, 27995, 14559, 27215, 18478, 28456, 19593, 23667, 15706, 30835, 17864, 31900.
+2025-10-14 22:32:48.028 UTC [11988] app@orders checkout LOG:  process 11988 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.296 ms
+2025-10-14 22:32:48.028 UTC [11988] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27995, 14559, 27215, 18478, 28456, 19593, 23667, 15706, 30835, 17864, 31900, 11988.
+2025-10-14 22:32:48.551 UTC [12766] app@orders checkout LOG:  process 12766 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.315 ms
+2025-10-14 22:32:48.551 UTC [12766] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 14559, 27215, 18478, 28456, 19593, 23667, 15706, 30835, 17864, 31900, 11988, 12766.
+2025-10-14 22:32:50.397 UTC [27872] app@orders checkout LOG:  process 27872 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.910 ms
+2025-10-14 22:32:50.397 UTC [27872] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27215, 18478, 28456, 19593, 23667, 15706, 30835, 17864, 31900, 11988, 12766, 27872.
+2025-10-14 22:32:50.965 UTC [27770] app@orders checkout LOG:  process 27770 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.069 ms
+2025-10-14 22:32:50.965 UTC [27770] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 18478, 28456, 19593, 23667, 15706, 30835, 17864, 31900, 11988, 12766, 27872, 27770.
+2025-10-14 22:32:54.021 UTC [16471] app@orders checkout LOG:  process 16471 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.481 ms
+2025-10-14 22:32:54.021 UTC [16471] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 28456, 19593, 23667, 15706, 30835, 17864, 31900, 11988, 12766, 27872, 27770, 16471.
+2025-10-14 22:32:55.435 UTC [24459] app@orders checkout LOG:  process 24459 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.458 ms
+2025-10-14 22:32:55.435 UTC [24459] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 19593, 23667, 15706, 30835, 17864, 31900, 11988, 12766, 27872, 27770, 16471, 24459.
+2025-10-14 22:32:57.890 UTC [19092] app@orders checkout LOG:  process 19092 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.241 ms
+2025-10-14 22:32:57.890 UTC [19092] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 23667, 15706, 30835, 17864, 31900, 11988, 12766, 27872, 27770, 16471, 24459, 19092.
+2025-10-14 22:33:00.690 UTC [23501] app@orders checkout LOG:  process 23501 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.191 ms
+2025-10-14 22:33:00.690 UTC [23501] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 15706, 30835, 17864, 31900, 11988, 12766, 27872, 27770, 16471, 24459, 19092, 23501.
+2025-10-14 22:33:02.971 UTC [23391] app@orders checkout LOG:  process 23391 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.820 ms
+2025-10-14 22:33:02.971 UTC [23391] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 30835, 17864, 31900, 11988, 12766, 27872, 27770, 16471, 24459, 19092, 23501, 23391.
+2025-10-14 22:33:03.107 UTC [26217] app@orders checkout LOG:  process 26217 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.922 ms
+2025-10-14 22:33:03.107 UTC [26217] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 17864, 31900, 11988, 12766, 27872, 27770, 16471, 24459, 19092, 23501, 23391, 26217.
+2025-10-14 22:33:08.160 UTC [18476] app@orders checkout LOG:  process 18476 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.438 ms
+2025-10-14 22:33:08.160 UTC [18476] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 31900, 11988, 12766, 27872, 27770, 16471, 24459, 19092, 23501, 23391, 26217, 18476.
+2025-10-14 22:33:12.850 UTC [16478] app@orders checkout LOG:  duration: 171.940 ms  statement: SELECT * FROM orders WHERE id IN (4956717, 4956718, 4956719, 4956720, 4956721, 4956722, 4956723, 4956724, 4956725, 4956726, 4956727, 4956728, 4956729, 4956730, 4956731, 4956732, 4956733, 4956734, 4956735, 4956736, 4956737, 4956738, 4956739, 4956740, 4956741, 4956742)
+2025-10-14 22:33:18.007 UTC [15788] app@orders checkout LOG:  process 15788 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.229 ms
+2025-10-14 22:33:18.007 UTC [15788] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11988, 12766, 27872, 27770, 16471, 24459, 19092, 23501, 23391, 26217, 18476, 15788.
+2025-10-14 22:33:20.549 UTC [25021] app@orders checkout LOG:  process 25021 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.294 ms
+2025-10-14 22:33:20.549 UTC [25021] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 12766, 27872, 27770, 16471, 24459, 19092, 23501, 23391, 26217, 18476, 15788, 25021.
+2025-10-14 22:33:21.982 UTC [11767] app@orders checkout LOG:  process 11767 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.183 ms
+2025-10-14 22:33:21.982 UTC [11767] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27872, 27770, 16471, 24459, 19092, 23501, 23391, 26217, 18476, 15788, 25021, 11767.
+2025-10-14 22:33:22.706 UTC [22938] app@orders checkout LOG:  process 22938 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.525 ms
+2025-10-14 22:33:22.706 UTC [22938] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27770, 16471, 24459, 19092, 23501, 23391, 26217, 18476, 15788, 25021, 11767, 22938.
+2025-10-14 22:33:30.755 UTC [22874] app@orders worker LOG:  duration: 154.865 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:33:34.684 UTC [27252] app@orders checkout LOG:  process 27252 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.336 ms
+2025-10-14 22:33:34.684 UTC [27252] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 16471, 24459, 19092, 23501, 23391, 26217, 18476, 15788, 25021, 11767, 22938, 27252.
+2025-10-14 22:33:35.626 UTC [18810] app@orders checkout LOG:  process 18810 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.327 ms
+2025-10-14 22:33:35.626 UTC [18810] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 24459, 19092, 23501, 23391, 26217, 18476, 15788, 25021, 11767, 22938, 27252, 18810.
+2025-10-14 22:33:40.315 UTC [11374] app@orders checkout LOG:  process 11374 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.038 ms
+2025-10-14 22:33:40.315 UTC [11374] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 19092, 23501, 23391, 26217, 18476, 15788, 25021, 11767, 22938, 27252, 18810, 11374.
+2025-10-14 22:33:42.977 UTC [16208] app@orders worker LOG:  duration: 156.810 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10501'
+2025-10-14 22:33:43.000 UTC [31748] app@orders checkout LOG:  process 31748 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.124 ms
+2025-10-14 22:33:43.000 UTC [31748] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 23501, 23391, 26217, 18476, 15788, 25021, 11767, 22938, 27252, 18810, 11374, 31748.
+2025-10-14 22:33:44.674 UTC [11753] app@orders checkout LOG:  process 11753 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.466 ms
+2025-10-14 22:33:44.674 UTC [11753] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 23391, 26217, 18476, 15788, 25021, 11767, 22938, 27252, 18810, 11374, 31748, 11753.
+2025-10-14 22:33:47.096 UTC [12964] app@orders checkout LOG:  duration: 435.988 ms  statement: SELECT * FROM orders WHERE id IN (4755363, 4755364, 4755365, 4755366, 4755367, 4755368, 4755369, 4755370, 4755371, 4755372, 4755373, 4755374, 4755375, 4755376, 4755377, 4755378)
+2025-10-14 22:33:59.074 UTC [11021] app@orders checkout LOG:  process 11021 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.433 ms
+2025-10-14 22:33:59.074 UTC [11021] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26217, 18476, 15788, 25021, 11767, 22938, 27252, 18810, 11374, 31748, 11753, 11021.
+2025-10-14 22:33:59.200 UTC [21351] app@orders reports LOG:  duration: 958.858 ms  statement: SELECT * FROM orders WHERE id IN (4493590, 4493591, 4493592, 4493593, 4493594, 4493595, 4493596, 4493597, 4493598, 4493599, 4493600, 4493601, 4493602, 4493603, 4493604, 4493605, 4493606, 4493607, 4493608, 4493609, 4493610, 4493611, 4493612)
+2025-10-14 22:33:59.300 UTC [21351] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:33:59.300 UTC [21351] app@orders reports DETAIL:  Key (idempotency_key)=(31f8e759-72db-3c51-9105-9cd2523a4fe0) already exists.
+2025-10-14 22:33:59.300 UTC [21351] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4493590, $1, $2)
+2025-10-14 22:33:59.649 UTC [26530] app@orders checkout LOG:  duration: 105.697 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10178'
+2025-10-14 22:34:08.121 UTC [22868] app@orders checkout LOG:  duration: 443.618 ms  statement: SELECT * FROM orders WHERE id IN (4555724, 4555725, 4555726)
+2025-10-14 22:34:11.634 UTC [11600] app@orders checkout LOG:  process 11600 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.760 ms
+2025-10-14 22:34:11.634 UTC [11600] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 18476, 15788, 25021, 11767, 22938, 27252, 18810, 11374, 31748, 11753, 11021, 11600.
+2025-10-14 22:34:14.233 UTC [16152] app@orders worker LOG:  duration: 466.743 ms  statement: SELECT * FROM orders WHERE id IN (4870490, 4870491, 4870492, 4870493, 4870494, 4870495, 4870496, 4870497, 4870498, 4870499, 4870500, 4870501, 4870502, 4870503, 4870504, 4870505, 4870506, 4870507)
+2025-10-14 22:34:14.424 UTC [27656] app@orders checkout LOG:  process 27656 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.863 ms
+2025-10-14 22:34:14.424 UTC [27656] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 15788, 25021, 11767, 22938, 27252, 18810, 11374, 31748, 11753, 11021, 11600, 27656.
+2025-10-14 22:34:16.077 UTC [30784] app@orders checkout LOG:  process 30784 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.097 ms
+2025-10-14 22:34:16.077 UTC [30784] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 25021, 11767, 22938, 27252, 18810, 11374, 31748, 11753, 11021, 11600, 27656, 30784.
+2025-10-14 22:34:19.220 UTC [16747] app@orders checkout LOG:  process 16747 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.482 ms
+2025-10-14 22:34:19.220 UTC [16747] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11767, 22938, 27252, 18810, 11374, 31748, 11753, 11021, 11600, 27656, 30784, 16747.
+2025-10-14 22:34:21.223 UTC [26981] app@orders reports LOG:  duration: 152.884 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:34:23.605 UTC [17224] app@orders checkout LOG:  process 17224 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.068 ms
+2025-10-14 22:34:23.605 UTC [17224] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 22938, 27252, 18810, 11374, 31748, 11753, 11021, 11600, 27656, 30784, 16747, 17224.
+2025-10-14 22:34:24.225 UTC [18383] app@orders checkout LOG:  duration: 268.340 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:34:24.325 UTC [18383] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:34:24.325 UTC [18383] app@orders checkout DETAIL:  Key (idempotency_key)=(e735fe71-bdcd-ef3a-5770-31ea1514d8cf) already exists.
+2025-10-14 22:34:24.325 UTC [18383] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4407987, $1, $2)
+2025-10-14 22:34:29.000 UTC [71] LOG:  checkpoint complete: wrote 36760 buffers (28.0%); 0 WAL file(s) added, 3 removed, 2 recycled; write=268.372 s, sync=0.176 s, total=269.208 s; sync files=255, longest=0.048 s, average=0.001 s; distance=257320 kB, estimate=294080 kB
+2025-10-14 22:34:29.398 UTC [16082] app@orders checkout LOG:  process 16082 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.211 ms
+2025-10-14 22:34:29.398 UTC [16082] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27252, 18810, 11374, 31748, 11753, 11021, 11600, 27656, 30784, 16747, 17224, 16082.
+2025-10-14 22:34:35.773 UTC [12838] app@orders reports LOG:  duration: 205.967 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10479'
+2025-10-14 22:34:36.840 UTC [13182] app@orders checkout LOG:  process 13182 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.485 ms
+2025-10-14 22:34:36.840 UTC [13182] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 18810, 11374, 31748, 11753, 11021, 11600, 27656, 30784, 16747, 17224, 16082, 13182.
+2025-10-14 22:34:37.541 UTC [26941] app@orders checkout LOG:  process 26941 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.332 ms
+2025-10-14 22:34:37.541 UTC [26941] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11374, 31748, 11753, 11021, 11600, 27656, 30784, 16747, 17224, 16082, 13182, 26941.
+2025-10-14 22:34:48.292 UTC [13155] app@orders checkout LOG:  process 13155 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.149 ms
+2025-10-14 22:34:48.292 UTC [13155] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 31748, 11753, 11021, 11600, 27656, 30784, 16747, 17224, 16082, 13182, 26941, 13155.
+2025-10-14 22:34:53.446 UTC [11155] app@orders checkout LOG:  process 11155 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.954 ms
+2025-10-14 22:34:53.446 UTC [11155] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11753, 11021, 11600, 27656, 30784, 16747, 17224, 16082, 13182, 26941, 13155, 11155.
+2025-10-14 22:34:56.410 UTC [27883] app@orders checkout LOG:  process 27883 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.144 ms
+2025-10-14 22:34:56.410 UTC [27883] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11021, 11600, 27656, 30784, 16747, 17224, 16082, 13182, 26941, 13155, 11155, 27883.
+2025-10-14 22:34:57.373 UTC [26583] app@orders checkout LOG:  process 26583 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.910 ms
+2025-10-14 22:34:57.373 UTC [26583] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11600, 27656, 30784, 16747, 17224, 16082, 13182, 26941, 13155, 11155, 27883, 26583.
+2025-10-14 22:35:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:35:05.417 UTC [25884] app@orders checkout LOG:  process 25884 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.693 ms
+2025-10-14 22:35:05.417 UTC [25884] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27656, 30784, 16747, 17224, 16082, 13182, 26941, 13155, 11155, 27883, 26583, 25884.
+2025-10-14 22:35:06.112 UTC [27778] app@orders reports LOG:  duration: 231.835 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:35:08.802 UTC [23344] app@orders reports LOG:  duration: 103.233 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10449'
+2025-10-14 22:35:10.703 UTC [24460] app@orders checkout LOG:  process 24460 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.604 ms
+2025-10-14 22:35:10.703 UTC [24460] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 30784, 16747, 17224, 16082, 13182, 26941, 13155, 11155, 27883, 26583, 25884, 24460.
+2025-10-14 22:35:12.147 UTC [17612] app@orders checkout LOG:  process 17612 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.420 ms
+2025-10-14 22:35:12.147 UTC [17612] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 16747, 17224, 16082, 13182, 26941, 13155, 11155, 27883, 26583, 25884, 24460, 17612.
+2025-10-14 22:35:12.506 UTC [12039] app@orders checkout LOG:  duration: 136.424 ms  statement: SELECT * FROM orders WHERE id IN (4703132, 4703133, 4703134, 4703135, 4703136, 4703137, 4703138, 4703139, 4703140, 4703141, 4703142, 4703143, 4703144, 4703145, 4703146, 4703147, 4703148, 4703149, 4703150, 4703151, 4703152, 4703153, 4703154, 4703155, 4703156, 4703157, 4703158, 4703159)
+2025-10-14 22:35:13.078 UTC [26994] app@orders checkout LOG:  process 26994 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.521 ms
+2025-10-14 22:35:13.078 UTC [26994] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 17224, 16082, 13182, 26941, 13155, 11155, 27883, 26583, 25884, 24460, 17612, 26994.
+2025-10-14 22:35:17.947 UTC [28698] app@orders checkout LOG:  process 28698 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.225 ms
+2025-10-14 22:35:17.947 UTC [28698] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 16082, 13182, 26941, 13155, 11155, 27883, 26583, 25884, 24460, 17612, 26994, 28698.
+2025-10-14 22:35:18.012 UTC [16238] app@orders checkout LOG:  process 16238 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.107 ms
+2025-10-14 22:35:18.012 UTC [16238] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 13182, 26941, 13155, 11155, 27883, 26583, 25884, 24460, 17612, 26994, 28698, 16238.
+2025-10-14 22:35:19.897 UTC [22795] app@orders checkout LOG:  process 22795 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.079 ms
+2025-10-14 22:35:19.897 UTC [22795] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26941, 13155, 11155, 27883, 26583, 25884, 24460, 17612, 26994, 28698, 16238, 22795.
+2025-10-14 22:35:21.228 UTC [74] LOG:  automatic vacuum of table "orders.public.stock": index scans: 1
+	pages: 0 removed, 58606 remain, 2540 scanned (4.10% of total)
+	tuples: 37773 removed, 6091397 remain, 127 are dead but not yet removable
+	system usage: CPU: user: 7.25 s, system: 0.23 s, elapsed: 47.73 s
+2025-10-14 22:35:24.356 UTC [22561] app@orders checkout LOG:  process 22561 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.485 ms
+2025-10-14 22:35:24.356 UTC [22561] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 13155, 11155, 27883, 26583, 25884, 24460, 17612, 26994, 28698, 16238, 22795, 22561.
+2025-10-14 22:35:30.258 UTC [11846] app@orders checkout LOG:  process 11846 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.217 ms
+2025-10-14 22:35:30.258 UTC [11846] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11155, 27883, 26583, 25884, 24460, 17612, 26994, 28698, 16238, 22795, 22561, 11846.
+2025-10-14 22:35:32.813 UTC [15568] app@orders checkout LOG:  duration: 110.610 ms  statement: SELECT * FROM orders WHERE id IN (4726685, 4726686, 4726687, 4726688, 4726689, 4726690, 4726691, 4726692, 4726693, 4726694, 4726695, 4726696, 4726697, 4726698, 4726699, 4726700, 4726701, 4726702, 4726703, 4726704, 4726705, 4726706, 4726707, 4726708, 4726709, 4726710, 4726711, 4726712, 4726713, 4726714, 4726715, 4726716, 4726717, 4726718, 4726719, 4726720, 4726721)
+2025-10-14 22:35:35.679 UTC [16642] app@orders worker LOG:  duration: 113.987 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:35:40.566 UTC [20679] app@orders checkout LOG:  process 20679 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.241 ms
+2025-10-14 22:35:40.566 UTC [20679] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 27883, 26583, 25884, 24460, 17612, 26994, 28698, 16238, 22795, 22561, 11846, 20679.
+2025-10-14 22:35:41.439 UTC [11283] app@orders checkout LOG:  process 11283 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.987 ms
+2025-10-14 22:35:41.439 UTC [11283] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26583, 25884, 24460, 17612, 26994, 28698, 16238, 22795, 22561, 11846, 20679, 11283.
+2025-10-14 22:35:41.915 UTC [28128] app@orders worker LOG:  duration: 191.280 ms  statement: SELECT * FROM orders WHERE id IN (4780686, 4780687, 4780688, 4780689, 4780690, 4780691, 4780692, 4780693, 4780694, 4780695, 4780696, 4780697, 4780698, 4780699, 4780700, 4780701, 4780702, 4780703, 4780704, 4780705, 4780706, 4780707, 4780708, 4780709, 4780710, 4780711, 4780712, 4780713, 4780714, 4780715, 4780716, 4780717, 4780718, 4780719, 4780720)
+2025-10-14 22:35:42.015 UTC [28128] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:35:42.015 UTC [28128] app@orders worker DETAIL:  Key (idempotency_key)=(1b8de50e-aefa-372d-d2f5-0e89bd7e5e0f) already exists.
+2025-10-14 22:35:42.015 UTC [28128] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4780686, $1, $2)
+2025-10-14 22:35:53.292 UTC [28622] app@orders checkout LOG:  process 28622 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.189 ms
+2025-10-14 22:35:53.292 UTC [28622] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 25884, 24460, 17612, 26994, 28698, 16238, 22795, 22561, 11846, 20679, 11283, 28622.
+2025-10-14 22:35:53.447 UTC [22771] app@orders checkout LOG:  process 22771 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.531 ms
+2025-10-14 22:35:53.447 UTC [22771] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 24460, 17612, 26994, 28698, 16238, 22795, 22561, 11846, 20679, 11283, 28622, 22771.
+2025-10-14 22:35:56.909 UTC [74] LOG:  automatic vacuum of table "orders.public.payments": index scans: 1
+	pages: 0 removed, 79692 remain, 3198 scanned (4.10% of total)
+	tuples: 20973 removed, 1998690 remain, 424 are dead but not yet removable
+	system usage: CPU: user: 3.05 s, system: 0.86 s, elapsed: 85.86 s
+2025-10-14 22:35:59.772 UTC [28206] app@orders worker LOG:  duration: 409.527 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:36:00.251 UTC [28505] app@orders checkout LOG:  process 28505 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.066 ms
+2025-10-14 22:36:00.251 UTC [28505] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 17612, 26994, 28698, 16238, 22795, 22561, 11846, 20679, 11283, 28622, 22771, 28505.
+2025-10-14 22:36:00.451 UTC [25515] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:02.745 UTC [24392] app@orders worker LOG:  duration: 736.124 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:36:04.771 UTC [13123] app@orders checkout LOG:  process 13123 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.505 ms
+2025-10-14 22:36:04.771 UTC [13123] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 26994, 28698, 16238, 22795, 22561, 11846, 20679, 11283, 28622, 22771, 28505, 13123.
+2025-10-14 22:36:04.971 UTC [21749] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:05.081 UTC [28879] app@orders checkout LOG:  process 28879 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.155 ms
+2025-10-14 22:36:05.081 UTC [28879] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 28698, 16238, 22795, 22561, 11846, 20679, 11283, 28622, 22771, 28505, 13123, 28879.
+2025-10-14 22:36:05.281 UTC [27262] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:07.829 UTC [25046] app@orders checkout LOG:  process 25046 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.355 ms
+2025-10-14 22:36:07.829 UTC [25046] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 16238, 22795, 22561, 11846, 20679, 11283, 28622, 22771, 28505, 13123, 28879, 25046.
+2025-10-14 22:36:08.029 UTC [13756] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:11.569 UTC [29375] app@orders checkout LOG:  process 29375 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.167 ms
+2025-10-14 22:36:11.569 UTC [29375] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 22795, 22561, 11846, 20679, 11283, 28622, 22771, 28505, 13123, 28879, 25046, 29375.
+2025-10-14 22:36:11.769 UTC [17195] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:13.675 UTC [13530] app@orders checkout LOG:  duration: 126.019 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10806'
+2025-10-14 22:36:15.500 UTC [20183] app@orders checkout LOG:  process 20183 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.503 ms
+2025-10-14 22:36:15.500 UTC [20183] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 22561, 11846, 20679, 11283, 28622, 22771, 28505, 13123, 28879, 25046, 29375, 20183.
+2025-10-14 22:36:15.700 UTC [15517] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:20.514 UTC [9714] app@orders checkout LOG:  process 9714 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.610 ms
+2025-10-14 22:36:20.514 UTC [9714] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11846, 20679, 11283, 28622, 22771, 28505, 13123, 28879, 25046, 29375, 20183, 9714.
+2025-10-14 22:36:20.714 UTC [13199] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:29.742 UTC [18183] app@orders checkout LOG:  process 18183 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.808 ms
+2025-10-14 22:36:29.742 UTC [18183] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 20679, 11283, 28622, 22771, 28505, 13123, 28879, 25046, 29375, 20183, 9714, 18183.
+2025-10-14 22:36:29.942 UTC [11430] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:30.261 UTC [18822] app@orders reports LOG:  duration: 217.159 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10966'
+2025-10-14 22:36:30.299 UTC [19741] app@orders reports LOG:  duration: 2102.594 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:36:32.031 UTC [10926] app@orders checkout LOG:  process 10926 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.960 ms
+2025-10-14 22:36:32.031 UTC [10926] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 11283, 28622, 22771, 28505, 13123, 28879, 25046, 29375, 20183, 9714, 18183, 10926.
+2025-10-14 22:36:32.231 UTC [18280] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:45.618 UTC [31514] app@orders checkout LOG:  process 31514 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.085 ms
+2025-10-14 22:36:45.618 UTC [31514] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 28622, 22771, 28505, 13123, 28879, 25046, 29375, 20183, 9714, 18183, 10926, 31514.
+2025-10-14 22:36:45.818 UTC [26593] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:50.347 UTC [19697] app@orders worker LOG:  duration: 101.196 ms  statement: SELECT * FROM orders WHERE id IN (4460224, 4460225, 4460226, 4460227, 4460228, 4460229, 4460230, 4460231, 4460232, 4460233, 4460234, 4460235, 4460236, 4460237, 4460238, 4460239, 4460240, 4460241, 4460242, 4460243, 4460244, 4460245, 4460246, 4460247, 4460248, 4460249, 4460250, 4460251, 4460252, 4460253, 4460254, 4460255, 4460256, 4460257, 4460258, 4460259)
+2025-10-14 22:36:56.275 UTC [17411] app@orders checkout LOG:  process 17411 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.058 ms
+2025-10-14 22:36:56.275 UTC [17411] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 22771, 28505, 13123, 28879, 25046, 29375, 20183, 9714, 18183, 10926, 31514, 17411.
+2025-10-14 22:36:56.475 UTC [11755] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:36:58.599 UTC [9872] app@orders checkout LOG:  process 9872 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.387 ms
+2025-10-14 22:36:58.599 UTC [9872] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 28505, 13123, 28879, 25046, 29375, 20183, 9714, 18183, 10926, 31514, 17411, 9872.
+2025-10-14 22:36:58.799 UTC [19488] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:37:00.609 UTC [30263] app@orders checkout LOG:  duration: 385.615 ms  statement: SELECT * FROM orders WHERE id IN (4528700, 4528701, 4528702, 4528703, 4528704, 4528705, 4528706, 4528707, 4528708, 4528709, 4528710, 4528711)
+2025-10-14 22:37:04.914 UTC [10916] app@orders reports LOG:  duration: 1513.088 ms  statement: SELECT * FROM orders WHERE id IN (4451654, 4451655, 4451656, 4451657, 4451658, 4451659, 4451660, 4451661, 4451662, 4451663, 4451664, 4451665, 4451666, 4451667, 4451668, 4451669, 4451670, 4451671, 4451672, 4451673, 4451674, 4451675, 4451676, 4451677, 4451678, 4451679, 4451680, 4451681, 4451682, 4451683, 4451684, 4451685)
+2025-10-14 22:37:07.949 UTC [12554] app@orders checkout LOG:  process 12554 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.701 ms
+2025-10-14 22:37:07.949 UTC [12554] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 13123, 28879, 25046, 29375, 20183, 9714, 18183, 10926, 31514, 17411, 9872, 12554.
+2025-10-14 22:37:08.149 UTC [16966] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:37:11.001 UTC [19572] app@orders checkout LOG:  process 19572 still waiting for RowExclusiveLock on relation 16471 of database 16384 after 1000.544 ms
+2025-10-14 22:37:11.001 UTC [19572] app@orders checkout DETAIL:  Process holding the lock: 14022. Wait queue: 28879, 25046, 29375, 20183, 9714, 18183, 10926, 31514, 17411, 9872, 12554, 19572.
+2025-10-14 22:37:11.201 UTC [11686] [unknown]@[unknown] [unknown] FATAL:  sorry, too many clients already
+2025-10-14 22:37:12.000 UTC [14022] mira@orders psql ERROR:  canceling statement due to user request
+2025-10-14 22:37:12.000 UTC [14022] mira@orders psql STATEMENT:  ALTER TABLE orders ADD COLUMN gift_note text NOT NULL DEFAULT ''
+2025-10-14 22:37:12.083 UTC [29375] app@orders checkout LOG:  process 29375 acquired RowExclusiveLock on relation 16471 of database 16384 after 74142.876 ms
+2025-10-14 22:37:12.229 UTC [9872] app@orders checkout LOG:  process 9872 acquired RowExclusiveLock on relation 16471 of database 16384 after 14894.327 ms
+2025-10-14 22:37:12.331 UTC [28698] app@orders checkout LOG:  process 28698 acquired RowExclusiveLock on relation 16471 of database 16384 after 15445.754 ms
+2025-10-14 22:37:12.334 UTC [20183] app@orders checkout LOG:  process 20183 acquired RowExclusiveLock on relation 16471 of database 16384 after 71728.714 ms
+2025-10-14 22:37:12.343 UTC [22561] app@orders checkout LOG:  process 22561 acquired RowExclusiveLock on relation 16471 of database 16384 after 5469.835 ms
+2025-10-14 22:37:12.362 UTC [17224] app@orders checkout LOG:  process 17224 acquired RowExclusiveLock on relation 16471 of database 16384 after 37863.022 ms
+2025-10-14 22:37:12.410 UTC [28879] app@orders checkout LOG:  process 28879 acquired RowExclusiveLock on relation 16471 of database 16384 after 3974.231 ms
+2025-10-14 22:37:12.451 UTC [18183] app@orders checkout LOG:  process 18183 acquired RowExclusiveLock on relation 16471 of database 16384 after 60160.205 ms
+2025-10-14 22:37:12.519 UTC [13155] app@orders checkout LOG:  process 13155 acquired RowExclusiveLock on relation 16471 of database 16384 after 65583.403 ms
+2025-10-14 22:37:12.589 UTC [25884] app@orders checkout LOG:  process 25884 acquired RowExclusiveLock on relation 16471 of database 16384 after 52057.427 ms
+2025-10-14 22:37:12.607 UTC [26994] app@orders checkout LOG:  process 26994 acquired RowExclusiveLock on relation 16471 of database 16384 after 29030.222 ms
+2025-10-14 22:37:12.611 UTC [27656] app@orders checkout LOG:  process 27656 acquired RowExclusiveLock on relation 16471 of database 16384 after 53711.142 ms
+2025-10-14 22:37:12.615 UTC [20679] app@orders checkout LOG:  process 20679 acquired RowExclusiveLock on relation 16471 of database 16384 after 47080.271 ms
+2025-10-14 22:37:12.637 UTC [11283] app@orders checkout LOG:  process 11283 acquired RowExclusiveLock on relation 16471 of database 16384 after 76297.844 ms
+2025-10-14 22:37:12.679 UTC [11155] app@orders checkout LOG:  process 11155 acquired RowExclusiveLock on relation 16471 of database 16384 after 72797.884 ms
+2025-10-14 22:37:12.803 UTC [27883] app@orders checkout LOG:  process 27883 acquired RowExclusiveLock on relation 16471 of database 16384 after 74585.697 ms
+2025-10-14 22:37:12.873 UTC [11846] app@orders checkout LOG:  process 11846 acquired RowExclusiveLock on relation 16471 of database 16384 after 34616.806 ms
+2025-10-14 22:37:12.875 UTC [19572] app@orders checkout LOG:  process 19572 acquired RowExclusiveLock on relation 16471 of database 16384 after 12687.748 ms
+2025-10-14 22:37:12.920 UTC [22771] app@orders checkout LOG:  process 22771 acquired RowExclusiveLock on relation 16471 of database 16384 after 79593.372 ms
+2025-10-14 22:37:12.931 UTC [31514] app@orders checkout LOG:  process 31514 acquired RowExclusiveLock on relation 16471 of database 16384 after 10690.207 ms
+2025-10-14 22:37:12.959 UTC [10926] app@orders checkout LOG:  process 10926 acquired RowExclusiveLock on relation 16471 of database 16384 after 4741.956 ms
+2025-10-14 22:37:12.969 UTC [30784] app@orders checkout LOG:  process 30784 acquired RowExclusiveLock on relation 16471 of database 16384 after 51375.007 ms
+2025-10-14 22:37:12.970 UTC [13123] app@orders checkout LOG:  process 13123 acquired RowExclusiveLock on relation 16471 of database 16384 after 52282.240 ms
+2025-10-14 22:37:12.993 UTC [9714] app@orders checkout LOG:  process 9714 acquired RowExclusiveLock on relation 16471 of database 16384 after 22653.111 ms
+2025-10-14 22:37:13.077 UTC [17411] app@orders checkout LOG:  process 17411 acquired RowExclusiveLock on relation 16471 of database 16384 after 49603.592 ms
+2025-10-14 22:37:13.083 UTC [12554] app@orders checkout LOG:  process 12554 acquired RowExclusiveLock on relation 16471 of database 16384 after 37732.823 ms
+2025-10-14 22:37:13.111 UTC [28622] app@orders checkout LOG:  process 28622 acquired RowExclusiveLock on relation 16471 of database 16384 after 56066.088 ms
+2025-10-14 22:37:13.125 UTC [16238] app@orders checkout LOG:  process 16238 acquired RowExclusiveLock on relation 16471 of database 16384 after 31898.734 ms
+2025-10-14 22:37:13.142 UTC [25046] app@orders checkout LOG:  process 25046 acquired RowExclusiveLock on relation 16471 of database 16384 after 30155.229 ms
+2025-10-14 22:37:13.154 UTC [16082] app@orders checkout LOG:  process 16082 acquired RowExclusiveLock on relation 16471 of database 16384 after 44247.462 ms
+2025-10-14 22:37:13.276 UTC [11021] app@orders checkout LOG:  process 11021 acquired RowExclusiveLock on relation 16471 of database 16384 after 32930.001 ms
+2025-10-14 22:37:13.390 UTC [26583] app@orders checkout LOG:  process 26583 acquired RowExclusiveLock on relation 16471 of database 16384 after 41367.862 ms
+2025-10-14 22:37:13.395 UTC [30793] app@orders checkout LOG:  duration: 129.413 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10721'
+2025-10-14 22:37:13.436 UTC [17612] app@orders checkout LOG:  process 17612 acquired RowExclusiveLock on relation 16471 of database 16384 after 88653.301 ms
+2025-10-14 22:37:13.462 UTC [16747] app@orders checkout LOG:  process 16747 acquired RowExclusiveLock on relation 16471 of database 16384 after 87659.841 ms
+2025-10-14 22:37:13.522 UTC [11600] app@orders checkout LOG:  process 11600 acquired RowExclusiveLock on relation 16471 of database 16384 after 80906.788 ms
+2025-10-14 22:37:13.567 UTC [13182] app@orders checkout LOG:  process 13182 acquired RowExclusiveLock on relation 16471 of database 16384 after 59408.796 ms
+2025-10-14 22:37:13.658 UTC [22795] app@orders checkout LOG:  process 22795 acquired RowExclusiveLock on relation 16471 of database 16384 after 2087.052 ms
+2025-10-14 22:37:13.802 UTC [24460] app@orders checkout LOG:  process 24460 acquired RowExclusiveLock on relation 16471 of database 16384 after 70687.813 ms
+2025-10-14 22:37:13.936 UTC [28505] app@orders checkout LOG:  process 28505 acquired RowExclusiveLock on relation 16471 of database 16384 after 56199.716 ms
+2025-10-14 22:37:13.941 UTC [26941] app@orders checkout LOG:  process 26941 acquired RowExclusiveLock on relation 16471 of database 16384 after 46960.135 ms
+2025-10-14 22:37:15.618 UTC [26361] app@orders checkout LOG:  duration: 106.470 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10594'
+2025-10-14 22:37:19.728 UTC [12808] app@orders worker LOG:  duration: 394.192 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:37:27.058 UTC [29737] app@orders checkout LOG:  duration: 122.049 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10920'
+2025-10-14 22:37:49.628 UTC [16695] app@orders reports LOG:  duration: 223.632 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10580'
+2025-10-14 22:37:53.968 UTC [12386] app@orders checkout LOG:  duration: 384.764 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10404'
+2025-10-14 22:38:07.056 UTC [22556] app@orders checkout LOG:  duration: 155.728 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10322'
+2025-10-14 22:38:38.065 UTC [26206] app@orders reports LOG:  duration: 121.980 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:38:41.889 UTC [74] LOG:  automatic vacuum of table "orders.public.orders": index scans: 1
+	pages: 0 removed, 26048 remain, 3425 scanned (4.10% of total)
+	tuples: 63155 removed, 6119787 remain, 503 are dead but not yet removable
+	system usage: CPU: user: 0.24 s, system: 0.64 s, elapsed: 16.20 s
+2025-10-14 22:38:48.720 UTC [24945] app@orders worker LOG:  duration: 2026.494 ms  statement: SELECT * FROM orders WHERE id IN (4613285, 4613286, 4613287, 4613288, 4613289, 4613290, 4613291, 4613292, 4613293, 4613294, 4613295, 4613296, 4613297, 4613298, 4613299, 4613300, 4613301, 4613302, 4613303, 4613304, 4613305, 4613306, 4613307, 4613308, 4613309, 4613310, 4613311, 4613312)
+2025-10-14 22:39:08.308 UTC [17658] app@orders worker LOG:  duration: 134.015 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:39:29.000 UTC [71] LOG:  checkpoint complete: wrote 58524 buffers (44.7%); 0 WAL file(s) added, 3 removed, 20 recycled; write=268.156 s, sync=0.537 s, total=269.710 s; sync files=372, longest=0.061 s, average=0.001 s; distance=409668 kB, estimate=468192 kB
+2025-10-14 22:39:49.618 UTC [10100] app@orders worker LOG:  duration: 117.491 ms  statement: SELECT * FROM orders WHERE id IN (4701423, 4701424, 4701425, 4701426, 4701427, 4701428, 4701429, 4701430, 4701431, 4701432, 4701433, 4701434, 4701435, 4701436, 4701437)
+2025-10-14 22:39:53.650 UTC [18895] app@orders reports LOG:  duration: 112.169 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:40:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:40:02.755 UTC [31231] app@orders reports LOG:  duration: 121.851 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:40:06.364 UTC [19771] app@orders checkout LOG:  duration: 142.833 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:40:07.009 UTC [26258] app@orders checkout LOG:  duration: 265.030 ms  statement: SELECT * FROM orders WHERE id IN (4651978, 4651979, 4651980, 4651981, 4651982, 4651983, 4651984, 4651985, 4651986, 4651987, 4651988, 4651989, 4651990, 4651991, 4651992, 4651993, 4651994, 4651995, 4651996, 4651997, 4651998)
+2025-10-14 22:40:11.830 UTC [31107] app@orders checkout LOG:  duration: 123.772 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10811'
+2025-10-14 22:41:29.243 UTC [23976] app@orders checkout LOG:  duration: 177.694 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10467'
+2025-10-14 22:41:45.446 UTC [18881] app@orders reports LOG:  duration: 434.783 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:41:48.415 UTC [16531] app@orders checkout LOG:  duration: 105.006 ms  statement: SELECT * FROM orders WHERE id IN (4534660, 4534661, 4534662, 4534663, 4534664, 4534665, 4534666, 4534667, 4534668, 4534669, 4534670, 4534671, 4534672, 4534673, 4534674, 4534675, 4534676)
+2025-10-14 22:42:18.072 UTC [12892] app@orders checkout LOG:  duration: 239.335 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10701'
+2025-10-14 22:42:54.706 UTC [10677] app@orders checkout LOG:  duration: 131.487 ms  statement: SELECT * FROM orders WHERE id IN (4621716, 4621717, 4621718, 4621719, 4621720, 4621721, 4621722, 4621723, 4621724)
+2025-10-14 22:42:58.975 UTC [27151] app@orders reports LOG:  duration: 119.563 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10858'
+2025-10-14 22:44:06.184 UTC [20695] app@orders reports LOG:  duration: 106.798 ms  statement: SELECT * FROM orders WHERE id IN (4419421, 4419422, 4419423, 4419424, 4419425, 4419426, 4419427, 4419428, 4419429, 4419430, 4419431, 4419432, 4419433, 4419434, 4419435, 4419436, 4419437, 4419438, 4419439, 4419440, 4419441, 4419442, 4419443, 4419444, 4419445, 4419446, 4419447, 4419448, 4419449, 4419450, 4419451, 4419452, 4419453, 4419454, 4419455)
+2025-10-14 22:44:29.000 UTC [71] LOG:  checkpoint complete: wrote 44532 buffers (34.0%); 0 WAL file(s) added, 3 removed, 39 recycled; write=268.827 s, sync=0.330 s, total=269.559 s; sync files=74, longest=0.006 s, average=0.001 s; distance=311724 kB, estimate=356256 kB
+2025-10-14 22:45:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:45:17.181 UTC [22217] app@orders worker LOG:  duration: 120.235 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:45:25.606 UTC [15614] app@orders reports LOG:  duration: 160.439 ms  statement: SELECT * FROM orders WHERE id IN (4667964, 4667965, 4667966, 4667967, 4667968, 4667969, 4667970, 4667971, 4667972, 4667973, 4667974, 4667975, 4667976, 4667977, 4667978, 4667979, 4667980, 4667981, 4667982, 4667983, 4667984, 4667985, 4667986, 4667987, 4667988, 4667989, 4667990, 4667991)
+2025-10-14 22:45:56.694 UTC [15360] app@orders checkout LOG:  duration: 368.182 ms  statement: SELECT * FROM orders WHERE id IN (4929269, 4929270, 4929271, 4929272, 4929273, 4929274, 4929275, 4929276, 4929277, 4929278)
+2025-10-14 22:45:56.794 UTC [15360] app@orders checkout ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:45:56.794 UTC [15360] app@orders checkout DETAIL:  Key (idempotency_key)=(dc7fefc9-815d-e64e-5e89-5aa8cea50988) already exists.
+2025-10-14 22:45:56.794 UTC [15360] app@orders checkout STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4929269, $1, $2)
+2025-10-14 22:46:26.670 UTC [74] LOG:  automatic vacuum of table "orders.public.stock": index scans: 1
+	pages: 0 removed, 94257 remain, 1362 scanned (4.10% of total)
+	tuples: 14603 removed, 6978432 remain, 228 are dead but not yet removable
+	system usage: CPU: user: 7.80 s, system: 1.55 s, elapsed: 74.30 s
+2025-10-14 22:47:14.077 UTC [16292] app@orders worker ERROR:  deadlock detected
+2025-10-14 22:47:14.077 UTC [16292] app@orders worker DETAIL:  Process 16292 waits for ShareLock on transaction 941616; blocked by process 20885.
+	Process 20885 waits for ShareLock on transaction 941617; blocked by process 16292.
+	Process 16292: UPDATE stock SET held = held + 1 WHERE sku = '10117'
+	Process 20885: UPDATE stock SET held = held + 1 WHERE sku = '10552'
+2025-10-14 22:47:14.077 UTC [16292] app@orders worker HINT:  See server log for query details.
+2025-10-14 22:47:28.184 UTC [30369] app@orders worker ERROR:  deadlock detected
+2025-10-14 22:47:28.184 UTC [30369] app@orders worker DETAIL:  Process 30369 waits for ShareLock on transaction 946507; blocked by process 29229.
+	Process 29229 waits for ShareLock on transaction 946508; blocked by process 30369.
+	Process 30369: UPDATE stock SET held = held + 1 WHERE sku = '10117'
+	Process 29229: UPDATE stock SET held = held + 1 WHERE sku = '10552'
+2025-10-14 22:47:28.184 UTC [30369] app@orders worker HINT:  See server log for query details.
+2025-10-14 22:47:28.979 UTC [19869] app@orders reports LOG:  duration: 138.234 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:47:35.956 UTC [28149] app@orders reports LOG:  duration: 653.211 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:47:36.056 UTC [28149] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:47:36.056 UTC [28149] app@orders reports DETAIL:  Key (idempotency_key)=(435271c0-b357-d157-d064-9cd697d39aef) already exists.
+2025-10-14 22:47:36.056 UTC [28149] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4620210, $1, $2)
+2025-10-14 22:47:41.809 UTC [31440] app@orders worker LOG:  duration: 100.441 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:47:48.187 UTC [17384] app@orders reports LOG:  duration: 606.889 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10187'
+2025-10-14 22:47:51.216 UTC [18638] app@orders checkout LOG:  duration: 250.540 ms  statement: SELECT * FROM orders WHERE id IN (4943938, 4943939, 4943940)
+2025-10-14 22:48:26.747 UTC [10051] app@orders worker LOG:  duration: 107.904 ms  statement: SELECT * FROM orders WHERE id IN (4721896, 4721897, 4721898, 4721899, 4721900, 4721901, 4721902, 4721903, 4721904, 4721905, 4721906, 4721907, 4721908, 4721909, 4721910, 4721911, 4721912, 4721913, 4721914, 4721915, 4721916, 4721917, 4721918, 4721919, 4721920, 4721921, 4721922, 4721923)
+2025-10-14 22:48:26.847 UTC [10051] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:48:26.847 UTC [10051] app@orders worker DETAIL:  Key (idempotency_key)=(7d7a6c4f-70b3-5d67-7367-8a26ea6e6bf9) already exists.
+2025-10-14 22:48:26.847 UTC [10051] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4721896, $1, $2)
+2025-10-14 22:48:28.615 UTC [23480] app@orders checkout LOG:  duration: 277.527 ms  statement: SELECT * FROM orders WHERE id IN (4625263, 4625264, 4625265, 4625266, 4625267, 4625268, 4625269, 4625270, 4625271, 4625272, 4625273, 4625274, 4625275, 4625276, 4625277, 4625278, 4625279, 4625280, 4625281, 4625282, 4625283, 4625284, 4625285)
+2025-10-14 22:48:55.383 UTC [28433] app@orders worker LOG:  duration: 133.143 ms  statement: SELECT * FROM orders WHERE id IN (4973252, 4973253, 4973254, 4973255, 4973256, 4973257, 4973258, 4973259, 4973260, 4973261, 4973262, 4973263, 4973264, 4973265, 4973266, 4973267, 4973268, 4973269, 4973270)
+2025-10-14 22:49:05.941 UTC [14234] app@orders worker ERROR:  deadlock detected
+2025-10-14 22:49:05.941 UTC [14234] app@orders worker DETAIL:  Process 14234 waits for ShareLock on transaction 959909; blocked by process 30810.
+	Process 30810 waits for ShareLock on transaction 959910; blocked by process 14234.
+	Process 14234: UPDATE stock SET held = held + 1 WHERE sku = '10117'
+	Process 30810: UPDATE stock SET held = held + 1 WHERE sku = '10552'
+2025-10-14 22:49:05.941 UTC [14234] app@orders worker HINT:  See server log for query details.
+2025-10-14 22:49:06.167 UTC [26259] app@orders worker LOG:  duration: 186.877 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:49:16.799 UTC [24678] app@orders reports LOG:  duration: 128.656 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:49:29.000 UTC [71] LOG:  checkpoint complete: wrote 8442 buffers (6.4%); 0 WAL file(s) added, 1 removed, 15 recycled; write=268.765 s, sync=0.059 s, total=269.227 s; sync files=186, longest=0.080 s, average=0.001 s; distance=59094 kB, estimate=67536 kB
+2025-10-14 22:49:39.781 UTC [20285] app@orders reports LOG:  duration: 245.622 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10178'
+2025-10-14 22:49:41.799 UTC [29843] app@orders checkout LOG:  duration: 128.692 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10192'
+2025-10-14 22:50:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:50:05.664 UTC [11492] app@orders reports LOG:  duration: 102.576 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10049'
+2025-10-14 22:50:10.882 UTC [10049] app@orders worker LOG:  duration: 113.707 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10078'
+2025-10-14 22:50:20.376 UTC [18182] app@orders worker LOG:  duration: 287.982 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:50:28.162 UTC [25401] app@orders worker LOG:  duration: 219.698 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:50:28.941 UTC [25719] app@orders worker ERROR:  deadlock detected
+2025-10-14 22:50:28.941 UTC [25719] app@orders worker DETAIL:  Process 25719 waits for ShareLock on transaction 891932; blocked by process 15521.
+	Process 15521 waits for ShareLock on transaction 891933; blocked by process 25719.
+	Process 25719: UPDATE stock SET held = held + 1 WHERE sku = '10117'
+	Process 15521: UPDATE stock SET held = held + 1 WHERE sku = '10552'
+2025-10-14 22:50:28.941 UTC [25719] app@orders worker HINT:  See server log for query details.
+2025-10-14 22:50:37.817 UTC [19552] app@orders worker LOG:  duration: 133.801 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10563'
+2025-10-14 22:50:43.805 UTC [18801] app@orders worker LOG:  duration: 243.017 ms  statement: SELECT * FROM orders WHERE id IN (4473045, 4473046, 4473047, 4473048, 4473049, 4473050, 4473051, 4473052, 4473053, 4473054, 4473055, 4473056, 4473057, 4473058, 4473059, 4473060, 4473061, 4473062, 4473063, 4473064, 4473065, 4473066, 4473067, 4473068, 4473069, 4473070, 4473071)
+2025-10-14 22:51:09.850 UTC [28011] app@orders checkout LOG:  duration: 114.164 ms  statement: SELECT * FROM orders WHERE id IN (4822993, 4822994, 4822995, 4822996, 4822997, 4822998, 4822999, 4823000, 4823001, 4823002, 4823003, 4823004, 4823005, 4823006, 4823007, 4823008, 4823009, 4823010, 4823011, 4823012, 4823013)
+2025-10-14 22:51:13.620 UTC [12899] app@orders reports LOG:  duration: 157.837 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:51:44.697 UTC [9463] app@orders worker ERROR:  deadlock detected
+2025-10-14 22:51:44.697 UTC [9463] app@orders worker DETAIL:  Process 9463 waits for ShareLock on transaction 883137; blocked by process 25688.
+	Process 25688 waits for ShareLock on transaction 883138; blocked by process 9463.
+	Process 9463: UPDATE stock SET held = held + 1 WHERE sku = '10117'
+	Process 25688: UPDATE stock SET held = held + 1 WHERE sku = '10552'
+2025-10-14 22:51:44.697 UTC [9463] app@orders worker HINT:  See server log for query details.
+2025-10-14 22:51:51.786 UTC [9259] app@orders checkout LOG:  duration: 112.835 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10822'
+2025-10-14 22:51:53.573 UTC [13100] app@orders checkout LOG:  duration: 176.310 ms  statement: SELECT * FROM orders WHERE id IN (4464375, 4464376, 4464377, 4464378, 4464379, 4464380, 4464381, 4464382, 4464383, 4464384, 4464385, 4464386, 4464387, 4464388, 4464389, 4464390, 4464391, 4464392, 4464393, 4464394, 4464395, 4464396, 4464397)
+2025-10-14 22:51:54.019 UTC [27366] app@orders worker LOG:  duration: 331.829 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10748'
+2025-10-14 22:51:58.584 UTC [19702] app@orders worker ERROR:  deadlock detected
+2025-10-14 22:51:58.584 UTC [19702] app@orders worker DETAIL:  Process 19702 waits for ShareLock on transaction 937220; blocked by process 10444.
+	Process 10444 waits for ShareLock on transaction 937221; blocked by process 19702.
+	Process 19702: UPDATE stock SET held = held + 1 WHERE sku = '10117'
+	Process 10444: UPDATE stock SET held = held + 1 WHERE sku = '10552'
+2025-10-14 22:51:58.584 UTC [19702] app@orders worker HINT:  See server log for query details.
+2025-10-14 22:52:10.539 UTC [10919] app@orders checkout LOG:  duration: 163.183 ms  statement: SELECT * FROM orders WHERE id IN (4528692, 4528693, 4528694, 4528695, 4528696, 4528697, 4528698, 4528699, 4528700, 4528701, 4528702, 4528703, 4528704)
+2025-10-14 22:52:28.608 UTC [15868] app@orders checkout LOG:  duration: 156.706 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:52:34.184 UTC [26484] app@orders reports LOG:  duration: 117.085 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10864'
+2025-10-14 22:53:22.664 UTC [10666] app@orders worker LOG:  duration: 128.022 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:53:22.746 UTC [31660] app@orders worker LOG:  duration: 141.616 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10073'
+2025-10-14 22:53:29.579 UTC [19028] app@orders checkout LOG:  duration: 169.856 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:53:41.719 UTC [27988] app@orders worker LOG:  duration: 149.637 ms  statement: SELECT * FROM orders WHERE id IN (4865186, 4865187, 4865188, 4865189, 4865190, 4865191, 4865192, 4865193, 4865194, 4865195, 4865196, 4865197, 4865198, 4865199, 4865200, 4865201, 4865202, 4865203, 4865204, 4865205, 4865206, 4865207, 4865208, 4865209, 4865210, 4865211, 4865212, 4865213, 4865214, 4865215, 4865216)
+2025-10-14 22:53:42.278 UTC [26704] app@orders worker LOG:  duration: 117.039 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10643'
+2025-10-14 22:53:42.378 UTC [26704] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:53:42.378 UTC [26704] app@orders worker DETAIL:  Key (idempotency_key)=(d7e8339f-4405-e3be-279e-c3c0537f9a6d) already exists.
+2025-10-14 22:53:42.378 UTC [26704] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4808702, $1, $2)
+2025-10-14 22:54:05.953 UTC [21703] app@orders worker LOG:  duration: 183.092 ms  statement: SELECT * FROM orders WHERE id IN (4767781, 4767782, 4767783, 4767784, 4767785, 4767786, 4767787, 4767788, 4767789, 4767790, 4767791, 4767792, 4767793, 4767794, 4767795, 4767796, 4767797, 4767798, 4767799, 4767800, 4767801, 4767802, 4767803, 4767804, 4767805, 4767806, 4767807, 4767808, 4767809, 4767810, 4767811, 4767812, 4767813, 4767814, 4767815, 4767816)
+2025-10-14 22:54:16.363 UTC [22313] app@orders worker LOG:  duration: 106.201 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10534'
+2025-10-14 22:54:25.931 UTC [19531] app@orders worker LOG:  duration: 101.075 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10841'
+2025-10-14 22:54:29.000 UTC [71] LOG:  checkpoint complete: wrote 2762 buffers (2.1%); 0 WAL file(s) added, 0 removed, 39 recycled; write=268.750 s, sync=0.661 s, total=269.252 s; sync files=349, longest=0.098 s, average=0.001 s; distance=19334 kB, estimate=22096 kB
+2025-10-14 22:54:34.766 UTC [24264] app@orders checkout LOG:  duration: 254.164 ms  statement: SELECT * FROM orders WHERE id IN (4571140, 4571141, 4571142, 4571143)
+2025-10-14 22:54:35.655 UTC [20258] app@orders worker LOG:  duration: 157.862 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10726'
+2025-10-14 22:54:45.431 UTC [74] LOG:  automatic vacuum of table "orders.public.payments": index scans: 1
+	pages: 0 removed, 67247 remain, 2503 scanned (4.10% of total)
+	tuples: 79898 removed, 2097913 remain, 393 are dead but not yet removable
+	system usage: CPU: user: 4.28 s, system: 0.70 s, elapsed: 73.50 s
+2025-10-14 22:54:52.022 UTC [29416] app@orders reports LOG:  duration: 116.065 ms  statement: SELECT * FROM orders WHERE id IN (4961834, 4961835, 4961836, 4961837, 4961838, 4961839, 4961840)
+2025-10-14 22:55:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 22:55:03.419 UTC [10818] app@orders reports LOG:  duration: 214.768 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10669'
+2025-10-14 22:55:04.503 UTC [20852] app@orders worker LOG:  duration: 123.543 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10833'
+2025-10-14 22:55:09.706 UTC [25452] app@orders worker LOG:  duration: 317.157 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:55:15.955 UTC [20128] app@orders reports LOG:  duration: 126.360 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10588'
+2025-10-14 22:55:32.777 UTC [11183] app@orders checkout LOG:  duration: 143.879 ms  statement: SELECT * FROM orders WHERE id IN (4877846, 4877847, 4877848, 4877849, 4877850, 4877851, 4877852, 4877853, 4877854, 4877855, 4877856, 4877857, 4877858, 4877859, 4877860, 4877861, 4877862, 4877863, 4877864, 4877865, 4877866, 4877867, 4877868, 4877869)
+2025-10-14 22:55:35.724 UTC [14215] app@orders worker LOG:  duration: 558.503 ms  statement: SELECT * FROM orders WHERE id IN (4420345, 4420346, 4420347, 4420348, 4420349, 4420350, 4420351, 4420352, 4420353, 4420354, 4420355, 4420356, 4420357, 4420358, 4420359, 4420360, 4420361, 4420362, 4420363, 4420364, 4420365, 4420366, 4420367, 4420368, 4420369, 4420370)
+2025-10-14 22:55:43.939 UTC [20522] app@orders reports LOG:  duration: 8488.934 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10360'
+2025-10-14 22:55:48.121 UTC [21695] app@orders reports LOG:  duration: 112.068 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10970'
+2025-10-14 22:56:00.658 UTC [28913] app@orders checkout LOG:  duration: 2599.834 ms  statement: SELECT * FROM orders WHERE id IN (4691994, 4691995, 4691996, 4691997, 4691998, 4691999, 4692000, 4692001, 4692002, 4692003, 4692004, 4692005, 4692006, 4692007, 4692008, 4692009, 4692010, 4692011, 4692012, 4692013, 4692014, 4692015, 4692016, 4692017, 4692018)
+2025-10-14 22:56:06.775 UTC [12406] app@orders reports LOG:  duration: 108.662 ms  statement: SELECT * FROM orders WHERE id IN (4457145, 4457146, 4457147, 4457148, 4457149, 4457150, 4457151, 4457152, 4457153, 4457154, 4457155, 4457156, 4457157, 4457158, 4457159)
+2025-10-14 22:56:17.860 UTC [15757] app@orders reports LOG:  duration: 114.324 ms  statement: SELECT * FROM orders WHERE id IN (4431482, 4431483, 4431484, 4431485, 4431486, 4431487, 4431488, 4431489, 4431490, 4431491, 4431492, 4431493, 4431494, 4431495, 4431496, 4431497, 4431498)
+2025-10-14 22:56:25.212 UTC [19518] app@orders checkout LOG:  duration: 250.126 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10593'
+2025-10-14 22:56:31.393 UTC [9086] app@orders checkout LOG:  duration: 308.917 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10450'
+2025-10-14 22:56:37.240 UTC [74] LOG:  automatic vacuum of table "orders.public.orders": index scans: 1
+	pages: 0 removed, 91426 remain, 8948 scanned (4.10% of total)
+	tuples: 41303 removed, 4202341 remain, 569 are dead but not yet removable
+	system usage: CPU: user: 6.03 s, system: 0.45 s, elapsed: 5.49 s
+2025-10-14 22:56:46.832 UTC [26501] app@orders checkout LOG:  duration: 273.300 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:57:20.722 UTC [25011] app@orders checkout LOG:  duration: 130.543 ms  statement: SELECT * FROM orders WHERE id IN (4884819, 4884820, 4884821, 4884822, 4884823, 4884824, 4884825, 4884826, 4884827, 4884828, 4884829, 4884830, 4884831, 4884832, 4884833, 4884834, 4884835, 4884836, 4884837, 4884838, 4884839, 4884840, 4884841, 4884842, 4884843, 4884844, 4884845, 4884846, 4884847, 4884848, 4884849, 4884850, 4884851, 4884852, 4884853, 4884854)
+2025-10-14 22:57:28.298 UTC [23929] app@orders checkout LOG:  duration: 121.091 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10562'
+2025-10-14 22:57:38.332 UTC [14221] app@orders checkout LOG:  duration: 143.195 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:57:43.404 UTC [19487] app@orders checkout LOG:  duration: 441.124 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:57:46.912 UTC [28303] app@orders checkout LOG:  duration: 353.987 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10442'
+2025-10-14 22:58:03.847 UTC [10829] app@orders worker LOG:  duration: 158.548 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10077'
+2025-10-14 22:58:26.126 UTC [10336] app@orders checkout LOG:  duration: 228.561 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'D''Angelo'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:58:41.982 UTC [16200] app@orders reports LOG:  duration: 105.379 ms  statement: SELECT * FROM orders WHERE id IN (4625607, 4625608, 4625609, 4625610, 4625611, 4625612, 4625613, 4625614, 4625615, 4625616, 4625617, 4625618, 4625619, 4625620, 4625621)
+2025-10-14 22:58:55.201 UTC [27512] app@orders reports LOG:  duration: 182.654 ms  statement: SELECT * FROM orders WHERE id IN (4751682, 4751683, 4751684, 4751685, 4751686, 4751687, 4751688, 4751689, 4751690, 4751691, 4751692, 4751693, 4751694, 4751695)
+2025-10-14 22:59:04.534 UTC [18244] app@orders checkout LOG:  duration: 540.601 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 22:59:05.894 UTC [74] LOG:  automatic vacuum of table "orders.public.stock": index scans: 1
+	pages: 0 removed, 75219 remain, 8954 scanned (4.10% of total)
+	tuples: 69489 removed, 8554815 remain, 208 are dead but not yet removable
+	system usage: CPU: user: 7.04 s, system: 1.80 s, elapsed: 12.50 s
+2025-10-14 22:59:08.835 UTC [26565] app@orders reports LOG:  duration: 100.312 ms  statement: SELECT * FROM orders WHERE id IN (4636230, 4636231, 4636232, 4636233, 4636234, 4636235, 4636236, 4636237, 4636238, 4636239, 4636240, 4636241, 4636242, 4636243, 4636244, 4636245, 4636246, 4636247, 4636248)
+2025-10-14 22:59:08.935 UTC [26565] app@orders reports ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 22:59:08.935 UTC [26565] app@orders reports DETAIL:  Key (idempotency_key)=(0de47b69-fad3-ecc3-8b86-9615a1fb604d) already exists.
+2025-10-14 22:59:08.935 UTC [26565] app@orders reports STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4636230, $1, $2)
+2025-10-14 22:59:29.000 UTC [71] LOG:  checkpoint complete: wrote 10100 buffers (7.7%); 0 WAL file(s) added, 1 removed, 23 recycled; write=268.405 s, sync=0.256 s, total=269.445 s; sync files=97, longest=0.006 s, average=0.001 s; distance=70700 kB, estimate=80800 kB
+2025-10-14 22:59:41.049 UTC [24491] app@orders reports LOG:  duration: 130.597 ms  statement: SELECT * FROM orders WHERE id IN (4730469, 4730470, 4730471, 4730472, 4730473, 4730474, 4730475, 4730476, 4730477, 4730478, 4730479, 4730480, 4730481, 4730482, 4730483, 4730484, 4730485, 4730486, 4730487, 4730488, 4730489, 4730490, 4730491, 4730492, 4730493, 4730494, 4730495, 4730496, 4730497, 4730498, 4730499, 4730500, 4730501, 4730502, 4730503, 4730504)
+2025-10-14 23:00:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 23:00:03.288 UTC [21021] app@orders reports LOG:  duration: 232.390 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10055'
+2025-10-14 23:00:29.279 UTC [25818] app@orders reports LOG:  duration: 608.642 ms  statement: SELECT * FROM orders WHERE id IN (4746142, 4746143, 4746144, 4746145, 4746146, 4746147, 4746148, 4746149, 4746150, 4746151, 4746152, 4746153, 4746154, 4746155, 4746156, 4746157, 4746158)
+2025-10-14 23:00:33.569 UTC [9871] app@orders reports LOG:  duration: 121.800 ms  statement: SELECT * FROM orders WHERE id IN (4847202, 4847203, 4847204, 4847205, 4847206, 4847207, 4847208, 4847209, 4847210, 4847211, 4847212, 4847213, 4847214, 4847215, 4847216, 4847217, 4847218, 4847219, 4847220, 4847221, 4847222, 4847223, 4847224, 4847225, 4847226, 4847227, 4847228, 4847229, 4847230, 4847231, 4847232, 4847233)
+2025-10-14 23:00:46.977 UTC [9363] app@orders worker LOG:  duration: 310.944 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:01:23.401 UTC [19124] app@orders checkout LOG:  duration: 104.290 ms  statement: SELECT * FROM orders WHERE id IN (4972765, 4972766, 4972767, 4972768, 4972769, 4972770, 4972771, 4972772, 4972773, 4972774, 4972775, 4972776, 4972777, 4972778, 4972779)
+2025-10-14 23:01:34.501 UTC [9657] app@orders worker LOG:  duration: 102.507 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10804'
+2025-10-14 23:01:42.381 UTC [18321] app@orders reports LOG:  duration: 400.239 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:01:56.117 UTC [25868] app@orders reports LOG:  duration: 1160.843 ms  statement: SELECT * FROM orders WHERE id IN (4715783, 4715784, 4715785, 4715786, 4715787, 4715788, 4715789, 4715790, 4715791, 4715792, 4715793, 4715794, 4715795, 4715796, 4715797, 4715798, 4715799, 4715800, 4715801, 4715802, 4715803)
+2025-10-14 23:02:01.449 UTC [24088] app@orders worker LOG:  duration: 896.369 ms  statement: SELECT * FROM orders WHERE id IN (4558154, 4558155, 4558156, 4558157, 4558158, 4558159, 4558160, 4558161, 4558162, 4558163, 4558164, 4558165, 4558166, 4558167, 4558168, 4558169, 4558170, 4558171, 4558172, 4558173, 4558174, 4558175, 4558176, 4558177, 4558178, 4558179, 4558180, 4558181)
+2025-10-14 23:02:26.625 UTC [21812] app@orders checkout LOG:  duration: 352.325 ms  statement: SELECT * FROM orders WHERE id IN (4770004, 4770005, 4770006, 4770007, 4770008, 4770009, 4770010, 4770011, 4770012, 4770013, 4770014, 4770015, 4770016, 4770017, 4770018, 4770019, 4770020, 4770021, 4770022, 4770023, 4770024, 4770025, 4770026, 4770027, 4770028, 4770029)
+2025-10-14 23:02:55.597 UTC [12839] app@orders checkout LOG:  duration: 153.942 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10729'
+2025-10-14 23:04:25.799 UTC [17933] app@orders reports LOG:  duration: 117.502 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10101'
+2025-10-14 23:04:29.000 UTC [71] LOG:  checkpoint complete: wrote 33698 buffers (25.7%); 0 WAL file(s) added, 2 removed, 25 recycled; write=268.715 s, sync=0.217 s, total=269.614 s; sync files=276, longest=0.075 s, average=0.001 s; distance=235886 kB, estimate=269584 kB
+2025-10-14 23:04:49.648 UTC [74] LOG:  automatic vacuum of table "orders.public.payments": index scans: 1
+	pages: 0 removed, 32191 remain, 6659 scanned (4.10% of total)
+	tuples: 39655 removed, 8461563 remain, 750 are dead but not yet removable
+	system usage: CPU: user: 8.15 s, system: 0.28 s, elapsed: 1.36 s
+2025-10-14 23:05:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 23:07:14.235 UTC [11665] app@orders reports LOG:  duration: 198.915 ms  statement: SELECT * FROM orders WHERE id IN (4454105, 4454106, 4454107, 4454108, 4454109, 4454110, 4454111, 4454112, 4454113, 4454114, 4454115, 4454116, 4454117, 4454118, 4454119, 4454120, 4454121, 4454122, 4454123, 4454124, 4454125, 4454126, 4454127, 4454128, 4454129)
+2025-10-14 23:07:41.695 UTC [25250] app@orders worker LOG:  duration: 251.220 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10219'
+2025-10-14 23:08:33.133 UTC [23533] app@orders reports LOG:  duration: 127.372 ms  statement: SELECT * FROM orders WHERE id IN (4429280, 4429281, 4429282, 4429283, 4429284, 4429285, 4429286, 4429287, 4429288, 4429289, 4429290, 4429291, 4429292, 4429293, 4429294, 4429295, 4429296, 4429297, 4429298, 4429299, 4429300, 4429301, 4429302, 4429303, 4429304, 4429305, 4429306, 4429307, 4429308, 4429309, 4429310, 4429311)
+2025-10-14 23:08:59.956 UTC [15363] app@orders worker LOG:  duration: 1787.140 ms  statement: SELECT * FROM orders WHERE id IN (4845721, 4845722, 4845723, 4845724, 4845725, 4845726, 4845727, 4845728, 4845729, 4845730, 4845731, 4845732, 4845733, 4845734, 4845735, 4845736, 4845737, 4845738, 4845739, 4845740, 4845741, 4845742, 4845743, 4845744, 4845745, 4845746, 4845747, 4845748, 4845749)
+2025-10-14 23:09:02.992 UTC [13737] app@orders reports LOG:  duration: 137.587 ms  statement: SELECT * FROM orders WHERE id IN (4866784, 4866785, 4866786, 4866787, 4866788, 4866789, 4866790, 4866791, 4866792, 4866793, 4866794, 4866795, 4866796, 4866797, 4866798, 4866799)
+2025-10-14 23:09:29.000 UTC [71] LOG:  checkpoint complete: wrote 55976 buffers (42.7%); 0 WAL file(s) added, 2 removed, 22 recycled; write=268.777 s, sync=0.303 s, total=269.425 s; sync files=305, longest=0.082 s, average=0.001 s; distance=391832 kB, estimate=447808 kB
+2025-10-14 23:10:00.000 UTC [71] LOG:  checkpoint starting: time
+2025-10-14 23:10:02.037 UTC [15495] app@orders worker LOG:  duration: 315.191 ms  statement: SELECT * FROM orders WHERE id IN (4645837, 4645838, 4645839, 4645840, 4645841, 4645842, 4645843, 4645844, 4645845, 4645846, 4645847, 4645848, 4645849, 4645850)
+2025-10-14 23:10:11.385 UTC [23490] app@orders worker LOG:  duration: 139.464 ms  statement: SELECT * FROM orders WHERE id IN (4529455, 4529456, 4529457, 4529458, 4529459, 4529460, 4529461)
+2025-10-14 23:12:20.636 UTC [12425] app@orders checkout LOG:  duration: 119.575 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10351'
+2025-10-14 23:12:24.053 UTC [29210] app@orders worker LOG:  duration: 280.233 ms  statement: SELECT * FROM orders WHERE id IN (4825321, 4825322, 4825323, 4825324, 4825325, 4825326, 4825327, 4825328, 4825329, 4825330, 4825331, 4825332, 4825333, 4825334)
+2025-10-14 23:12:30.376 UTC [15372] app@orders worker LOG:  duration: 1102.127 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10969'
+2025-10-14 23:12:35.836 UTC [22511] app@orders reports LOG:  duration: 118.395 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:13:17.525 UTC [16047] app@orders worker LOG:  duration: 315.668 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:13:17.625 UTC [16047] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 23:13:17.625 UTC [16047] app@orders worker DETAIL:  Key (idempotency_key)=(fa7c1efd-0ded-a8e5-feb7-7ed4e7103fe6) already exists.
+2025-10-14 23:13:17.625 UTC [16047] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4870444, $1, $2)
+2025-10-14 23:14:00.283 UTC [17278] app@orders worker LOG:  duration: 443.373 ms  statement: SELECT * FROM orders WHERE id IN (4698938, 4698939, 4698940, 4698941, 4698942, 4698943, 4698944, 4698945, 4698946, 4698947, 4698948, 4698949, 4698950, 4698951, 4698952, 4698953, 4698954, 4698955, 4698956)
+2025-10-14 23:14:00.383 UTC [17278] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 23:14:00.383 UTC [17278] app@orders worker DETAIL:  Key (idempotency_key)=(66897398-1b72-574e-cd0c-408880dc655c) already exists.
+2025-10-14 23:14:00.383 UTC [17278] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4698938, $1, $2)
+2025-10-14 23:14:08.379 UTC [10570] app@orders worker LOG:  duration: 134.312 ms  statement: SELECT * FROM orders WHERE id IN (4470566, 4470567, 4470568, 4470569, 4470570, 4470571, 4470572, 4470573, 4470574, 4470575, 4470576, 4470577, 4470578, 4470579, 4470580, 4470581, 4470582, 4470583, 4470584, 4470585, 4470586, 4470587, 4470588, 4470589, 4470590, 4470591, 4470592, 4470593, 4470594, 4470595)
+2025-10-14 23:14:12.712 UTC [30875] app@orders worker LOG:  duration: 206.798 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10450'
+2025-10-14 23:14:18.536 UTC [28604] app@orders worker LOG:  duration: 177.780 ms  statement: SELECT * FROM orders WHERE id IN (4620353, 4620354, 4620355, 4620356, 4620357, 4620358, 4620359, 4620360, 4620361, 4620362, 4620363, 4620364, 4620365, 4620366, 4620367, 4620368, 4620369, 4620370, 4620371, 4620372, 4620373, 4620374, 4620375, 4620376, 4620377, 4620378, 4620379, 4620380, 4620381, 4620382, 4620383, 4620384, 4620385, 4620386, 4620387, 4620388, 4620389, 4620390)
+2025-10-14 23:14:24.126 UTC [24592] app@orders checkout LOG:  duration: 122.122 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10135'
+2025-10-14 23:14:29.000 UTC [71] LOG:  checkpoint complete: wrote 6633 buffers (5.1%); 0 WAL file(s) added, 1 removed, 17 recycled; write=268.936 s, sync=0.810 s, total=269.951 s; sync files=256, longest=0.095 s, average=0.001 s; distance=46431 kB, estimate=53064 kB
+2025-10-14 23:14:29.336 UTC [11188] app@orders checkout LOG:  duration: 112.229 ms  statement: SELECT * FROM orders WHERE id IN (4523606, 4523607, 4523608, 4523609, 4523610, 4523611, 4523612, 4523613, 4523614, 4523615, 4523616, 4523617, 4523618, 4523619, 4523620, 4523621, 4523622, 4523623, 4523624, 4523625, 4523626, 4523627, 4523628, 4523629, 4523630)
+2025-10-14 23:14:44.586 UTC [12210] app@orders reports LOG:  duration: 124.302 ms  statement: SELECT * FROM orders WHERE id IN (4883021, 4883022, 4883023, 4883024, 4883025, 4883026, 4883027, 4883028, 4883029, 4883030, 4883031, 4883032, 4883033, 4883034, 4883035, 4883036, 4883037, 4883038, 4883039, 4883040, 4883041, 4883042, 4883043, 4883044, 4883045, 4883046)
+2025-10-14 23:14:50.564 UTC [26541] app@orders checkout LOG:  duration: 472.673 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:14:53.696 UTC [28719] app@orders worker LOG:  duration: 106.420 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10720'
+2025-10-14 23:14:57.521 UTC [27347] app@orders reports LOG:  duration: 313.949 ms  statement: SELECT * FROM orders WHERE id IN (4706414, 4706415, 4706416, 4706417, 4706418, 4706419, 4706420, 4706421, 4706422, 4706423, 4706424, 4706425, 4706426, 4706427, 4706428, 4706429, 4706430, 4706431, 4706432, 4706433, 4706434, 4706435, 4706436, 4706437, 4706438, 4706439, 4706440, 4706441, 4706442, 4706443, 4706444, 4706445, 4706446, 4706447, 4706448, 4706449, 4706450, 4706451, 4706452, 4706453)
+2025-10-14 23:15:04.238 UTC [16216] app@orders checkout LOG:  duration: 132.006 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:15:11.117 UTC [18099] app@orders checkout LOG:  duration: 131.948 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:15:19.330 UTC [24602] app@orders worker LOG:  duration: 215.903 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10640'
+2025-10-14 23:15:19.398 UTC [11579] app@orders reports LOG:  duration: 105.054 ms  statement: SELECT * FROM orders WHERE id IN (4526325, 4526326, 4526327, 4526328, 4526329, 4526330, 4526331, 4526332, 4526333, 4526334, 4526335, 4526336, 4526337, 4526338, 4526339, 4526340, 4526341, 4526342, 4526343, 4526344, 4526345, 4526346, 4526347, 4526348, 4526349, 4526350, 4526351, 4526352, 4526353, 4526354, 4526355, 4526356, 4526357, 4526358, 4526359, 4526360, 4526361, 4526362, 4526363)
+2025-10-14 23:15:35.777 UTC [19649] app@orders reports LOG:  duration: 183.335 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10425'
+2025-10-14 23:15:48.445 UTC [10595] app@orders reports LOG:  duration: 166.485 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Müller'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:15:48.945 UTC [30745] app@orders checkout LOG:  duration: 108.282 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Søren'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:15:50.242 UTC [18477] app@orders worker LOG:  duration: 823.309 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:15:50.342 UTC [18477] app@orders worker ERROR:  duplicate key value violates unique constraint "payments_idempotency_key"
+2025-10-14 23:15:50.342 UTC [18477] app@orders worker DETAIL:  Key (idempotency_key)=(c2129dd4-badb-a6a7-19dd-4b9fb906057d) already exists.
+2025-10-14 23:15:50.342 UTC [18477] app@orders worker STATEMENT:  INSERT INTO payments (order_id, idempotency_key, amount)
+	VALUES (4443978, $1, $2)
+2025-10-14 23:16:14.568 UTC [15612] app@orders worker LOG:  duration: 154.485 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10881'
+2025-10-14 23:16:15.231 UTC [18468] app@orders worker LOG:  duration: 128.121 ms  statement: SELECT * FROM orders WHERE id IN (4955720, 4955721, 4955722, 4955723, 4955724, 4955725, 4955726, 4955727, 4955728, 4955729, 4955730, 4955731, 4955732, 4955733, 4955734, 4955735, 4955736, 4955737, 4955738, 4955739, 4955740, 4955741, 4955742, 4955743, 4955744, 4955745, 4955746, 4955747, 4955748, 4955749, 4955750, 4955751, 4955752, 4955753, 4955754, 4955755)
+2025-10-14 23:16:18.687 UTC [31584] app@orders reports LOG:  duration: 273.372 ms  statement: SELECT * FROM orders WHERE id IN (4542176, 4542177, 4542178, 4542179, 4542180, 4542181, 4542182, 4542183, 4542184, 4542185, 4542186, 4542187, 4542188, 4542189, 4542190, 4542191, 4542192, 4542193, 4542194, 4542195, 4542196, 4542197, 4542198, 4542199, 4542200, 4542201, 4542202, 4542203, 4542204, 4542205, 4542206, 4542207, 4542208, 4542209, 4542210, 4542211, 4542212, 4542213, 4542214, 4542215)
+2025-10-14 23:16:35.102 UTC [13876] app@orders checkout LOG:  duration: 161.455 ms  statement: SELECT * FROM orders WHERE id IN (4713109, 4713110, 4713111, 4713112, 4713113, 4713114, 4713115, 4713116, 4713117, 4713118, 4713119, 4713120, 4713121, 4713122, 4713123, 4713124, 4713125, 4713126, 4713127, 4713128)
+2025-10-14 23:17:01.500 UTC [27418] app@orders reports LOG:  duration: 133.914 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Smith'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:17:02.249 UTC [10988] app@orders reports LOG:  duration: 278.152 ms  statement: UPDATE stock SET held = held - 4 WHERE sku = '10293'
+2025-10-14 23:17:14.863 UTC [14093] app@orders reports LOG:  duration: 323.434 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = '山田'
+	  AND o.created_at > now() - interval '30 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:17:27.477 UTC [11783] app@orders reports LOG:  duration: 121.574 ms  statement: UPDATE stock SET held = held - 3 WHERE sku = '10896'
+2025-10-14 23:17:28.865 UTC [31213] app@orders reports LOG:  duration: 164.019 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'O''Neill'
+	  AND o.created_at > now() - interval '90 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:17:33.639 UTC [18067] app@orders worker LOG:  duration: 144.513 ms  statement: UPDATE stock SET held = held - 1 WHERE sku = '10942'
+2025-10-14 23:17:36.915 UTC [21484] app@orders worker LOG:  duration: 338.307 ms  statement: SELECT * FROM orders WHERE id IN (4496087, 4496088, 4496089, 4496090, 4496091, 4496092, 4496093, 4496094, 4496095, 4496096, 4496097, 4496098, 4496099, 4496100, 4496101, 4496102, 4496103, 4496104, 4496105, 4496106, 4496107, 4496108, 4496109, 4496110, 4496111, 4496112, 4496113, 4496114, 4496115, 4496116, 4496117, 4496118)
+2025-10-14 23:17:37.417 UTC [25880] app@orders checkout LOG:  duration: 115.483 ms  statement: SELECT o.id, o.total
+	FROM orders o
+	JOIN customers c ON c.id = o.customer_id
+	WHERE c.surname = 'Ngọc'
+	  AND o.created_at > now() - interval '7 days'
+	ORDER BY o.created_at DESC
+	LIMIT 50
+2025-10-14 23:17:42.233 UTC [18814] app@orders checkout LOG:  duration: 733.414 ms  statement: SELECT * FROM orders WHERE id IN (4577234, 4577235, 4577236, 4577237, 4577238, 4577239, 4577240, 4577241, 4577242, 4577243, 4577244, 4577245, 4577246, 4577247, 4577248, 4577249, 4577250, 4577251, 4577252, 4577253, 4577254, 4577255, 4577256, 4577257, 4577258, 4577259, 4577260, 4577261, 4577262, 4577263, 4577264, 4577265, 4577266, 4577267, 4577268, 4577269, 4577270, 4577271)
+2025-10-14 23:17:56.162 UTC [23334] app@orders reports LOG:  duration: 113.335 ms  statement: UPDATE stock SET held = held - 2 WHERE sku = '10095'
