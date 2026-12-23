@@ -1,6 +1,10 @@
 """Unit tests for the Source abstraction - the IO-agnostic input seam."""
 
+import bz2
+import gzip
+import lzma
 import os
+from compression import zstd
 from pathlib import Path
 
 import pytest
@@ -85,6 +89,24 @@ def test_filesource_rejects_a_pipe(tmp_path):
 def test_filesource_rejects_a_directory(tmp_path):
     with pytest.raises(ValueError, match="not a regular file"):
         FileSource(tmp_path)
+
+
+@pytest.mark.parametrize("compress", [gzip.compress, bz2.compress, lzma.compress, zstd.compress])
+def test_filesource_decompresses_by_content_not_name(tmp_path, compress):
+    """A rotated log read as text is binary junk, so its first bytes decide, whatever its name."""
+    path = tmp_path / "app.log.1"
+    path.write_bytes(compress(b"first line\ncaf\xe9 ok\n"))
+    source = FileSource(path)
+
+    assert list(source) == list(source) == ["first line", "caf\ufffd ok"]
+
+
+def test_filesource_reports_a_truncated_compressed_file(tmp_path):
+    path = tmp_path / "app.log.gz"
+    path.write_bytes(gzip.compress(b"line\n" * 1000)[:-12])
+
+    with pytest.raises(EOFError):
+        list(FileSource(path))
 
 
 def test_filesource_keeps_invalid_utf8_visible(tmp_path):

@@ -1,11 +1,15 @@
 """Memory management and monitoring utilities."""
 
+import bz2
 import gc
+import gzip
+import lzma
 import os
 import random
 from collections import deque
 from collections.abc import Callable, Iterable, Iterator
-from typing import Any, Protocol
+from compression import zstd
+from typing import IO, Any, Protocol, cast
 
 import psutil
 
@@ -98,6 +102,28 @@ class MemoryMonitor:
             return "sampled"
 
 
+# Told apart by the first bytes, because a rotated log is as often app.log.1 as app.log.1.gz.
+_COMPRESSED_OPENERS: dict[bytes, Callable[..., Any]] = {
+    b"\x1f\x8b": gzip.open,
+    b"BZh": bz2.open,
+    b"\xfd7zXZ\x00": lzma.open,
+    b"\x28\xb5\x2f\xfd": zstd.open,
+}
+
+
+def _compressed_opener(file_path: str) -> Callable[..., Any] | None:
+    """The opener for a gzip, bzip2, xz or zstd file, or None for a plain one."""
+    with open(file_path, "rb") as f:
+        head = f.read(max(map(len, _COMPRESSED_OPENERS)))
+    return next((opener for magic, opener in _COMPRESSED_OPENERS.items() if head.startswith(magic)), None)
+
+
+def open_text(file_path: str) -> IO[str]:
+    """Open a log file as text, decompressing it as it is read."""
+    opener = _compressed_opener(file_path) or open
+    return cast(IO[str], opener(file_path, "rt", encoding="utf-8", errors="replace"))
+
+
 class StreamingProcessor:
     """Process large files with constant memory usage."""
 
@@ -115,9 +141,12 @@ class StreamingProcessor:
         """
         file_size = os.path.getsize(file_path)
         strategy = self.memory_monitor.estimate_file_strategy(file_size)
+        if _compressed_opener(file_path):
+            # The size on disk says nothing about the text, and chunked samples only if memory runs short.
+            strategy = "chunked"
 
         if strategy == "full":
-            with open(file_path, encoding="utf-8", errors="replace") as f:
+            with open_text(file_path) as f:
                 for line in f:
                     line = line.strip()
                     if line:
@@ -142,7 +171,7 @@ class StreamingProcessor:
         check_every = 100_000
         next_check = check_every
 
-        with open(file_path, encoding="utf-8", errors="replace") as f:
+        with open_text(file_path) as f:
             for line_num, raw in enumerate(line.strip() for line in f):
                 if not raw:
                     continue
@@ -179,7 +208,7 @@ class StreamingProcessor:
         reservoir_size = min(self.chunk_size, 100000)
 
         def _lines() -> Iterator[str]:
-            with open(file_path, encoding="utf-8", errors="replace") as f:
+            with open_text(file_path) as f:
                 for line in f:
                     stripped = line.strip()
                     if stripped:

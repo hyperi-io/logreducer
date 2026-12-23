@@ -4,7 +4,8 @@
 A single command that reduces a log source to a representative sample. The
 source is one of:
 
-* a file - ``logreducer app.log``
+* a file, compressed or not - ``logreducer app.log.1.gz``
+* standard input - ``kubectl logs web | logreducer -``
 * a SQL or ClickHouse query - ``logreducer --dsn postgresql://... --query '...'``
 * a Kafka topic - ``logreducer --dsn kafka://broker:9092 --topic logs --group g``
 
@@ -15,7 +16,9 @@ nothing. Built on typer.
 
 import json
 import os
+import shutil
 import sys
+import tempfile
 from typing import Any
 
 import typer
@@ -82,8 +85,25 @@ def _build_dsn_source(
     return SQLSource(dsn, query, sample=sample, sample_seed=sample_seed)
 
 
+def _spool_stdin(ctx: typer.Context) -> str:
+    """Copy standard input to a temp file the command removes as it exits, and return its path.
+
+    The reducer reads its input more than once, and a pipe can be read only once.
+    """
+    # ctx closes it.
+    spool = ctx.with_resource(
+        tempfile.NamedTemporaryFile(prefix="logreducer-stdin-", delete_on_close=False)  # noqa: SIM115
+    )
+    shutil.copyfileobj(sys.stdin.buffer, spool)
+    spool.close()
+    return spool.name
+
+
 def _reduce(
-    input_file: str | None = typer.Argument(None, help="Log file to reduce (omit when using --dsn)"),
+    ctx: typer.Context,
+    input_file: str | None = typer.Argument(
+        None, help="Log file to reduce, gzip, bzip2, xz or zstd included. - reads standard input. Omit with --dsn"
+    ),
     output: str | None = typer.Option(None, "--output", "-o", help="Output file (default: stdout)"),
     output_format: str = typer.Option("line", "--format", help="Output format: line, json, jsonl"),
     pretty_json: bool = typer.Option(False, "--pretty-json", help="Pretty-print JSON output"),
@@ -126,6 +146,9 @@ def _reduce(
     # The environment keeps a password off the command line, and a named file or --dsn wins over it.
     if dsn is None and input_file is None:
         dsn = os.environ.get("LOGREDUCER_DSN") or None
+
+    if input_file == "-":
+        input_file = _spool_stdin(ctx)
 
     # Build reducer config overrides, dropping unset values.
     overrides: dict[str, Any] = {
