@@ -3,6 +3,13 @@
 Rendered by CI and committed back at the end of a release -- do not edit by
 hand. Release notes also appear on the GitHub Releases page, one per tag.
 
+## [3.5.9](https://github.com/hyperi-io/logreducer/compare/v3.5.8...v3.5.9) (2026-12-23)
+
+### Bug Fixes
+
+* **cli:** read zip archives ([#47](https://github.com/hyperi-io/logreducer/issues/47)) ([b329d5b](https://github.com/hyperi-io/logreducer/commit/b329d5bd26e3623f145a8d8c26fe28ce5d00f139))
+* **docs:** state the Python floor on the PyPI page ([#46](https://github.com/hyperi-io/logreducer/issues/46)) ([b211cb1](https://github.com/hyperi-io/logreducer/commit/b211cb1a0a327cf03a77d60baf03c319c818c8fe))
+
 ## [3.5.8](https://github.com/hyperi-io/logreducer/compare/v3.5.7...v3.5.8) (2026-12-23)
 
 ### Bug Fixes
