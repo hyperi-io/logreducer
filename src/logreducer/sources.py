@@ -53,7 +53,7 @@ class Source(Protocol):
 
 
 class FileSource:
-    """Stream stripped, non-empty lines from a text file.
+    """Stream stripped, non-empty lines from a text file, or from a gzip, bzip2, xz or zstd one.
 
     Re-iterable and memory-aware: each iteration re-opens the file and streams
     it through the constant-memory strategy (full / chunked / reservoir-sampled
@@ -76,7 +76,7 @@ class FileSource:
         if os.path.exists(self.path) and not os.path.isfile(self.path):
             raise ValueError(
                 f"{self.path!r} is not a regular file. A pipe or device cannot be re-read, "
-                "so write it to a file first (e.g. redirect into a temp file)."
+                "so write it to a file first. The logreducer command reads standard input as '-'."
             )
         self._processor = StreamingProcessor(MemoryMonitor(max_memory_gb))
         self.severe_shapes = SevereShapes(max_severe_shapes)

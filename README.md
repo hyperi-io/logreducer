@@ -45,6 +45,8 @@ logreducer app.log                                    # reduced lines to stdout
 logreducer app.log -o reduced.log -l enhanced -m hybrid
 logreducer app.log --format json -o result.json --stats   # run stats on stderr
 logreducer huge.log --max-memory 2 --estimate         # cap memory, estimate first
+logreducer app.log.1.gz                               # gzip, bzip2, xz and zstd are read as they are
+kubectl logs web | logreducer -                       # - reads standard input
 ```
 
 ```python

@@ -4,8 +4,11 @@ Drives the real console-script entry point with a patched argv, so the typer
 wiring, source dispatch, and error paths are all exercised.
 """
 
+import gzip
+import io
 import json
 import sys
+import tempfile
 
 import pytest
 
@@ -67,6 +70,24 @@ def test_cli_estimate_prints_to_stdout(monkeypatch, capsys, small_log_file):
     out = capsys.readouterr().out
     assert "Processing strategy:" in out
     assert "Expected output lines:" in out
+
+
+@pytest.mark.parametrize("compress", [bytes, gzip.compress])
+@pytest.mark.parametrize("extra", [[], ["--estimate"], ["--target-rows", "2"]])
+def test_cli_dash_reads_standard_input(monkeypatch, capsys, small_log_file, tmp_path, compress, extra):
+    """A pipe reduces to the same lines as the file, and its spool file is gone afterwards."""
+    assert _run_cli(monkeypatch, [str(small_log_file), *extra]) == 0
+    from_file = capsys.readouterr().out
+
+    spool_dir = tmp_path / "spool"
+    spool_dir.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(spool_dir))
+    stdin = io.TextIOWrapper(io.BytesIO(compress(small_log_file.read_bytes())))
+    monkeypatch.setattr(sys, "stdin", stdin)
+
+    assert _run_cli(monkeypatch, ["-", *extra]) == 0
+    assert capsys.readouterr().out == from_file
+    assert list(spool_dir.iterdir()) == []
 
 
 def test_cli_missing_input_errors(monkeypatch):
