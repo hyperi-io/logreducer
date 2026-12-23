@@ -3,6 +3,15 @@
 Rendered by CI and committed back at the end of a release -- do not edit by
 hand. Release notes also appear on the GitHub Releases page, one per tag.
 
+## [3.5.8](https://github.com/hyperi-io/logreducer/compare/v3.5.7...v3.5.8) (2026-12-23)
+
+### Bug Fixes
+
+* **cli:** read compressed logs and standard input ([#45](https://github.com/hyperi-io/logreducer/issues/45)) ([5baca35](https://github.com/hyperi-io/logreducer/commit/5baca35657a30ed1439968ed4f386f2187edb32f))
+* **deps:** upgrade filelock to 4.3.2 for CVE fixes ([fc52df4](https://github.com/hyperi-io/logreducer/commit/fc52df40819d88b3ac069329e12af18b333470c0))
+* **docs:** rename the second Tests heading ([12ffd7f](https://github.com/hyperi-io/logreducer/commit/12ffd7fed79fca00ed64234211981f82c657646f))
+* **kafka:** build Kafka clients through a caller's factory ([e679cc8](https://github.com/hyperi-io/logreducer/commit/e679cc882ebb93a6de96851b6b9a1f1ea4991c61)), closes [#39](https://github.com/hyperi-io/logreducer/issues/39)
+
 ## [3.5.7](https://github.com/hyperi-io/logreducer/compare/v3.5.6...v3.5.7) (2026-11-27)
 
 ### Bug Fixes
