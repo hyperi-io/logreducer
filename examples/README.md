@@ -59,6 +59,10 @@ so a 1Gi limit comfortably fits the enhanced level.
 ### CI pipeline (GitHub Actions)
 
 ```yaml
+- uses: actions/setup-python@v7
+  with:
+    python-version: "3.14"  # pin: the lowest Python logreducer runs on
+
 - name: Reduce Test Logs
   run: |
     pip install logreducer
