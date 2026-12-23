@@ -9,7 +9,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 
 
-@pytest.mark.parametrize("page", ["docs/pypi.md", "examples/README.md"])
+@pytest.mark.parametrize("page", ["README.md", "docs/pypi.md", "examples/README.md"])
 def test_install_instructions_meet_requires_python(page: str):
     requires = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["requires-python"]
     floor_match = re.fullmatch(r">=(\d+)\.(\d+)", requires)
