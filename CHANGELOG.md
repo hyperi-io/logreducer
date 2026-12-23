@@ -3,6 +3,14 @@
 Rendered by CI and committed back at the end of a release -- do not edit by
 hand. Release notes also appear on the GitHub Releases page, one per tag.
 
+## [3.5.10](https://github.com/hyperi-io/logreducer/compare/v3.5.9...v3.5.10) (2026-12-23)
+
+### Bug Fixes
+
+* **docs:** name the Python version in the README install commands ([#48](https://github.com/hyperi-io/logreducer/issues/48)) ([3f97720](https://github.com/hyperi-io/logreducer/commit/3f97720fd2cd72ac0f3776f9d1ab10906b8fad6c))
+* keep logcat and klog lines at level E or F ([#50](https://github.com/hyperi-io/logreducer/issues/50)) ([ee5f707](https://github.com/hyperi-io/logreducer/commit/ee5f70770624d45420b8325acd7e2dbf22834dec))
+* **samples:** replace the LogHub excerpts with our own logs ([#49](https://github.com/hyperi-io/logreducer/issues/49)) ([d57e27d](https://github.com/hyperi-io/logreducer/commit/d57e27d807e9a8ad0875f0522add6c84067991e1))
+
 ## [3.5.9](https://github.com/hyperi-io/logreducer/compare/v3.5.8...v3.5.9) (2026-12-23)
 
 ### Bug Fixes
