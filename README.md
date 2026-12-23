@@ -21,11 +21,13 @@ More at <https://hyperi.io/open-source/logreducer/>.
 
 ## Quick start
 
-Install it as a tool, isolated from your other Python projects (needs the Python version `requires-python` names in `pyproject.toml`):
+LogReducer needs Python 3.14 or later. An older Python gets an old release with no warning.
+
+Install it as a tool, isolated from your other Python projects:
 
 ```bash
-uv tool install logreducer        # or: pipx install logreducer
-uv tool install "logreducer[clickhouse]"   # with an adapter extra
+uv tool install --python 3.14 logreducer   # or: pipx install --python python3.14 logreducer
+uv tool install --python 3.14 "logreducer[clickhouse]"   # or with an adapter extra
 ```
 
 Or add it to a project as a library:
