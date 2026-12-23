@@ -100,10 +100,21 @@ def _typed_masking_instructions(timestamp: bool = False) -> tuple[MaskingInstruc
 # A level is a whole word in any case, so a field name like error_count does not count.
 _SEVERE_LEVEL = re.compile(r"\b(?:CRITICAL|FATAL|ERROR)\b", re.IGNORECASE)
 
+# A lone E or F is a level only in the place these line headers put it.
+_SEVERE_LETTER = re.compile(
+    r"""
+      [EF]\d{4}\ \d\d:\d\d:\d\d\.\d+\                 # glog and klog: E1014 08:07:12.000123
+    | [EF]/\S+?\s*\(\s*\d+\):                         # logcat brief: E/Tag( 1520):
+    | (?:\d{4}-)?\d\d-\d\d\ \d\d:\d\d:\d\d\.\d+\ +    # logcat time and threadtime
+      (?: [EF]/ | (?:\w+\ +)?\d+\ +\d+\ [EF]\  )
+    """,
+    re.VERBOSE,
+)
+
 
 def is_severe(text: str) -> bool:
-    """True for a line or template that names a CRITICAL, FATAL or ERROR level."""
-    return _SEVERE_LEVEL.search(text) is not None
+    """True for a line or template at CRITICAL, FATAL or ERROR level, logcat's and glog's E and F included."""
+    return _SEVERE_LEVEL.search(text) is not None or _SEVERE_LETTER.match(text) is not None
 
 
 class SevereShapes:

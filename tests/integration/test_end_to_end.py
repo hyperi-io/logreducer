@@ -39,6 +39,15 @@ def output_dir():
 
 
 @pytest.mark.integration
+@pytest.mark.parametrize("mode", ["pattern", "anomaly"])
+def test_a_one_letter_level_survives(samples_dir, mode):
+    """logcat marks an ANR with E alone, so no ERROR word saves the line."""
+    out = LogReducer(mode=mode).process_file(str(samples_dir / "android_logcat.log"))
+
+    assert any("ANR in" in line for line in out)
+
+
+@pytest.mark.integration
 class TestRealDatasetProcessing:
     """End-to-end integration tests using real sample datasets"""
 
