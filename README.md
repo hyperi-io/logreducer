@@ -3,8 +3,8 @@
 Reduces gigabytes of logs to a small, representative sample, as a CLI or a Python library.
 
 [![PyPI](https://img.shields.io/pypi/v/logreducer?logo=pypi)](https://pypi.org/project/logreducer/)
+[![Licence](https://img.shields.io/github/license/hyperi-io/logreducer)](https://github.com/hyperi-io/logreducer/blob/main/LICENSE)
 [![Python Version](https://img.shields.io/python/required-version-toml?tomlFilePath=https://raw.githubusercontent.com/hyperi-io/logreducer/main/pyproject.toml)](pyproject.toml)
-[![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
 ![LogReducer reducing a 20,001-line log to 183 lines from Python, keeping the fatal error, then from the shell](https://hyperi.io/wp-content/uploads/capture/logreducer.2169fb84.gif)
 
